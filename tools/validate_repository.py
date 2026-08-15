@@ -38,6 +38,12 @@ def main() -> None:
             raise RuntimeError(f"{answer['id']}: invalid accepted_outputs")
         if answer["canonical_output"] != accepted[0]:
             raise RuntimeError(f"{answer['id']}: canonical output is not first")
+    for answer, master_row in zip(answers, master, strict=True):
+        if (
+            answer["canonical_output"] != master_row["canonical_output"]
+            or answer["accepted_outputs"] != master_row["accepted_outputs"]
+        ):
+            raise RuntimeError(f"{answer['id']}: answer key and master disagree")
 
     manifest = json.loads((ROOT / "methodology" / "release_manifest.json").read_text(encoding="utf-8"))
     expected_hashes = {
@@ -52,6 +58,7 @@ def main() -> None:
         "round2_selection_report_sha256": ROOT / "methodology" / "round2_selection_report.json",
         "variant_decisions_sha256": ROOT / "methodology" / "variant_decisions.v3.1.jsonl",
         "second_audit_decisions_sha256": ROOT / "methodology" / "variant_decisions.v3.2.jsonl",
+        "third_audit_decisions_sha256": ROOT / "methodology" / "variant_decisions.v3.3.jsonl",
         "leaderboard_json_sha256": ROOT / "results" / "leaderboard.json",
         "leaderboard_csv_sha256": ROOT / "results" / "leaderboard.csv",
         "validation_sha256": ROOT / "methodology" / "validation.json",
@@ -59,6 +66,12 @@ def main() -> None:
         "anonymous_linguistic_audit_sha256": ROOT / "methodology" / "anonymous_variant_audit.v3.2.jsonl",
         "google_predictions_sha256": ROOT / "results" / "runs" / "google_japanese_input_3_34_6260" / "predictions.jsonl",
         "google_run_manifest_sha256": ROOT / "methodology" / "google_run_manifest.json",
+        "gemini_3_1_raw_submission_sha256": ROOT / "results" / "runs" / "gemini_3_1_pro_high" / "raw_response.md",
+        "gemini_3_1_predictions_sha256": ROOT / "results" / "runs" / "gemini_3_1_pro_high" / "predictions.jsonl",
+        "gemini_3_1_submission_metadata_sha256": ROOT / "results" / "runs" / "gemini_3_1_pro_high" / "submission.json",
+        "gemini_3_7_raw_submission_sha256": ROOT / "results" / "runs" / "gemini_3_7_flash_high" / "raw_response.md",
+        "gemini_3_7_predictions_sha256": ROOT / "results" / "runs" / "gemini_3_7_flash_high" / "predictions.jsonl",
+        "gemini_3_7_submission_metadata_sha256": ROOT / "results" / "runs" / "gemini_3_7_flash_high" / "submission.json",
     }
     for key, path in published_hashes.items():
         if manifest[key] != sha256(path):
@@ -70,8 +83,19 @@ def main() -> None:
     board = json.loads((ROOT / "results" / "leaderboard.json").read_text(encoding="utf-8"))
     models_doc = json.loads((ROOT / "results" / "models.json").read_text(encoding="utf-8"))
     models = {row["model_id"]: row for row in models_doc["models"]}
-    if board["system_count"] != 24 or len(board["models"]) != 24 or set(models) != {row["model_id"] for row in board["models"]}:
-        raise RuntimeError("24-system leaderboard/model inventory mismatch")
+    expected_systems = manifest["system_count"]
+    if (
+        board["release"] != manifest["release"]
+        or board["questions_sha256"] != manifest["questions_sha256"]
+        or board["answer_key_sha256"] != manifest["answer_key_sha256"]
+    ):
+        raise RuntimeError("leaderboard release/hash metadata mismatch")
+    if (
+        board["system_count"] != expected_systems
+        or len(board["models"]) != expected_systems
+        or set(models) != {row["model_id"] for row in board["models"]}
+    ):
+        raise RuntimeError(f"{expected_systems}-system leaderboard/model inventory mismatch")
     if any(row["model_id"] == "ime_seq2seq_48m_cp2000_q5" for row in board["models"]):
         raise RuntimeError("excluded zero-score model is present")
     for row in board["models"]:
@@ -88,7 +112,7 @@ def main() -> None:
     score_map = {row["model_id"]: row["exact_400"] for row in board["models"]}
     run_root = ROOT / "results" / "runs"
     run_dirs = sorted(path for path in run_root.iterdir() if path.is_dir())
-    if len(run_dirs) != 24 or {path.name for path in run_dirs} != set(score_map):
+    if len(run_dirs) != expected_systems or {path.name for path in run_dirs} != set(score_map):
         raise RuntimeError("run directory inventory mismatch")
     for run_dir in run_dirs:
         predictions = read_jsonl(run_dir / "predictions.jsonl")
@@ -103,6 +127,14 @@ def main() -> None:
         if exact != score["fair_exact"] or exact != score_map[run_dir.name]:
             raise RuntimeError(f"{run_dir.name}: score mismatch")
 
+    for model_id in ("gemini_3_1_pro_high", "gemini_3_7_flash_high"):
+        run_dir = run_root / model_id
+        submission = json.loads((run_dir / "submission.json").read_text(encoding="utf-8"))
+        if submission["submission_sha256"] != sha256(run_dir / "raw_response.md"):
+            raise RuntimeError(f"{model_id}: raw submission hash mismatch")
+        if submission["prediction_count"] != 400 or submission["prediction_text_modified"]:
+            raise RuntimeError(f"{model_id}: invalid import disclosure")
+
     documentation = (
         ROOT / "README.md",
         ROOT / "README.zh-CN.md",
@@ -112,9 +144,9 @@ def main() -> None:
     )
     for readme in documentation[:3]:
         text = readme.read_text(encoding="utf-8")
-        if "⚠️" not in text or "400" not in text or "24" not in text:
+        if "⚠️" not in text or "400" not in text or str(expected_systems) not in text:
             raise RuntimeError(f"{readme.name}: leaderboard/provenance disclosure missing")
-        for rank in range(1, 25):
+        for rank in range(1, expected_systems + 1):
             if f"| {rank} |" not in text:
                 raise RuntimeError(f"{readme.name}: leaderboard rank {rank} missing")
         displayed_scores = {

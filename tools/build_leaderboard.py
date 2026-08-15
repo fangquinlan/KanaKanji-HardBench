@@ -4,7 +4,9 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
+import statistics
 from pathlib import Path
 
 
@@ -12,27 +14,102 @@ ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
 
 
+def read_jsonl(path: Path) -> list[dict]:
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
 def main() -> None:
     board = json.loads((RESULTS / "leaderboard.json").read_text(encoding="utf-8"))
     metadata_document = json.loads((RESULTS / "models.json").read_text(encoding="utf-8"))
     metadata = {row["model_id"]: row for row in metadata_document["models"]}
-    ids = {row["model_id"] for row in board["models"]}
-    if ids != set(metadata):
-        raise RuntimeError(f"model metadata mismatch: missing={sorted(ids-set(metadata))}, extra={sorted(set(metadata)-ids)}")
+    previous = {row["model_id"]: row for row in board["models"]}
+    run_dirs = sorted(path for path in (RESULTS / "runs").iterdir() if path.is_dir())
+    run_ids = {path.name for path in run_dirs}
+    if run_ids != set(metadata):
+        raise RuntimeError(
+            f"model metadata mismatch: missing={sorted(run_ids-set(metadata))}, "
+            f"extra={sorted(set(metadata)-run_ids)}"
+        )
 
     enriched = []
-    for row in board["models"]:
-        meta = metadata[row["model_id"]]
+    all_details: dict[str, list[dict]] = {}
+    for run_dir in run_dirs:
+        model_id = run_dir.name
+        meta = metadata[model_id]
+        old = previous.get(model_id, {})
+        score = json.loads((run_dir / "score.json").read_text(encoding="utf-8"))
+        details = read_jsonl(run_dir / "score_details.jsonl")
+        if len(details) != 400:
+            raise RuntimeError(f"{model_id}: expected 400 score details")
+        all_details[model_id] = details
+        base_exact = sum(row["fair_exact"] for row in details[:300])
+        round2_exact = sum(row["fair_exact"] for row in details[300:])
+        display_name = old.get("display_name", meta.get("display_name"))
+        family = old.get("family", meta.get("family"))
+        calibrator = old.get("calibrator", meta.get("calibrator", False))
+        if not display_name or not family:
+            raise RuntimeError(f"{model_id}: display_name/family metadata is missing")
         enriched.append(
             {
-                **row,
+                "model_id": model_id,
+                "display_name": display_name,
+                "family": family,
+                "calibrator": calibrator,
+                "exact_400": score["fair_exact"],
+                "accuracy_400": score["fair_exact_accuracy"],
+                "base_exact_300": base_exact,
+                "round2_exact_100": round2_exact,
+                "round2_accuracy": round2_exact / 100,
+                "micro_cer": score["micro_cer"],
+                "category_scores": score["category_scores"],
                 "official": meta["official"],
                 "provenance_status": meta["provenance_status"],
                 "source_url": meta.get("source_url"),
                 "provenance_note": meta["note"],
             }
         )
-    output = {**board, "provenance_definition": metadata_document["official_definition"], "models": enriched}
+    enriched.sort(key=lambda row: (-row["exact_400"], row["micro_cer"], row["model_id"]))
+    for rank, row in enumerate(enriched, 1):
+        row["rank"] = rank
+
+    category_summary = {}
+    category_names = sorted(enriched[0]["category_scores"])
+    for category in category_names:
+        accuracies = [row["category_scores"][category]["accuracy"] for row in enriched]
+        category_summary[category] = {
+            "items": enriched[0]["category_scores"][category]["items"],
+            "mean_accuracy": statistics.mean(accuracies),
+            "median_accuracy": statistics.median(accuracies),
+            "best_accuracy": max(accuracies),
+        }
+    exact_scores = [row["exact_400"] for row in enriched]
+    round2_scores = [row["round2_exact_100"] for row in enriched]
+    per_item_correct = [
+        sum(all_details[model_id][index]["fair_exact"] for model_id in all_details)
+        for index in range(400)
+    ]
+    difficulty = {
+        "median_score_400": statistics.median(exact_scores),
+        "best_score_400": max(exact_scores),
+        "median_round2_score_100": statistics.median(round2_scores),
+        "all_systems_wrong_items": sum(value == 0 for value in per_item_correct),
+        "all_systems_correct_items": sum(value == len(enriched) for value in per_item_correct),
+        "category_summary": category_summary,
+    }
+    output = {
+        **board,
+        "release": "AFH-400 v3.3",
+        "questions_sha256": sha256(ROOT / "data" / "questions.jsonl"),
+        "answer_key_sha256": sha256(ROOT / "data" / "answer_key.jsonl"),
+        "system_count": len(enriched),
+        "difficulty": difficulty,
+        "provenance_definition": metadata_document["official_definition"],
+        "models": enriched,
+    }
     (RESULTS / "leaderboard.json").write_text(
         json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
@@ -49,7 +126,7 @@ def main() -> None:
             writer.writerow({field: row.get(field) for field in fields})
 
     lines = [
-        "# AFH-400 v3.2 Leaderboard",
+        f"# {output['release']} Leaderboard",
         "",
         "[English](../README.md) · [简体中文](../README.zh-CN.md) · [日本語](../README.ja.md)",
         "",
@@ -61,6 +138,7 @@ def main() -> None:
     labels = {
         "official_upstream": "Official upstream",
         "official_product": "Official product",
+        "official_service_user_submission": "Official service · user-supplied run",
         "unofficial_derivative": "⚠️ **Unofficial / experimental**",
     }
     for row in enriched:
@@ -81,11 +159,13 @@ def main() -> None:
             "",
             "**⚠️ Unofficial / experimental** includes local fine-tunes, merges, reconstructed checkpoints, and in-house continuations. See [`models.json`](models.json) for itemized provenance.",
             "",
-            "† Zenz v3.2 small, Jinen v2 small, and Shion v4.4 FP32 were used as equally weighted reference families during aggregate difficulty calibration of the added 100 items. The other 21 systems were not used for selection.",
+            f"† Zenz v3.2 small, Jinen v2 small, and Shion v4.4 FP32 were used as equally weighted reference families during aggregate difficulty calibration of the added 100 items. The other {len(enriched) - 3} systems were not used for selection.",
+            "",
+            "Hosted-model rows marked as user-supplied preserve the submitted outputs and file hashes, but the benchmark runner did not independently attest service-side model routing or reasoning settings.",
             "",
         ]
     )
-    (RESULTS / "LEADERBOARD.md").write_text("\n".join(lines), encoding="utf-8")
+    (RESULTS / "LEADERBOARD.md").write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

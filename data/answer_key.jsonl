@@ -74,7 +74,7 @@
 {"id":"AFH-074","canonical_output":"孝心","accepted_outputs":["孝心"]}
 {"id":"AFH-075","canonical_output":"口演","accepted_outputs":["口演"]}
 {"id":"AFH-076","canonical_output":"霜降","accepted_outputs":["霜降"]}
-{"id":"AFH-077","canonical_output":"乾季","accepted_outputs":["乾季"]}
+{"id":"AFH-077","canonical_output":"乾季","accepted_outputs":["乾季","乾期"]}
 {"id":"AFH-078","canonical_output":"昇降","accepted_outputs":["昇降"]}
 {"id":"AFH-079","canonical_output":"憲章","accepted_outputs":["憲章"]}
 {"id":"AFH-080","canonical_output":"態勢","accepted_outputs":["態勢"]}
@@ -194,7 +194,7 @@
 {"id":"AFH-194","canonical_output":"大勢","accepted_outputs":["大勢"]}
 {"id":"AFH-195","canonical_output":"後悔","accepted_outputs":["後悔"]}
 {"id":"AFH-196","canonical_output":"後頭","accepted_outputs":["後頭"]}
-{"id":"AFH-197","canonical_output":"間髪を入れず","accepted_outputs":["間髪を入れず"]}
+{"id":"AFH-197","canonical_output":"間髪を入れず","accepted_outputs":["間髪を入れず","間髪を容れず"]}
 {"id":"AFH-198","canonical_output":"百家争鳴","accepted_outputs":["百家争鳴"]}
 {"id":"AFH-199","canonical_output":"寒気","accepted_outputs":["寒気"]}
 {"id":"AFH-200","canonical_output":"船主","accepted_outputs":["船主"]}
@@ -343,7 +343,7 @@
 {"id":"AFH-343","canonical_output":"ひもとく","accepted_outputs":["ひもとく","繙く","紐解く"]}
 {"id":"AFH-344","canonical_output":"うかがう","accepted_outputs":["うかがう","窺う"]}
 {"id":"AFH-345","canonical_output":"立ちかねる","accepted_outputs":["立ちかねる","立ち兼ねる"]}
-{"id":"AFH-346","canonical_output":"せんない","accepted_outputs":["せんない","詮ない"]}
+{"id":"AFH-346","canonical_output":"せんない","accepted_outputs":["せんない","詮ない","詮無い"]}
 {"id":"AFH-347","canonical_output":"おざなりになる","accepted_outputs":["おざなりになる"]}
 {"id":"AFH-348","canonical_output":"あだにする","accepted_outputs":["あだにする","仇にする"]}
 {"id":"AFH-349","canonical_output":"むげにする","accepted_outputs":["むげにする","無下にする"]}
@@ -389,7 +389,7 @@
 {"id":"AFH-389","canonical_output":"清掃","accepted_outputs":["清掃"]}
 {"id":"AFH-390","canonical_output":"生気が失せた","accepted_outputs":["生気が失せた","精気が失せた"]}
 {"id":"AFH-391","canonical_output":"成層","accepted_outputs":["成層"]}
-{"id":"AFH-392","canonical_output":"蒼海","accepted_outputs":["蒼海"]}
+{"id":"AFH-392","canonical_output":"蒼海","accepted_outputs":["蒼海","滄海"]}
 {"id":"AFH-393","canonical_output":"大洋","accepted_outputs":["大洋"]}
 {"id":"AFH-394","canonical_output":"提唱","accepted_outputs":["提唱"]}
 {"id":"AFH-395","canonical_output":"東経","accepted_outputs":["東経"]}

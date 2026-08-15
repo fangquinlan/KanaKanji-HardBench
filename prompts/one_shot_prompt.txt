@@ -4,7 +4,7 @@
 1. 変換するのは input に対応する部分だけです。context を繰り返さないでください。
 2. 各 prediction には変換後の文字列だけを入れてください。説明は不要です。
 3. 次のJSONオブジェクトだけを返してください。Markdownコードフェンスは禁止です。
-{"benchmark":"AFH-400-v3.2","predictions":[{"id":"AFH-001","prediction":"..."},...,{"id":"AFH-400","prediction":"..."}]}
+{"benchmark":"AFH-400-v3.3","predictions":[{"id":"AFH-001","prediction":"..."},...,{"id":"AFH-400","prediction":"..."}]}
 4. 400件を提示順のまま、欠落・重複なく返してください。
 
 採点外の例:

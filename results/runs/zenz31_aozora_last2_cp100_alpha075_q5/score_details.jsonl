@@ -74,7 +74,7 @@
 {"id":"AFH-074","category":"contextual_homophone","prediction":"更新","canonical_output":"孝心","accepted_outputs":["孝心"],"fair_exact":false,"canonical_exact":false,"nfkc_exact":false,"min_edit_distance":2}
 {"id":"AFH-075","category":"contextual_homophone","prediction":"公演","canonical_output":"口演","accepted_outputs":["口演"],"fair_exact":false,"canonical_exact":false,"nfkc_exact":false,"min_edit_distance":1}
 {"id":"AFH-076","category":"contextual_homophone","prediction":"草稿","canonical_output":"霜降","accepted_outputs":["霜降"],"fair_exact":false,"canonical_exact":false,"nfkc_exact":false,"min_edit_distance":2}
-{"id":"AFH-077","category":"contextual_homophone","prediction":"乾季","canonical_output":"乾季","accepted_outputs":["乾季"],"fair_exact":true,"canonical_exact":true,"nfkc_exact":true,"min_edit_distance":0}
+{"id":"AFH-077","category":"contextual_homophone","prediction":"乾季","canonical_output":"乾季","accepted_outputs":["乾季","乾期"],"fair_exact":true,"canonical_exact":true,"nfkc_exact":true,"min_edit_distance":0}
 {"id":"AFH-078","category":"contextual_homophone","prediction":"昇降","canonical_output":"昇降","accepted_outputs":["昇降"],"fair_exact":true,"canonical_exact":true,"nfkc_exact":true,"min_edit_distance":0}
 {"id":"AFH-079","category":"contextual_homophone","prediction":"検証","canonical_output":"憲章","accepted_outputs":["憲章"],"fair_exact":false,"canonical_exact":false,"nfkc_exact":false,"min_edit_distance":2}
 {"id":"AFH-080","category":"contextual_homophone","prediction":"体制","canonical_output":"態勢","accepted_outputs":["態勢"],"fair_exact":false,"canonical_exact":false,"nfkc_exact":false,"min_edit_distance":2}
@@ -194,7 +194,7 @@
 {"id":"AFH-194","category":"contextual_homophone","prediction":"体制","canonical_output":"大勢","accepted_outputs":["大勢"],"fair_exact":false,"canonical_exact":false,"nfkc_exact":false,"min_edit_distance":2}
 {"id":"AFH-195","category":"contextual_homophone","prediction":"後悔","canonical_output":"後悔","accepted_outputs":["後悔"],"fair_exact":true,"canonical_exact":true,"nfkc_exact":true,"min_edit_distance":0}
 {"id":"AFH-196","category":"contextual_homophone","prediction":"後頭","canonical_output":"後頭","accepted_outputs":["後頭"],"fair_exact":true,"canonical_exact":true,"nfkc_exact":true,"min_edit_distance":0}
-{"id":"AFH-197","category":"fixed_collocation","prediction":"カンハツを入れず","canonical_output":"間髪を入れず","accepted_outputs":["間髪を入れず"],"fair_exact":false,"canonical_exact":false,"nfkc_exact":false,"min_edit_distance":4}
+{"id":"AFH-197","category":"fixed_collocation","prediction":"カンハツを入れず","canonical_output":"間髪を入れず","accepted_outputs":["間髪を入れず","間髪を容れず"],"fair_exact":false,"canonical_exact":false,"nfkc_exact":false,"min_edit_distance":4}
 {"id":"AFH-198","category":"fixed_collocation","prediction":"百科総命","canonical_output":"百家争鳴","accepted_outputs":["百家争鳴"],"fair_exact":false,"canonical_exact":false,"nfkc_exact":false,"min_edit_distance":3}
 {"id":"AFH-199","category":"contextual_homophone","prediction":"歓喜","canonical_output":"寒気","accepted_outputs":["寒気"],"fair_exact":false,"canonical_exact":false,"nfkc_exact":false,"min_edit_distance":2}
 {"id":"AFH-200","category":"boundary_compound","prediction":"船主","canonical_output":"船主","accepted_outputs":["船主"],"fair_exact":true,"canonical_exact":true,"nfkc_exact":true,"min_edit_distance":0}
@@ -343,7 +343,7 @@
 {"id":"AFH-343","category":"phrase_segmentation","prediction":"紐解く","canonical_output":"ひもとく","accepted_outputs":["ひもとく","繙く","紐解く"],"fair_exact":true,"canonical_exact":false,"nfkc_exact":true,"min_edit_distance":0}
 {"id":"AFH-344","category":"phrase_segmentation","prediction":"伺う","canonical_output":"うかがう","accepted_outputs":["うかがう","窺う"],"fair_exact":false,"canonical_exact":false,"nfkc_exact":false,"min_edit_distance":1}
 {"id":"AFH-345","category":"phrase_segmentation","prediction":"立ちかねる","canonical_output":"立ちかねる","accepted_outputs":["立ちかねる","立ち兼ねる"],"fair_exact":true,"canonical_exact":true,"nfkc_exact":true,"min_edit_distance":0}
-{"id":"AFH-346","category":"phrase_segmentation","prediction":"船内","canonical_output":"せんない","accepted_outputs":["せんない","詮ない"],"fair_exact":false,"canonical_exact":false,"nfkc_exact":false,"min_edit_distance":3}
+{"id":"AFH-346","category":"phrase_segmentation","prediction":"船内","canonical_output":"せんない","accepted_outputs":["せんない","詮ない","詮無い"],"fair_exact":false,"canonical_exact":false,"nfkc_exact":false,"min_edit_distance":3}
 {"id":"AFH-347","category":"phrase_segmentation","prediction":"おざなりになる","canonical_output":"おざなりになる","accepted_outputs":["おざなりになる"],"fair_exact":true,"canonical_exact":true,"nfkc_exact":true,"min_edit_distance":0}
 {"id":"AFH-348","category":"phrase_segmentation","prediction":"あだにする","canonical_output":"あだにする","accepted_outputs":["あだにする","仇にする"],"fair_exact":true,"canonical_exact":true,"nfkc_exact":true,"min_edit_distance":0}
 {"id":"AFH-349","category":"phrase_segmentation","prediction":"無下にする","canonical_output":"むげにする","accepted_outputs":["むげにする","無下にする"],"fair_exact":true,"canonical_exact":false,"nfkc_exact":true,"min_edit_distance":0}
@@ -389,7 +389,7 @@
 {"id":"AFH-389","category":"contextual_homophone_new","prediction":"清掃","canonical_output":"清掃","accepted_outputs":["清掃"],"fair_exact":true,"canonical_exact":true,"nfkc_exact":true,"min_edit_distance":0}
 {"id":"AFH-390","category":"contextual_homophone_new","prediction":"性器が失せた","canonical_output":"生気が失せた","accepted_outputs":["生気が失せた","精気が失せた"],"fair_exact":false,"canonical_exact":false,"nfkc_exact":false,"min_edit_distance":2}
 {"id":"AFH-391","category":"contextual_homophone_new","prediction":"清掃","canonical_output":"成層","accepted_outputs":["成層"],"fair_exact":false,"canonical_exact":false,"nfkc_exact":false,"min_edit_distance":2}
-{"id":"AFH-392","category":"contextual_homophone_new","prediction":"爽快","canonical_output":"蒼海","accepted_outputs":["蒼海"],"fair_exact":false,"canonical_exact":false,"nfkc_exact":false,"min_edit_distance":2}
+{"id":"AFH-392","category":"contextual_homophone_new","prediction":"爽快","canonical_output":"蒼海","accepted_outputs":["蒼海","滄海"],"fair_exact":false,"canonical_exact":false,"nfkc_exact":false,"min_edit_distance":2}
 {"id":"AFH-393","category":"contextual_homophone_new","prediction":"太陽","canonical_output":"大洋","accepted_outputs":["大洋"],"fair_exact":false,"canonical_exact":false,"nfkc_exact":false,"min_edit_distance":2}
 {"id":"AFH-394","category":"contextual_homophone_new","prediction":"提唱","canonical_output":"提唱","accepted_outputs":["提唱"],"fair_exact":true,"canonical_exact":true,"nfkc_exact":true,"min_edit_distance":0}
 {"id":"AFH-395","category":"contextual_homophone_new","prediction":"統計","canonical_output":"東経","accepted_outputs":["東経"],"fair_exact":false,"canonical_exact":false,"nfkc_exact":false,"min_edit_distance":2}

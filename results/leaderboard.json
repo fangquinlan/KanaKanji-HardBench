@@ -1,14 +1,142 @@
 {
   "schema_version": 1,
-  "release": "AFH-400 v3.2",
+  "release": "AFH-400 v3.3",
   "questions_sha256": "d1a16c3584ba5d5ddebd95f6f86070b59dcc51457983fe47445de92ef579ed48",
-  "answer_key_sha256": "72c860ce698f74e4cc102af6a3ec64a8cbb25c6a716d4299d2e604dad0b31e0b",
-  "system_count": 24,
+  "answer_key_sha256": "ef313e41f3911b2f250b5c1051400739a6ca8c7e4d759169f63ad6cb8d6a1abc",
+  "system_count": 26,
   "excluded": [
     "ime_seq2seq_48m_cp2000_q5"
   ],
   "sort": "fair exact descending, then micro-CER ascending",
   "models": [
+    {
+      "model_id": "gemini_3_1_pro_high",
+      "display_name": "Gemini 3.1 Pro (High)",
+      "family": "Gemini",
+      "calibrator": false,
+      "exact_400": 384,
+      "accuracy_400": 0.96,
+      "base_exact_300": 284,
+      "round2_exact_100": 100,
+      "round2_accuracy": 1.0,
+      "micro_cer": 0.025021570319240724,
+      "category_scores": {
+        "boundary_compound": {
+          "items": 23,
+          "fair_exact": 21,
+          "accuracy": 0.9130434782608695
+        },
+        "contextual_homophone": {
+          "items": 202,
+          "fair_exact": 188,
+          "accuracy": 0.9306930693069307
+        },
+        "contextual_homophone_new": {
+          "items": 25,
+          "fair_exact": 25,
+          "accuracy": 1.0
+        },
+        "fixed_collocation": {
+          "items": 45,
+          "fair_exact": 45,
+          "accuracy": 1.0
+        },
+        "idiomatic_phrase": {
+          "items": 25,
+          "fair_exact": 25,
+          "accuracy": 1.0
+        },
+        "orthographic_verb": {
+          "items": 15,
+          "fair_exact": 15,
+          "accuracy": 1.0
+        },
+        "phrase_segmentation": {
+          "items": 20,
+          "fair_exact": 20,
+          "accuracy": 1.0
+        },
+        "predicate_collocation": {
+          "items": 15,
+          "fair_exact": 15,
+          "accuracy": 1.0
+        },
+        "specialist_term": {
+          "items": 30,
+          "fair_exact": 30,
+          "accuracy": 1.0
+        }
+      },
+      "official": true,
+      "provenance_status": "official_service_user_submission",
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/",
+      "provenance_note": "Official hosted Google model name; predictions were supplied by the benchmark owner. Service-side model routing and the High setting were not independently attested by the runner.",
+      "rank": 1
+    },
+    {
+      "model_id": "gemini_3_7_flash_high",
+      "display_name": "Gemini 3.7 Flash (High)",
+      "family": "Gemini",
+      "calibrator": false,
+      "exact_400": 382,
+      "accuracy_400": 0.955,
+      "base_exact_300": 283,
+      "round2_exact_100": 99,
+      "round2_accuracy": 0.99,
+      "micro_cer": 0.025839793281653745,
+      "category_scores": {
+        "boundary_compound": {
+          "items": 23,
+          "fair_exact": 22,
+          "accuracy": 0.9565217391304348
+        },
+        "contextual_homophone": {
+          "items": 202,
+          "fair_exact": 187,
+          "accuracy": 0.9257425742574258
+        },
+        "contextual_homophone_new": {
+          "items": 25,
+          "fair_exact": 24,
+          "accuracy": 0.96
+        },
+        "fixed_collocation": {
+          "items": 45,
+          "fair_exact": 44,
+          "accuracy": 0.9777777777777777
+        },
+        "idiomatic_phrase": {
+          "items": 25,
+          "fair_exact": 25,
+          "accuracy": 1.0
+        },
+        "orthographic_verb": {
+          "items": 15,
+          "fair_exact": 15,
+          "accuracy": 1.0
+        },
+        "phrase_segmentation": {
+          "items": 20,
+          "fair_exact": 20,
+          "accuracy": 1.0
+        },
+        "predicate_collocation": {
+          "items": 15,
+          "fair_exact": 15,
+          "accuracy": 1.0
+        },
+        "specialist_term": {
+          "items": 30,
+          "fair_exact": 30,
+          "accuracy": 1.0
+        }
+      },
+      "official": true,
+      "provenance_status": "official_service_user_submission",
+      "source_url": "https://ai.google.dev/gemini-api/docs/models",
+      "provenance_note": "Official hosted Google model name; predictions were supplied by the benchmark owner. Service-side model routing and the High setting were not independently attested by the runner.",
+      "rank": 2
+    },
     {
       "model_id": "zenz25_medium_alpha05_q5",
       "display_name": "Zenz v2.5 medium α0.5 merge (Q5_K_M)",
@@ -67,11 +195,11 @@
           "accuracy": 0.7
         }
       },
-      "rank": 1,
       "official": false,
       "provenance_status": "unofficial_derivative",
       "source_url": null,
-      "provenance_note": "Local experimental alpha-0.5 merge derived from Zenz v2.5 medium; not published by the upstream Zenz author."
+      "provenance_note": "Local experimental alpha-0.5 merge derived from Zenz v2.5 medium; not published by the upstream Zenz author.",
+      "rank": 3
     },
     {
       "model_id": "zenz_v2_5_medium_bf16_official",
@@ -131,11 +259,11 @@
           "accuracy": 0.6
         }
       },
-      "rank": 2,
       "official": true,
       "provenance_status": "official_upstream",
       "source_url": "https://huggingface.co/Miwa-Keita/zenz-v2.5-medium",
-      "provenance_note": "Official upstream Zenz v2.5 medium checkpoint."
+      "provenance_note": "Official upstream Zenz v2.5 medium checkpoint.",
+      "rank": 4
     },
     {
       "model_id": "jinen_v2_small_q5_official",
@@ -195,11 +323,11 @@
           "accuracy": 0.6333333333333333
         }
       },
-      "rank": 3,
       "official": true,
       "provenance_status": "official_upstream",
       "source_url": "https://huggingface.co/togatogah/jinen-v2-small.gguf",
-      "provenance_note": "Official upstream Jinen v2 small Q5_K_M artifact."
+      "provenance_note": "Official upstream Jinen v2 small Q5_K_M artifact.",
+      "rank": 5
     },
     {
       "model_id": "zenz31_aozora_last2_cp100_alpha05_q5",
@@ -259,11 +387,11 @@
           "accuracy": 0.43333333333333335
         }
       },
-      "rank": 4,
       "official": false,
       "provenance_status": "unofficial_derivative",
       "source_url": null,
-      "provenance_note": "Local experimental Aozora fine-tune/merge; not an upstream Zenz release."
+      "provenance_note": "Local experimental Aozora fine-tune/merge; not an upstream Zenz release.",
+      "rank": 6
     },
     {
       "model_id": "zenz31_aozora_last2_cp100_alpha075_q5",
@@ -323,11 +451,11 @@
           "accuracy": 0.43333333333333335
         }
       },
-      "rank": 5,
       "official": false,
       "provenance_status": "unofficial_derivative",
       "source_url": null,
-      "provenance_note": "Local experimental Aozora fine-tune/merge; not an upstream Zenz release."
+      "provenance_note": "Local experimental Aozora fine-tune/merge; not an upstream Zenz release.",
+      "rank": 7
     },
     {
       "model_id": "zenz_v3_1_small_fp32",
@@ -387,11 +515,11 @@
           "accuracy": 0.43333333333333335
         }
       },
-      "rank": 6,
       "official": true,
       "provenance_status": "official_upstream",
       "source_url": "https://huggingface.co/Miwa-Keita/zenz-v3.1-small",
-      "provenance_note": "Official upstream Zenz v3.1 small checkpoint."
+      "provenance_note": "Official upstream Zenz v3.1 small checkpoint.",
+      "rank": 8
     },
     {
       "model_id": "zenz_v3_1_small_q5",
@@ -451,11 +579,11 @@
           "accuracy": 0.4666666666666667
         }
       },
-      "rank": 7,
       "official": true,
       "provenance_status": "official_upstream",
       "source_url": "https://huggingface.co/Miwa-Keita/zenz-v3.1-small-gguf",
-      "provenance_note": "Official upstream Zenz v3.1 small Q5_K_M artifact."
+      "provenance_note": "Official upstream Zenz v3.1 small Q5_K_M artifact.",
+      "rank": 9
     },
     {
       "model_id": "zenz31_aozora_ctx64_full_cp100_q5",
@@ -515,11 +643,11 @@
           "accuracy": 0.43333333333333335
         }
       },
-      "rank": 8,
       "official": false,
       "provenance_status": "unofficial_derivative",
       "source_url": null,
-      "provenance_note": "Local experimental Aozora context-64 checkpoint; not an upstream Zenz release."
+      "provenance_note": "Local experimental Aozora context-64 checkpoint; not an upstream Zenz release.",
+      "rank": 10
     },
     {
       "model_id": "zenz32_reconstructed_ctx64_cp75_q5",
@@ -579,11 +707,11 @@
           "accuracy": 0.3
         }
       },
-      "rank": 9,
       "official": false,
       "provenance_status": "unofficial_derivative",
       "source_url": null,
-      "provenance_note": "Locally reconstructed experimental checkpoint; not an upstream Zenz release."
+      "provenance_note": "Locally reconstructed experimental checkpoint; not an upstream Zenz release.",
+      "rank": 11
     },
     {
       "model_id": "zenz32_hard_cp20_alpha075_q5",
@@ -643,11 +771,11 @@
           "accuracy": 0.26666666666666666
         }
       },
-      "rank": 10,
       "official": false,
       "provenance_status": "unofficial_derivative",
       "source_url": null,
-      "provenance_note": "Local hard-set experimental checkpoint/merge; not an upstream Zenz release."
+      "provenance_note": "Local hard-set experimental checkpoint/merge; not an upstream Zenz release.",
+      "rank": 12
     },
     {
       "model_id": "zenz32_hard_cp20_q5",
@@ -707,11 +835,11 @@
           "accuracy": 0.26666666666666666
         }
       },
-      "rank": 11,
       "official": false,
       "provenance_status": "unofficial_derivative",
       "source_url": null,
-      "provenance_note": "Local hard-set experimental checkpoint; not an upstream Zenz release."
+      "provenance_note": "Local hard-set experimental checkpoint; not an upstream Zenz release.",
+      "rank": 13
     },
     {
       "model_id": "zenz32_hard_cp20_alpha05_q5",
@@ -771,11 +899,11 @@
           "accuracy": 0.26666666666666666
         }
       },
-      "rank": 12,
       "official": false,
       "provenance_status": "unofficial_derivative",
       "source_url": null,
-      "provenance_note": "Local hard-set experimental checkpoint/merge; not an upstream Zenz release."
+      "provenance_note": "Local hard-set experimental checkpoint/merge; not an upstream Zenz release.",
+      "rank": 14
     },
     {
       "model_id": "zenz32_hard_cp20_f32merge_q5",
@@ -835,11 +963,11 @@
           "accuracy": 0.26666666666666666
         }
       },
-      "rank": 13,
       "official": false,
       "provenance_status": "unofficial_derivative",
       "source_url": null,
-      "provenance_note": "Local hard-set FP32 merge experiment; not an upstream Zenz release."
+      "provenance_note": "Local hard-set FP32 merge experiment; not an upstream Zenz release.",
+      "rank": 15
     },
     {
       "model_id": "zenz32_hard_cp20_alpha0875_q5",
@@ -899,11 +1027,11 @@
           "accuracy": 0.26666666666666666
         }
       },
-      "rank": 14,
       "official": false,
       "provenance_status": "unofficial_derivative",
       "source_url": null,
-      "provenance_note": "Local hard-set experimental checkpoint/merge; not an upstream Zenz release."
+      "provenance_note": "Local hard-set experimental checkpoint/merge; not an upstream Zenz release.",
+      "rank": 16
     },
     {
       "model_id": "jinen_v7_cp1750_q5",
@@ -963,11 +1091,11 @@
           "accuracy": 0.4666666666666667
         }
       },
-      "rank": 15,
       "official": false,
       "provenance_status": "unofficial_derivative",
       "source_url": null,
-      "provenance_note": "Local experimental Jinen checkpoint; no upstream public release is claimed."
+      "provenance_note": "Local experimental Jinen checkpoint; no upstream public release is claimed.",
+      "rank": 17
     },
     {
       "model_id": "jinen_safe_alpha075_q5",
@@ -1027,11 +1155,11 @@
           "accuracy": 0.4666666666666667
         }
       },
-      "rank": 16,
       "official": false,
       "provenance_status": "unofficial_derivative",
       "source_url": null,
-      "provenance_note": "Local experimental safe/alpha merge; not an upstream Jinen release."
+      "provenance_note": "Local experimental safe/alpha merge; not an upstream Jinen release.",
+      "rank": 18
     },
     {
       "model_id": "zenz_v3_2_small_q5",
@@ -1091,11 +1219,11 @@
           "accuracy": 0.2
         }
       },
-      "rank": 17,
       "official": true,
       "provenance_status": "official_upstream",
       "source_url": "https://huggingface.co/Miwa-Keita/zenz-v3.2-small-gguf",
-      "provenance_note": "Official upstream Zenz v3.2 small Q5_K_M artifact."
+      "provenance_note": "Official upstream Zenz v3.2 small Q5_K_M artifact.",
+      "rank": 19
     },
     {
       "model_id": "jinen_safe_alpha050_q5",
@@ -1155,11 +1283,11 @@
           "accuracy": 0.5
         }
       },
-      "rank": 18,
       "official": false,
       "provenance_status": "unofficial_derivative",
       "source_url": null,
-      "provenance_note": "Local experimental safe/alpha merge; not an upstream Jinen release."
+      "provenance_note": "Local experimental safe/alpha merge; not an upstream Jinen release.",
+      "rank": 20
     },
     {
       "model_id": "jinen_safe_alpha025_q5",
@@ -1219,11 +1347,11 @@
           "accuracy": 0.5
         }
       },
-      "rank": 19,
       "official": false,
       "provenance_status": "unofficial_derivative",
       "source_url": null,
-      "provenance_note": "Local experimental safe/alpha merge; not an upstream Jinen release."
+      "provenance_note": "Local experimental safe/alpha merge; not an upstream Jinen release.",
+      "rank": 21
     },
     {
       "model_id": "jinen_v1_small_q5",
@@ -1283,11 +1411,11 @@
           "accuracy": 0.43333333333333335
         }
       },
-      "rank": 20,
       "official": true,
       "provenance_status": "official_upstream",
       "source_url": "https://huggingface.co/togatogah/jinen-v1-small.gguf",
-      "provenance_note": "Official upstream Jinen v1 small Q5_K_M artifact."
+      "provenance_note": "Official upstream Jinen v1 small Q5_K_M artifact.",
+      "rank": 22
     },
     {
       "model_id": "zenz_v3_2_xsmall_q5",
@@ -1347,11 +1475,11 @@
           "accuracy": 0.2
         }
       },
-      "rank": 21,
       "official": true,
       "provenance_status": "official_upstream",
       "source_url": "https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall-gguf",
-      "provenance_note": "Official upstream Zenz v3.2 xsmall Q5_K_M artifact."
+      "provenance_note": "Official upstream Zenz v3.2 xsmall Q5_K_M artifact.",
+      "rank": 23
     },
     {
       "model_id": "google_japanese_input_3_34_6260",
@@ -1411,11 +1539,11 @@
           "accuracy": 0.5666666666666667
         }
       },
-      "rank": 22,
       "official": true,
       "provenance_status": "official_product",
       "source_url": "https://www.google.co.jp/ime/",
-      "provenance_note": "Official Google Japanese Input desktop product, version 3.34.6260.0."
+      "provenance_note": "Official Google Japanese Input desktop product, version 3.34.6260.0.",
+      "rank": 24
     },
     {
       "model_id": "shion_v4_4_fp32_greedy",
@@ -1475,11 +1603,11 @@
           "accuracy": 0.4
         }
       },
-      "rank": 23,
       "official": false,
       "provenance_status": "unofficial_derivative",
       "source_url": null,
-      "provenance_note": "Local in-house continuation of Shion v4.2; Shion v4.4 is not an upstream public release."
+      "provenance_note": "Local in-house continuation of Shion v4.2; Shion v4.4 is not an upstream public release.",
+      "rank": 25
     },
     {
       "model_id": "shion_v4_4_int8_greedy",
@@ -1539,73 +1667,73 @@
           "accuracy": 0.4
         }
       },
-      "rank": 24,
       "official": false,
       "provenance_status": "unofficial_derivative",
       "source_url": null,
-      "provenance_note": "INT8 export of the local in-house Shion v4.4 continuation; not an upstream public release."
+      "provenance_note": "INT8 export of the local in-house Shion v4.4 continuation; not an upstream public release.",
+      "rank": 26
     }
   ],
   "difficulty": {
-    "median_score_400": 150.0,
-    "best_score_400": 222,
-    "median_round2_score_100": 68.0,
-    "all_systems_wrong_items": 90,
+    "median_score_400": 151.5,
+    "best_score_400": 384,
+    "median_round2_score_100": 68.5,
+    "all_systems_wrong_items": 5,
     "all_systems_correct_items": 38,
     "category_summary": {
       "boundary_compound": {
         "items": 23,
-        "mean_accuracy": 0.3351449275362319,
-        "median_accuracy": 0.30434782608695654,
-        "best_accuracy": 0.6086956521739131
+        "mean_accuracy": 0.38127090301003347,
+        "median_accuracy": 0.32608695652173914,
+        "best_accuracy": 0.9565217391304348
       },
       "contextual_homophone": {
         "items": 202,
-        "mean_accuracy": 0.265470297029703,
+        "mean_accuracy": 0.31645087585681647,
         "median_accuracy": 0.30198019801980197,
-        "best_accuracy": 0.46534653465346537
+        "best_accuracy": 0.9306930693069307
       },
       "contextual_homophone_new": {
         "items": 25,
-        "mean_accuracy": 0.32166666666666666,
-        "median_accuracy": 0.32,
-        "best_accuracy": 0.56
+        "mean_accuracy": 0.3723076923076923,
+        "median_accuracy": 0.33999999999999997,
+        "best_accuracy": 1.0
       },
       "fixed_collocation": {
         "items": 45,
-        "mean_accuracy": 0.2648148148148148,
-        "median_accuracy": 0.18888888888888888,
-        "best_accuracy": 0.8222222222222222
+        "mean_accuracy": 0.32051282051282054,
+        "median_accuracy": 0.2,
+        "best_accuracy": 1.0
       },
       "idiomatic_phrase": {
         "items": 25,
-        "mean_accuracy": 0.7933333333333333,
+        "mean_accuracy": 0.8092307692307692,
         "median_accuracy": 0.8,
-        "best_accuracy": 0.88
+        "best_accuracy": 1.0
       },
       "orthographic_verb": {
         "items": 15,
-        "mean_accuracy": 0.6416666666666667,
+        "mean_accuracy": 0.6692307692307692,
         "median_accuracy": 0.6666666666666666,
-        "best_accuracy": 0.9333333333333333
+        "best_accuracy": 1.0
       },
       "phrase_segmentation": {
         "items": 20,
-        "mean_accuracy": 0.8208333333333333,
-        "median_accuracy": 0.825,
-        "best_accuracy": 0.9
+        "mean_accuracy": 0.8346153846153846,
+        "median_accuracy": 0.85,
+        "best_accuracy": 1.0
       },
       "predicate_collocation": {
         "items": 15,
-        "mean_accuracy": 0.8888888888888888,
-        "median_accuracy": 0.9,
+        "mean_accuracy": 0.8974358974358975,
+        "median_accuracy": 0.9333333333333333,
         "best_accuracy": 1.0
       },
       "specialist_term": {
         "items": 30,
-        "mean_accuracy": 0.41250000000000003,
+        "mean_accuracy": 0.4576923076923077,
         "median_accuracy": 0.43333333333333335,
-        "best_accuracy": 0.7
+        "best_accuracy": 1.0
       }
     }
   },

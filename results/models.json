@@ -171,6 +171,26 @@
       "source_url": null,
       "base_model_url": "https://huggingface.co/esehe/shion-v4.2-small",
       "note": "INT8 export of the local in-house Shion v4.4 continuation; not an upstream public release."
+    },
+    {
+      "model_id": "gemini_3_1_pro_high",
+      "display_name": "Gemini 3.1 Pro (High)",
+      "family": "Gemini",
+      "calibrator": false,
+      "official": true,
+      "provenance_status": "official_service_user_submission",
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/",
+      "note": "Official hosted Google model name; predictions were supplied by the benchmark owner. Service-side model routing and the High setting were not independently attested by the runner."
+    },
+    {
+      "model_id": "gemini_3_7_flash_high",
+      "display_name": "Gemini 3.7 Flash (High)",
+      "family": "Gemini",
+      "calibrator": false,
+      "official": true,
+      "provenance_status": "official_service_user_submission",
+      "source_url": "https://ai.google.dev/gemini-api/docs/models",
+      "note": "Official hosted Google model name; predictions were supplied by the benchmark owner. Service-side model routing and the High setting were not independently attested by the runner."
     }
   ]
 }

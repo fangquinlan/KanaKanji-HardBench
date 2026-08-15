@@ -16,6 +16,25 @@ KanaKanji HardBench は、日本語のかな漢字変換モデルおよびデス
 
 ## リーダーボード
 
+<!-- leaderboard:start -->
+### 公式システム（10）
+
+| 順位 | モデル | 出所 | AFH-400 | 追加100問 | 従来300問 |
+|---:|---|---|---:|---:|---:|
+| 1 | [Gemini 3.1 Pro (High)](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/) | 公式サービス・ユーザー提供結果 | **384/400 (96.0%)** | 100 | 284 |
+| 2 | [Gemini 3.7 Flash (High)](https://ai.google.dev/gemini-api/docs/models) | 公式サービス・ユーザー提供結果 | **382/400 (95.5%)** | 99 | 283 |
+| 3 | [Zenz v2.5 medium (official BF16)](https://huggingface.co/Miwa-Keita/zenz-v2.5-medium) | 公式上流版 | **216/400 (54.0%)** | 77 | 139 |
+| 4 | [Jinen v2 small official (Q5_K_M)](https://huggingface.co/togatogah/jinen-v2-small.gguf) † | 公式上流版 | **180/400 (45.0%)** | 68 | 112 |
+| 5 | [Zenz v3.1 small (FP32)](https://huggingface.co/Miwa-Keita/zenz-v3.1-small) | 公式上流版 | **171/400 (42.8%)** | 72 | 99 |
+| 6 | [Zenz v3.1 small (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.1-small-gguf) | 公式上流版 | **170/400 (42.5%)** | 72 | 98 |
+| 7 | [Zenz v3.2 small (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-small-gguf) † | 公式上流版 | **147/400 (36.8%)** | 70 | 77 |
+| 8 | [Jinen v1 small (Q5_K_M)](https://huggingface.co/togatogah/jinen-v1-small.gguf) | 公式上流版 | **132/400 (33.0%)** | 61 | 71 |
+| 9 | [Zenz v3.2 xsmall (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall-gguf) | 公式上流版 | **123/400 (30.8%)** | 66 | 57 |
+| 10 | [Google 日本語入力 3.34.6260.0 (desktop TSF Top-1)](https://www.google.co.jp/ime/) | 公式製品 | **118/400 (29.5%)** | 55 | 63 |
+
+<details>
+<summary>全 27 システム（非公式・実験版を含む）を表示</summary>
+
 | 順位 | モデル | 出所 | AFH-400 | 追加100問 | 従来300問 |
 |---:|---|---|---:|---:|---:|
 | 1 | [Gemini 3.1 Pro (High)](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/) | 公式サービス・ユーザー提供結果 | **384/400 (96.0%)** | 100 | 284 |
@@ -28,7 +47,7 @@ KanaKanji HardBench は、日本語のかな漢字変換モデルおよびデス
 | 8 | [Zenz v3.1 small (FP32)](https://huggingface.co/Miwa-Keita/zenz-v3.1-small) | 公式上流版 | **171/400 (42.8%)** | 72 | 99 |
 | 9 | [Zenz v3.1 small (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.1-small-gguf) | 公式上流版 | **170/400 (42.5%)** | 72 | 98 |
 | 10 | Zenz v3.1 Aozora ctx64 full cp100 (Q5) | ⚠️ **非公式** | **169/400 (42.2%)** | 71 | 98 |
-| 11 | Wanxiang Zenz 3.2+ anime/dictionary v2 α0.75 (Q5_K_M) | ⚠️ **非公式** | **158/400 (39.5%)** | 69 | 89 |
+| 11 | Zenz 3.2+ anime/dictionary v2 α0.75 (Q5_K_M) | ⚠️ **非公式** | **158/400 (39.5%)** | 69 | 89 |
 | 12 | Zenz v3.2 reconstructed ctx64 cp75 (Q5) | ⚠️ **非公式** | **154/400 (38.5%)** | 70 | 84 |
 | 13 | Zenz v3.2 hard cp20 α0.75 (Q5) | ⚠️ **非公式** | **153/400 (38.2%)** | 69 | 84 |
 | 14 | Zenz v3.2 hard cp20 (Q5) | ⚠️ **非公式** | **153/400 (38.2%)** | 70 | 83 |
@@ -46,9 +65,10 @@ KanaKanji HardBench は、日本語のかな漢字変換モデルおよびデス
 | 26 | Shion v4.4 (FP32 greedy) † | ⚠️ **非公式** | **96/400 (24.0%)** | 60 | 36 |
 | 27 | Shion v4.4 (INT8 greedy) | ⚠️ **非公式** | **94/400 (23.5%)** | 57 | 37 |
 
-「公式」はテストしたモデルファイルまたはサービスの出所だけを表し、上流作者によるスコアの提出・検証・承認を意味しません。**⚠️ 非公式**はローカル実験成果物です。項目別の説明は [`results/models.json`](results/models.json) を参照してください。Gemini のホスト型モデル 2 件はベンチマーク所有者から提供された出力で、元ファイルとハッシュを保存していますが、サービス側のモデルルーティングと `High` 設定は独立に検証していません。† は追加 100 問の総合難易度調整で等しく参照した 3 モデルファミリーを示します。
+</details>
+<!-- leaderboard:end -->
 
-0 点だった `ime_seq2seq_48m_cp2000_q5` は、指定により本リリースのリーダーボードから除外しています。
+「公式」はテストしたモデルファイルまたはサービスの出所だけを表し、上流作者によるスコアの提出・検証・承認を意味しません。**⚠️ 非公式**はローカル実験成果物です。項目別の説明は [`results/models.json`](results/models.json) を参照してください。Gemini のホスト型モデル 2 件はベンチマーク所有者から提供された出力で、元ファイルとハッシュを保存していますが、サービス側のモデルルーティングと `High` 設定は独立に検証していません。† は追加 100 問の総合難易度調整で等しく参照した 3 モデルファミリーを示します。
 
 ## データセットの利用
 

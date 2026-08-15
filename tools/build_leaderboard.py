@@ -125,6 +125,33 @@ def main() -> None:
         for row in enriched:
             writer.writerow({field: row.get(field) for field in fields})
 
+    labels = {
+        "official_upstream": "Official upstream",
+        "official_product": "Official product",
+        "official_service_user_submission": "Official service · user-supplied run",
+        "unofficial_derivative": "⚠️ **Unofficial / experimental**",
+    }
+
+    def render_table(rows: list[dict], *, rerank: bool = False) -> list[str]:
+        table = [
+            "| Rank | Model | Family | Provenance | AFH-400 | Added 100 | Prior 300 |",
+            "|---:|---|---|---|---:|---:|---:|",
+        ]
+        for index, row in enumerate(rows, 1):
+            name = row["display_name"]
+            if row.get("source_url"):
+                name = f"[{name}]({row['source_url']})"
+            if row["calibrator"]:
+                name += " †"
+            rank = index if rerank else row["rank"]
+            table.append(
+                f"| {rank} | {name} | {row['family']} | {labels[row['provenance_status']]} | "
+                f"{row['exact_400']}/400 ({row['accuracy_400']:.1%}) | {row['round2_exact_100']}/100 | "
+                f"{row['base_exact_300']}/300 |"
+            )
+        return table
+
+    official = [row for row in enriched if row["official"]]
     lines = [
         f"# {output['release']} Leaderboard",
         "",
@@ -132,26 +159,17 @@ def main() -> None:
         "",
         "Scoring: NFC-normalized exact Top-1 match against every accepted output. Ties are ordered by micro-CER.",
         "",
-        "| Rank | Model | Family | Provenance | AFH-400 | Added 100 | Prior 300 |",
-        "|---:|---|---|---|---:|---:|---:|",
+        f"## Official systems ({len(official)})",
+        "",
+        *render_table(official, rerank=True),
+        "",
+        "<details>",
+        f"<summary>Show all {len(enriched)} systems, including unofficial / experimental entries</summary>",
+        "",
+        *render_table(enriched),
+        "",
+        "</details>",
     ]
-    labels = {
-        "official_upstream": "Official upstream",
-        "official_product": "Official product",
-        "official_service_user_submission": "Official service · user-supplied run",
-        "unofficial_derivative": "⚠️ **Unofficial / experimental**",
-    }
-    for row in enriched:
-        name = row["display_name"]
-        if row.get("source_url"):
-            name = f"[{name}]({row['source_url']})"
-        if row["calibrator"]:
-            name += " †"
-        lines.append(
-            f"| {row['rank']} | {name} | {row['family']} | {labels[row['provenance_status']]} | "
-            f"{row['exact_400']}/400 ({row['accuracy_400']:.1%}) | {row['round2_exact_100']}/100 | "
-            f"{row['base_exact_300']}/300 |"
-        )
     lines.extend(
         [
             "",

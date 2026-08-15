@@ -651,7 +651,7 @@
     },
     {
       "model_id": "wanxiang_zenz32_depth15_hardmine_v2_alpha075_q5",
-      "display_name": "Wanxiang Zenz 3.2+ anime/dictionary v2 α0.75 (Q5_K_M)",
+      "display_name": "Zenz 3.2+ anime/dictionary v2 α0.75 (Q5_K_M)",
       "family": "Zenz",
       "calibrator": false,
       "exact_400": 158,

@@ -15,6 +15,8 @@ ROOT = Path(__file__).resolve().parents[1]
 LOCALES = {
     "README.md": {
         "header": "| Rank | Model | Provenance | AFH-400 | Added 100 | Prior 300 |\n|---:|---|---|---:|---:|---:|",
+        "official_heading": "### Official systems ({official_count})",
+        "all_summary": "Show all {count} systems, including unofficial / experimental entries",
         "labels": {
             "official_upstream": "Official upstream",
             "official_product": "Official product",
@@ -24,6 +26,8 @@ LOCALES = {
     },
     "README.zh-CN.md": {
         "header": "| 排名 | 模型 | 来源 | AFH-400 | 新增100题 | 原300题 |\n|---:|---|---|---:|---:|---:|",
+        "official_heading": "### 官方模型（{official_count}）",
+        "all_summary": "展开全部 {count} 个系统（含非官方/实验性模型）",
         "labels": {
             "official_upstream": "上游官方",
             "official_product": "官方产品",
@@ -33,6 +37,8 @@ LOCALES = {
     },
     "README.ja.md": {
         "header": "| 順位 | モデル | 出所 | AFH-400 | 追加100問 | 従来300問 |\n|---:|---|---|---:|---:|---:|",
+        "official_heading": "### 公式システム（{official_count}）",
+        "all_summary": "全 {count} システム（非公式・実験版を含む）を表示",
         "labels": {
             "official_upstream": "公式上流版",
             "official_product": "公式製品",
@@ -47,21 +53,44 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def render_table(board: dict, locale: dict) -> str:
+def render_table(rows: list[dict], locale: dict, *, rerank: bool = False) -> str:
     lines = [locale["header"]]
-    for row in board["models"]:
+    for index, row in enumerate(rows, 1):
         name = row["display_name"]
         if row.get("source_url"):
             name = f"[{name}]({row['source_url']})"
         if row["calibrator"]:
             name += " †"
         provenance = locale["labels"][row["provenance_status"]]
+        rank = index if rerank else row["rank"]
         lines.append(
-            f"| {row['rank']} | {name} | {provenance} | "
+            f"| {rank} | {name} | {provenance} | "
             f"**{row['exact_400']}/400 ({row['accuracy_400']:.1%})** | "
             f"{row['round2_exact_100']} | {row['base_exact_300']} |"
         )
     return "\n".join(lines)
+
+
+def render_leaderboard_block(board: dict, locale: dict) -> str:
+    official = [row for row in board["models"] if row["official"]]
+    official_heading = locale["official_heading"].format(official_count=len(official))
+    all_summary = locale["all_summary"].format(count=board["system_count"])
+    return "\n".join(
+        [
+            "<!-- leaderboard:start -->",
+            official_heading,
+            "",
+            render_table(official, locale, rerank=True),
+            "",
+            "<details>",
+            f"<summary>{all_summary}</summary>",
+            "",
+            render_table(board["models"], locale),
+            "",
+            "</details>",
+            "<!-- leaderboard:end -->",
+        ]
+    )
 
 
 def main() -> None:
@@ -72,13 +101,17 @@ def main() -> None:
     for filename, locale in LOCALES.items():
         path = ROOT / filename
         text = path.read_text(encoding="utf-8")
-        table = render_table(board, locale)
-        updated, replacements = re.subn(
-            r"(?ms)^\| (?:Rank|排名|順位) \|.*?^\| \d+ \|.*?\|\r?\n(?=\r?\n)",
-            table + "\n",
-            text,
-            count=1,
-        )
+        block = render_leaderboard_block(board, locale)
+        marker_pattern = r"(?ms)^<!-- leaderboard:start -->\r?\n.*?^<!-- leaderboard:end -->\r?$"
+        if re.search(marker_pattern, text):
+            updated, replacements = re.subn(marker_pattern, block, text, count=1)
+        else:
+            updated, replacements = re.subn(
+                r"(?ms)^\| (?:Rank|排名|順位) \|.*?^\| \d+ \|.*?\|\r?\n(?=\r?\n)",
+                block + "\n",
+                text,
+                count=1,
+            )
         if replacements != 1:
             raise RuntimeError(f"{filename}: could not locate exactly one leaderboard table")
         updated = re.sub(r"AFH-400 v\d+\.\d+", board["release"], updated)

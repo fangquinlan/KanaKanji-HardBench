@@ -2,7 +2,7 @@
   "schema_version": 1,
   "created_utc": "2026-08-15T06:10:40.921813Z",
   "model_id": "wanxiang_zenz32_depth15_hardmine_v2_alpha075_q5",
-  "display_name": "Wanxiang Zenz 3.2+ anime/dictionary v2 α0.75 (Q5_K_M)",
+  "display_name": "Zenz 3.2+ anime/dictionary v2 α0.75 (Q5_K_M)",
   "official": false,
   "provenance_status": "unofficial_derivative",
   "provenance_note": "Zenz-derived fine-tune/interpolation enabled in the inspected Wanxiang Japanese input deployment; not an upstream Zenz release.",

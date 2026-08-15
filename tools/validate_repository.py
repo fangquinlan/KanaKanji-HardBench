@@ -160,6 +160,18 @@ def main() -> None:
         text = readme.read_text(encoding="utf-8")
         if "⚠️" not in text or "400" not in text or str(expected_systems) not in text:
             raise RuntimeError(f"{readme.name}: leaderboard/provenance disclosure missing")
+        if "<details>" not in text or "</details>" not in text:
+            raise RuntimeError(f"{readme.name}: collapsible full leaderboard missing")
+        official_section = text.split("<details>", 1)[0].split("<!-- leaderboard:start -->", 1)[-1]
+        if "⚠️" in official_section:
+            raise RuntimeError(f"{readme.name}: unofficial entry leaked into default leaderboard")
+        official_scores = [
+            int(exact)
+            for _, exact in re.findall(r"^\| (\d+) \|.*?\*\*(\d+)/400 ", official_section, flags=re.MULTILINE)
+        ]
+        expected_official_scores = [row["exact_400"] for row in board["models"] if row["official"]]
+        if official_scores != expected_official_scores:
+            raise RuntimeError(f"{readme.name}: default official leaderboard differs from leaderboard.json")
         for rank in range(1, expected_systems + 1):
             if f"| {rank} |" not in text:
                 raise RuntimeError(f"{readme.name}: leaderboard rank {rank} missing")

@@ -16,6 +16,25 @@ KanaKanji HardBench 是面向日语假名汉字转换模型和桌面输入法的
 
 ## 榜单
 
+<!-- leaderboard:start -->
+### 官方模型（10）
+
+| 排名 | 模型 | 来源 | AFH-400 | 新增100题 | 原300题 |
+|---:|---|---|---:|---:|---:|
+| 1 | [Gemini 3.1 Pro (High)](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/) | 官方服务·用户提交结果 | **384/400 (96.0%)** | 100 | 284 |
+| 2 | [Gemini 3.7 Flash (High)](https://ai.google.dev/gemini-api/docs/models) | 官方服务·用户提交结果 | **382/400 (95.5%)** | 99 | 283 |
+| 3 | [Zenz v2.5 medium (official BF16)](https://huggingface.co/Miwa-Keita/zenz-v2.5-medium) | 上游官方 | **216/400 (54.0%)** | 77 | 139 |
+| 4 | [Jinen v2 small official (Q5_K_M)](https://huggingface.co/togatogah/jinen-v2-small.gguf) † | 上游官方 | **180/400 (45.0%)** | 68 | 112 |
+| 5 | [Zenz v3.1 small (FP32)](https://huggingface.co/Miwa-Keita/zenz-v3.1-small) | 上游官方 | **171/400 (42.8%)** | 72 | 99 |
+| 6 | [Zenz v3.1 small (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.1-small-gguf) | 上游官方 | **170/400 (42.5%)** | 72 | 98 |
+| 7 | [Zenz v3.2 small (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-small-gguf) † | 上游官方 | **147/400 (36.8%)** | 70 | 77 |
+| 8 | [Jinen v1 small (Q5_K_M)](https://huggingface.co/togatogah/jinen-v1-small.gguf) | 上游官方 | **132/400 (33.0%)** | 61 | 71 |
+| 9 | [Zenz v3.2 xsmall (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall-gguf) | 上游官方 | **123/400 (30.8%)** | 66 | 57 |
+| 10 | [Google 日本語入力 3.34.6260.0 (desktop TSF Top-1)](https://www.google.co.jp/ime/) | 官方产品 | **118/400 (29.5%)** | 55 | 63 |
+
+<details>
+<summary>展开全部 27 个系统（含非官方/实验性模型）</summary>
+
 | 排名 | 模型 | 来源 | AFH-400 | 新增100题 | 原300题 |
 |---:|---|---|---:|---:|---:|
 | 1 | [Gemini 3.1 Pro (High)](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/) | 官方服务·用户提交结果 | **384/400 (96.0%)** | 100 | 284 |
@@ -28,7 +47,7 @@ KanaKanji HardBench 是面向日语假名汉字转换模型和桌面输入法的
 | 8 | [Zenz v3.1 small (FP32)](https://huggingface.co/Miwa-Keita/zenz-v3.1-small) | 上游官方 | **171/400 (42.8%)** | 72 | 99 |
 | 9 | [Zenz v3.1 small (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.1-small-gguf) | 上游官方 | **170/400 (42.5%)** | 72 | 98 |
 | 10 | Zenz v3.1 Aozora ctx64 full cp100 (Q5) | ⚠️ **非官方** | **169/400 (42.2%)** | 71 | 98 |
-| 11 | Wanxiang Zenz 3.2+ anime/dictionary v2 α0.75 (Q5_K_M) | ⚠️ **非官方** | **158/400 (39.5%)** | 69 | 89 |
+| 11 | Zenz 3.2+ anime/dictionary v2 α0.75 (Q5_K_M) | ⚠️ **非官方** | **158/400 (39.5%)** | 69 | 89 |
 | 12 | Zenz v3.2 reconstructed ctx64 cp75 (Q5) | ⚠️ **非官方** | **154/400 (38.5%)** | 70 | 84 |
 | 13 | Zenz v3.2 hard cp20 α0.75 (Q5) | ⚠️ **非官方** | **153/400 (38.2%)** | 69 | 84 |
 | 14 | Zenz v3.2 hard cp20 (Q5) | ⚠️ **非官方** | **153/400 (38.2%)** | 70 | 83 |
@@ -46,9 +65,10 @@ KanaKanji HardBench 是面向日语假名汉字转换模型和桌面输入法的
 | 26 | Shion v4.4 (FP32 greedy) † | ⚠️ **非官方** | **96/400 (24.0%)** | 60 | 36 |
 | 27 | Shion v4.4 (INT8 greedy) | ⚠️ **非官方** | **94/400 (23.5%)** | 57 | 37 |
 
-“官方”只描述受测模型文件或服务的来源，并不代表上游作者提交、核验或认可这些分数。**⚠️ 非官方**项目均为本地实验产物；逐项说明见 [`results/models.json`](results/models.json)。两份 Gemini 托管模型输出由测试集维护者提供，仓库保留其原始文件和哈希，但没有独立验证服务端模型路由及 `High` 设置。† 表示新增 100 题在总体难度校准时等权参考的三个模型家族。
+</details>
+<!-- leaderboard:end -->
 
-零分的 `ime_seq2seq_48m_cp2000_q5` 已按要求从本版榜单排除。
+“官方”只描述受测模型文件或服务的来源，并不代表上游作者提交、核验或认可这些分数。**⚠️ 非官方**项目均为本地实验产物；逐项说明见 [`results/models.json`](results/models.json)。两份 Gemini 托管模型输出由测试集维护者提供，仓库保留其原始文件和哈希，但没有独立验证服务端模型路由及 `High` 设置。† 表示新增 100 题在总体难度校准时等权参考的三个模型家族。
 
 ## 使用测试集
 

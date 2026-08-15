@@ -16,6 +16,25 @@ This is an independent community benchmark. It is not an official release of, or
 
 ## Leaderboard
 
+<!-- leaderboard:start -->
+### Official systems (10)
+
+| Rank | Model | Provenance | AFH-400 | Added 100 | Prior 300 |
+|---:|---|---|---:|---:|---:|
+| 1 | [Gemini 3.1 Pro (High)](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/) | Official service · user-supplied run | **384/400 (96.0%)** | 100 | 284 |
+| 2 | [Gemini 3.7 Flash (High)](https://ai.google.dev/gemini-api/docs/models) | Official service · user-supplied run | **382/400 (95.5%)** | 99 | 283 |
+| 3 | [Zenz v2.5 medium (official BF16)](https://huggingface.co/Miwa-Keita/zenz-v2.5-medium) | Official upstream | **216/400 (54.0%)** | 77 | 139 |
+| 4 | [Jinen v2 small official (Q5_K_M)](https://huggingface.co/togatogah/jinen-v2-small.gguf) † | Official upstream | **180/400 (45.0%)** | 68 | 112 |
+| 5 | [Zenz v3.1 small (FP32)](https://huggingface.co/Miwa-Keita/zenz-v3.1-small) | Official upstream | **171/400 (42.8%)** | 72 | 99 |
+| 6 | [Zenz v3.1 small (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.1-small-gguf) | Official upstream | **170/400 (42.5%)** | 72 | 98 |
+| 7 | [Zenz v3.2 small (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-small-gguf) † | Official upstream | **147/400 (36.8%)** | 70 | 77 |
+| 8 | [Jinen v1 small (Q5_K_M)](https://huggingface.co/togatogah/jinen-v1-small.gguf) | Official upstream | **132/400 (33.0%)** | 61 | 71 |
+| 9 | [Zenz v3.2 xsmall (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall-gguf) | Official upstream | **123/400 (30.8%)** | 66 | 57 |
+| 10 | [Google 日本語入力 3.34.6260.0 (desktop TSF Top-1)](https://www.google.co.jp/ime/) | Official product | **118/400 (29.5%)** | 55 | 63 |
+
+<details>
+<summary>Show all 27 systems, including unofficial / experimental entries</summary>
+
 | Rank | Model | Provenance | AFH-400 | Added 100 | Prior 300 |
 |---:|---|---|---:|---:|---:|
 | 1 | [Gemini 3.1 Pro (High)](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/) | Official service · user-supplied run | **384/400 (96.0%)** | 100 | 284 |
@@ -28,7 +47,7 @@ This is an independent community benchmark. It is not an official release of, or
 | 8 | [Zenz v3.1 small (FP32)](https://huggingface.co/Miwa-Keita/zenz-v3.1-small) | Official upstream | **171/400 (42.8%)** | 72 | 99 |
 | 9 | [Zenz v3.1 small (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.1-small-gguf) | Official upstream | **170/400 (42.5%)** | 72 | 98 |
 | 10 | Zenz v3.1 Aozora ctx64 full cp100 (Q5) | ⚠️ **Unofficial** | **169/400 (42.2%)** | 71 | 98 |
-| 11 | Wanxiang Zenz 3.2+ anime/dictionary v2 α0.75 (Q5_K_M) | ⚠️ **Unofficial** | **158/400 (39.5%)** | 69 | 89 |
+| 11 | Zenz 3.2+ anime/dictionary v2 α0.75 (Q5_K_M) | ⚠️ **Unofficial** | **158/400 (39.5%)** | 69 | 89 |
 | 12 | Zenz v3.2 reconstructed ctx64 cp75 (Q5) | ⚠️ **Unofficial** | **154/400 (38.5%)** | 70 | 84 |
 | 13 | Zenz v3.2 hard cp20 α0.75 (Q5) | ⚠️ **Unofficial** | **153/400 (38.2%)** | 69 | 84 |
 | 14 | Zenz v3.2 hard cp20 (Q5) | ⚠️ **Unofficial** | **153/400 (38.2%)** | 70 | 83 |
@@ -46,9 +65,10 @@ This is an independent community benchmark. It is not an official release of, or
 | 26 | Shion v4.4 (FP32 greedy) † | ⚠️ **Unofficial** | **96/400 (24.0%)** | 60 | 36 |
 | 27 | Shion v4.4 (INT8 greedy) | ⚠️ **Unofficial** | **94/400 (23.5%)** | 57 | 37 |
 
-**Official** describes artifact provenance only. Upstream authors did not submit or endorse these scores. **⚠️ Unofficial** entries are local experimental artifacts; see [`results/models.json`](results/models.json) for an itemized provenance statement. The two hosted Gemini outputs were supplied by the benchmark owner; their source files and hashes are preserved, but service-side routing and the `High` setting were not independently attested. † marks the three equally weighted reference families used for aggregate calibration of the added 100 items.
+</details>
+<!-- leaderboard:end -->
 
-The zero-score `ime_seq2seq_48m_cp2000_q5` run is intentionally excluded from this release.
+**Official** describes artifact provenance only. Upstream authors did not submit or endorse these scores. **⚠️ Unofficial** entries are local experimental artifacts; see [`results/models.json`](results/models.json) for an itemized provenance statement. The two hosted Gemini outputs were supplied by the benchmark owner; their source files and hashes are preserved, but service-side routing and the `High` setting were not independently attested. † marks the three equally weighted reference families used for aggregate calibration of the added 100 items.
 
 ## Use the dataset
 

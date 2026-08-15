@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "release": "AFH-400 v3.3",
-  "created_utc": "2026-08-15T06:18:29.2709680Z",
+  "created_utc": "2026-08-15T06:27:24.8685992Z",
   "base_release": "AFH-300 v2.2",
   "base_questions_sha256": "8648bb6b1a9eb06654022ccbee64e848d949517449ac3f0a47a0fca9e291eb8d",
   "base_answer_key_sha256": "bb1a9ea37b7a33275fd1b3fc99d0dc3c080fe497ccda1b8a65f2104a1f2883c4",
@@ -44,8 +44,8 @@
   "third_audit_decisions_sha256": "97b51b393236b485dfe5d36484367738e4d4df6d3b98ba977144382ed25df116",
   "third_audit_variants_added": 4,
   "third_audit_question_changes": 0,
-  "leaderboard_json_sha256": "5cee260ebfe111501acd57b62605c2b8a26e01513bcf1356c788478c5ba7aa50",
-  "leaderboard_csv_sha256": "a58db9fef5be6adf98fe13e0ce8024519517cc6c686ce6037e0380bcb280a5fe",
+  "leaderboard_json_sha256": "41341e1eaf7e7e4170057586b7bf632afbbcc120b59dc09078192aed37d34d74",
+  "leaderboard_csv_sha256": "b9c78039693e69e805580221963dd27884cec9fb5a825e96b7399839d8c2d1e8",
   "validation_sha256": "6e937e2929543ded5158c1cad23018d0b3c953f9db493bcf89692c37b641118d",
   "anonymous_variant_packet_sha256": "595553ecd7d44a1c6492ba6208c48545ea5f4e9b8a21bbe5d9d529f8da17124e",
   "anonymous_linguistic_audit_sha256": "4c4db355a78d33d387a6b8a938f6318712132c6280444b973ce1b019f07f9f3b",
@@ -58,7 +58,7 @@
   "gemini_3_7_predictions_sha256": "ab69531124e1ad07160e64cf1a547e71874b6cf9d2a84717214932f03ff84bc7",
   "gemini_3_7_submission_metadata_sha256": "b7570f03b9b86ca3e7f2b480be9ebbc21e5a6de006bd623fa12be0b906eddf45",
   "wanxiang_zenz_predictions_sha256": "329341a95e161a4752a5e3b02d00fe95f95a7590431f684af7096e9a10d936e2",
-  "wanxiang_zenz_run_manifest_sha256": "ebd4dfefb998fc7e0db747d9e3b9b96bd8ec8cf0c8305b383ab5adbfe147563a",
+  "wanxiang_zenz_run_manifest_sha256": "c101e128d3af728e559cf2850930d4c31692535597f27d5fba0726282702392a",
   "hosted_submission_identity_note": "Model labels and High settings were supplied by the benchmark owner; service-side routing was not independently attested.",
   "publication_snapshot": {
     "questions": "data/questions.jsonl",

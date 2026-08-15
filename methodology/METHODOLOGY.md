@@ -1,0 +1,33 @@
+# Methodology
+
+## Scope
+
+AFH-400 v3.2 evaluates Japanese kana-kanji conversion as an exact Top-1 task. Each item supplies a short left context and a katakana reading. A system must return only the surface string corresponding to the reading; the context itself is not part of the answer.
+
+The release contains one unscored example and 400 scored items. Items AFH-001–300 were frozen from AFH-300 v2.2. AFH-301–400 form a separately authored round with 25 contextual homophones, 25 idiomatic phrases, 15 orthographic verbs, 20 phrase-segmentation items, and 15 predicate-collocation items. Their left contexts contain 2–9 Unicode code points.
+
+## Scoring
+
+Predictions and accepted outputs are normalized to Unicode NFC. An item is correct if the entire prediction exactly equals any string in its predeclared `accepted_outputs` list. The primary score is the number correct out of 400. Micro character error rate is used only to order equal exact scores.
+
+## Difficulty calibration and its limitation
+
+The added round was selected from a 542-item candidate pool with equal aggregate weight assigned to Zenz v3.2 small, Jinen v2 small, and Shion v4.4 FP32. No family-specific error string was used as a positive selection target. Nevertheless, those three systems are calibration references rather than a fully unseen holdout; the other 21 systems were not involved in item selection.
+
+The provisional single-spelling key produced 32/100 for each reference system. Anonymous review of unmatched strings then added legitimate modern spellings to 42 items, repaired 19 underdetermined prompts, and replaced five residual edge cases. Every changed prompt was inferred again for all 24 systems, and every saved prediction was rescored against the same final key. Final added-round scores became 70/100 for Zenz v3.2 small, 68/100 for Jinen v2 small, and 60/100 for Shion v4.4 FP32. The increase is intentionally disclosed: much of the provisional apparent difficulty came from an overly narrow answer key rather than conversion ability.
+
+## Google Japanese Input protocol
+
+Google Japanese Input 3.34.6260.0 was exercised through the real Windows TSF profile. The runner seeded the left context, entered the reading through physical-key-style romaji events in hiragana mode, pressed Space once, and captured the converted segment. It then cancelled the conversion with Escape, so benchmark candidates were not committed into learning history. This protocol measures first-conversion Top-1 and may differ from interactive candidate-list use.
+
+## Provenance labels
+
+`official_upstream` means the tested artifact was published in the upstream model author's repository. `official_product` is used for the released Google desktop IME. `unofficial_derivative` covers all local fine-tunes, merges, reconstructed checkpoints, and in-house continuations. Official provenance does not mean that an upstream author ran, submitted, verified, or endorsed the score. See [`../results/models.json`](../results/models.json).
+
+## Reproducibility and known limitations
+
+- The full public predictions and per-item score details for all 24 systems are included under `results/runs/`.
+- Public answer keys make independent verification easy but also permit benchmark contamination; future serious comparisons should use a sealed holdout.
+- Exact-match benchmarks cannot capture every stylistic preference. The accepted-output audit reduces, but cannot eliminate, this limitation.
+- The benchmark emphasizes difficult disambiguation and orthography; it is not a frequency-weighted simulation of ordinary typing.
+- This is an independent community benchmark and is not an official AJIMEE-Bench release.

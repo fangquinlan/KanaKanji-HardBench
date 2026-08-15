@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "release": "AFH-400 v3.2",
+  "ok": true,
+  "question_count": 400,
+  "answer_count": 400,
+  "master_count": 400,
+  "run_count": 24,
+  "questions_sha256": "d1a16c3584ba5d5ddebd95f6f86070b59dcc51457983fe47445de92ef579ed48",
+  "answer_key_sha256": "72c860ce698f74e4cc102af6a3ec64a8cbb25c6a716d4299d2e604dad0b31e0b",
+  "master_sha256": "f30d3619f972db32536b0d76aff3af7250b3238f8c7ba85f348d5c60e136bbc2",
+  "category_counts": {
+    "boundary_compound": 23,
+    "contextual_homophone": 202,
+    "contextual_homophone_new": 25,
+    "fixed_collocation": 45,
+    "idiomatic_phrase": 25,
+    "orthographic_verb": 15,
+    "phrase_segmentation": 20,
+    "predicate_collocation": 15,
+    "specialist_term": 30
+  },
+  "new_round_context_length": {
+    "min": 2,
+    "max": 9
+  },
+  "new_round_reading_checks": 163,
+  "manual_reading_exceptions": [
+    {
+      "id": "AFH-323",
+      "input": "ミイダス",
+      "output": "見出す",
+      "sudachi": "ミダス"
+    },
+    {
+      "id": "AFH-329",
+      "input": "クグル",
+      "output": "潜る",
+      "sudachi": "モグル"
+    },
+    {
+      "id": "AFH-375",
+      "input": "ミヲコニスル",
+      "output": "身を粉にする",
+      "sudachi": "ミヲコナニスル"
+    },
+    {
+      "id": "AFH-379",
+      "input": "キカイ",
+      "output": "奇怪",
+      "sudachi": "キッカイ"
+    }
+  ],
+  "unknown_reading_failures": [],
+  "excluded_zero_model": "ime_seq2seq_48m_cp2000_q5"
+}

@@ -1,0 +1,6 @@
+{"id":"AFH-311","decision":"REPLACE_WITH_RESERVE_PHENOMENON","before":{"context_text":"後任として","input":"ススメル","canonical_output":"薦める"},"after":{"context_text":"琴を","input":"ヒク","canonical_output":"弾く"}}
+{"id":"AFH-320","decision":"REPLACE_WITH_RESERVE_PHENOMENON","before":{"context_text":"身を翻し攻撃を","input":"カワス","canonical_output":"かわす"},"after":{"context_text":"事態を","input":"シュウシュウスル","canonical_output":"収拾する"}}
+{"id":"AFH-336","decision":"REPLACE_WITH_RESERVE_PHENOMENON","before":{"context_text":"ほかに","input":"イイヨウガナイ","canonical_output":"言いようがない"},"after":{"context_text":"事情を","input":"シンシャクスル","canonical_output":"斟酌する"}}
+{"id":"AFH-380","decision":"REPLACE_WITH_RESERVE_PHENOMENON","before":{"context_text":"長々と拝聴した","input":"コウセツ","canonical_output":"高説"},"after":{"context_text":"測定用の","input":"ケイキ","canonical_output":"計器"}}
+{"id":"AFH-394","decision":"REPLACE_WITH_RESERVE_PHENOMENON","before":{"context_text":"歌を小声で","input":"テイショウスル","canonical_output":"低唱する"},"after":{"context_text":"新説の","input":"テイショウ","canonical_output":"提唱"}}
+{"id":"AFH-390","decision":"ACCEPT_VARIANT","added":["精気が失せた"],"reason":"anonymous review: 生気 and 精気 are synonymous and both fit the repaired context"}

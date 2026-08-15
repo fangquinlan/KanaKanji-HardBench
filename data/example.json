@@ -1,0 +1,8 @@
+{
+  "id": "AFH-EXAMPLE",
+  "scored": false,
+  "context_text": "天気予報では",
+  "input": "アスハアメ",
+  "suffix_text": "",
+  "prediction": "明日は雨"
+}

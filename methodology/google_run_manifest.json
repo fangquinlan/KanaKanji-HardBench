@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "label": "Google Japanese Input desktop 3.34.6260.0",
+  "system_type": "official_product",
+  "protocol": "Windows TSF; seeded left context; romanized reading in hiragana mode; Space once; captured the converted segment; Escape without commit",
+  "learning_policy": "Every conversion was cancelled with Escape, so no benchmark candidate was committed to learning history.",
+  "top1_definition": "Converted segment in the TSF text store after the first Space conversion",
+  "tip_file_version": "3.34.6260.0",
+  "tip_sha256": "9b07dff709c8d750370730d93514c8a0c0e21ba481b675a30314fb7b9fec3401",
+  "bridge_sha256": "86540028b719267f2d6b064396bd75682d0e2812ad5a6f4d5c7290879efa3285",
+  "final_questions_sha256": "d1a16c3584ba5d5ddebd95f6f86070b59dcc51457983fe47445de92ef579ed48",
+  "completed_predictions": 400,
+  "protocol_failures": 0,
+  "full_base_run_wall_seconds": 522.1096879999968,
+  "finalization": "Predictions for 24 prompts changed by the v3.1/v3.2 linguistic audit were freshly inferred on the repaired prompts; unchanged predictions were retained and the complete 400-item output was rescored."
+}

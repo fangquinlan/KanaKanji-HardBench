@@ -1,0 +1,22 @@
+* text=auto
+*.json text eol=lf
+*.jsonl text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.txt text eol=lf
+
+# These release artifacts are byte-addressed by SHA-256 in the manifest.
+# Keep their original CRLF bytes in Git instead of normalizing line endings.
+data/questions.jsonl -text whitespace=cr-at-eol
+data/answer_key.jsonl -text whitespace=cr-at-eol
+data/master.jsonl -text whitespace=cr-at-eol
+methodology/anonymous_variant_audit.v3.2.jsonl -text whitespace=cr-at-eol
+methodology/anonymous_variant_packet.v3.2.jsonl -text whitespace=cr-at-eol
+methodology/google_run_manifest.json -text whitespace=cr-at-eol
+methodology/round2_selection_report.json -text whitespace=cr-at-eol
+methodology/validation.json -text whitespace=cr-at-eol
+methodology/variant_decisions.v3.1.jsonl -text whitespace=cr-at-eol
+methodology/variant_decisions.v3.2.jsonl -text whitespace=cr-at-eol
+results/leaderboard.json -text whitespace=cr-at-eol
+results/leaderboard.csv -text whitespace=cr-at-eol
+results/runs/google_japanese_input_3_34_6260/predictions.jsonl -text whitespace=cr-at-eol

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "items": 400,
+  "fair_exact": 169,
+  "fair_exact_accuracy": 0.4225,
+  "canonical_exact": 145,
+  "canonical_exact_accuracy": 0.3625,
+  "nfkc_exact": 169,
+  "nfkc_exact_accuracy": 0.4225,
+  "micro_cer": 0.4006849315068493,
+  "edit_distance_total": 468,
+  "reference_characters": 1168,
+  "category_scores": {
+    "boundary_compound": {
+      "items": 23,
+      "fair_exact": 11,
+      "accuracy": 0.4782608695652174
+    },
+    "contextual_homophone": {
+      "items": 202,
+      "fair_exact": 66,
+      "accuracy": 0.32673267326732675
+    },
+    "contextual_homophone_new": {
+      "items": 25,
+      "fair_exact": 8,
+      "accuracy": 0.32
+    },
+    "fixed_collocation": {
+      "items": 45,
+      "fair_exact": 8,
+      "accuracy": 0.17777777777777778
+    },
+    "idiomatic_phrase": {
+      "items": 25,
+      "fair_exact": 19,
+      "accuracy": 0.76
+    },
+    "orthographic_verb": {
+      "items": 15,
+      "fair_exact": 13,
+      "accuracy": 0.8666666666666667
+    },
+    "phrase_segmentation": {
+      "items": 20,
+      "fair_exact": 17,
+      "accuracy": 0.85
+    },
+    "predicate_collocation": {
+      "items": 15,
+      "fair_exact": 14,
+      "accuracy": 0.9333333333333333
+    },
+    "specialist_term": {
+      "items": 30,
+      "fair_exact": 13,
+      "accuracy": 0.43333333333333335
+    }
+  }
+}

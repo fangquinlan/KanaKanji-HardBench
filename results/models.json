@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "official_definition": "Official means that the tested model artifact was published by the upstream model author, or that the tested system is an official product. It does not imply endorsement of this benchmark result.",
+  "models": [
+    {
+      "model_id": "zenz25_medium_alpha05_q5",
+      "official": false,
+      "provenance_status": "unofficial_derivative",
+      "source_url": null,
+      "note": "Local experimental alpha-0.5 merge derived from Zenz v2.5 medium; not published by the upstream Zenz author."
+    },
+    {
+      "model_id": "zenz_v2_5_medium_bf16_official",
+      "official": true,
+      "provenance_status": "official_upstream",
+      "source_url": "https://huggingface.co/Miwa-Keita/zenz-v2.5-medium",
+      "note": "Official upstream Zenz v2.5 medium checkpoint."
+    },
+    {
+      "model_id": "jinen_v2_small_q5_official",
+      "official": true,
+      "provenance_status": "official_upstream",
+      "source_url": "https://huggingface.co/togatogah/jinen-v2-small.gguf",
+      "note": "Official upstream Jinen v2 small Q5_K_M artifact."
+    },
+    {
+      "model_id": "zenz31_aozora_last2_cp100_alpha05_q5",
+      "official": false,
+      "provenance_status": "unofficial_derivative",
+      "source_url": null,
+      "note": "Local experimental Aozora fine-tune/merge; not an upstream Zenz release."
+    },
+    {
+      "model_id": "zenz31_aozora_last2_cp100_alpha075_q5",
+      "official": false,
+      "provenance_status": "unofficial_derivative",
+      "source_url": null,
+      "note": "Local experimental Aozora fine-tune/merge; not an upstream Zenz release."
+    },
+    {
+      "model_id": "zenz_v3_1_small_fp32",
+      "official": true,
+      "provenance_status": "official_upstream",
+      "source_url": "https://huggingface.co/Miwa-Keita/zenz-v3.1-small",
+      "note": "Official upstream Zenz v3.1 small checkpoint."
+    },
+    {
+      "model_id": "zenz_v3_1_small_q5",
+      "official": true,
+      "provenance_status": "official_upstream",
+      "source_url": "https://huggingface.co/Miwa-Keita/zenz-v3.1-small-gguf",
+      "note": "Official upstream Zenz v3.1 small Q5_K_M artifact."
+    },
+    {
+      "model_id": "zenz31_aozora_ctx64_full_cp100_q5",
+      "official": false,
+      "provenance_status": "unofficial_derivative",
+      "source_url": null,
+      "note": "Local experimental Aozora context-64 checkpoint; not an upstream Zenz release."
+    },
+    {
+      "model_id": "zenz32_reconstructed_ctx64_cp75_q5",
+      "official": false,
+      "provenance_status": "unofficial_derivative",
+      "source_url": null,
+      "note": "Locally reconstructed experimental checkpoint; not an upstream Zenz release."
+    },
+    {
+      "model_id": "zenz32_hard_cp20_alpha075_q5",
+      "official": false,
+      "provenance_status": "unofficial_derivative",
+      "source_url": null,
+      "note": "Local hard-set experimental checkpoint/merge; not an upstream Zenz release."
+    },
+    {
+      "model_id": "zenz32_hard_cp20_q5",
+      "official": false,
+      "provenance_status": "unofficial_derivative",
+      "source_url": null,
+      "note": "Local hard-set experimental checkpoint; not an upstream Zenz release."
+    },
+    {
+      "model_id": "zenz32_hard_cp20_alpha05_q5",
+      "official": false,
+      "provenance_status": "unofficial_derivative",
+      "source_url": null,
+      "note": "Local hard-set experimental checkpoint/merge; not an upstream Zenz release."
+    },
+    {
+      "model_id": "zenz32_hard_cp20_f32merge_q5",
+      "official": false,
+      "provenance_status": "unofficial_derivative",
+      "source_url": null,
+      "note": "Local hard-set FP32 merge experiment; not an upstream Zenz release."
+    },
+    {
+      "model_id": "zenz32_hard_cp20_alpha0875_q5",
+      "official": false,
+      "provenance_status": "unofficial_derivative",
+      "source_url": null,
+      "note": "Local hard-set experimental checkpoint/merge; not an upstream Zenz release."
+    },
+    {
+      "model_id": "jinen_v7_cp1750_q5",
+      "official": false,
+      "provenance_status": "unofficial_derivative",
+      "source_url": null,
+      "note": "Local experimental Jinen checkpoint; no upstream public release is claimed."
+    },
+    {
+      "model_id": "jinen_safe_alpha075_q5",
+      "official": false,
+      "provenance_status": "unofficial_derivative",
+      "source_url": null,
+      "note": "Local experimental safe/alpha merge; not an upstream Jinen release."
+    },
+    {
+      "model_id": "zenz_v3_2_small_q5",
+      "official": true,
+      "provenance_status": "official_upstream",
+      "source_url": "https://huggingface.co/Miwa-Keita/zenz-v3.2-small-gguf",
+      "note": "Official upstream Zenz v3.2 small Q5_K_M artifact."
+    },
+    {
+      "model_id": "jinen_safe_alpha050_q5",
+      "official": false,
+      "provenance_status": "unofficial_derivative",
+      "source_url": null,
+      "note": "Local experimental safe/alpha merge; not an upstream Jinen release."
+    },
+    {
+      "model_id": "jinen_safe_alpha025_q5",
+      "official": false,
+      "provenance_status": "unofficial_derivative",
+      "source_url": null,
+      "note": "Local experimental safe/alpha merge; not an upstream Jinen release."
+    },
+    {
+      "model_id": "jinen_v1_small_q5",
+      "official": true,
+      "provenance_status": "official_upstream",
+      "source_url": "https://huggingface.co/togatogah/jinen-v1-small.gguf",
+      "note": "Official upstream Jinen v1 small Q5_K_M artifact."
+    },
+    {
+      "model_id": "zenz_v3_2_xsmall_q5",
+      "official": true,
+      "provenance_status": "official_upstream",
+      "source_url": "https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall-gguf",
+      "note": "Official upstream Zenz v3.2 xsmall Q5_K_M artifact."
+    },
+    {
+      "model_id": "google_japanese_input_3_34_6260",
+      "official": true,
+      "provenance_status": "official_product",
+      "source_url": "https://www.google.co.jp/ime/",
+      "note": "Official Google Japanese Input desktop product, version 3.34.6260.0."
+    },
+    {
+      "model_id": "shion_v4_4_fp32_greedy",
+      "official": false,
+      "provenance_status": "unofficial_derivative",
+      "source_url": null,
+      "base_model_url": "https://huggingface.co/esehe/shion-v4.2-small",
+      "note": "Local in-house continuation of Shion v4.2; Shion v4.4 is not an upstream public release."
+    },
+    {
+      "model_id": "shion_v4_4_int8_greedy",
+      "official": false,
+      "provenance_status": "unofficial_derivative",
+      "source_url": null,
+      "base_model_url": "https://huggingface.co/esehe/shion-v4.2-small",
+      "note": "INT8 export of the local in-house Shion v4.4 continuation; not an upstream public release."
+    }
+  ]
+}

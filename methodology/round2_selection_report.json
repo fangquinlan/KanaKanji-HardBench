@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "selection_policy": "symmetric three-family binary-correctness MILP",
+  "lexicographic_objective": [
+    "minimize maximum family score",
+    "minimize family score spread",
+    "minimize total correct family-item pairs",
+    "deterministic SHA-256 rank tie-break"
+  ],
+  "prediction_strings_used": false,
+  "family_identity_weighting": "equal; one reference model per family",
+  "reference_families": [
+    "zenz",
+    "jinen",
+    "shion"
+  ],
+  "category_quotas": {
+    "contextual_homophone_new": 25,
+    "idiomatic_phrase": 25,
+    "orthographic_verb": 15,
+    "phrase_segmentation": 20,
+    "predicate_collocation": 15
+  },
+  "same_input_cap": 2,
+  "selected_count": 100,
+  "reserve_count": 442,
+  "selected_family_scores": {
+    "zenz": 32,
+    "jinen": 32,
+    "shion": 32
+  },
+  "selected_score_max": 32,
+  "selected_score_spread": 0,
+  "selected_total_correct_pairs": 96,
+  "selected_pattern_counts_by_category": {
+    "contextual_homophone_new": {
+      "000": 25
+    },
+    "idiomatic_phrase": {
+      "000": 4,
+      "001": 2,
+      "010": 4,
+      "011": 2,
+      "100": 3,
+      "101": 3,
+      "110": 2,
+      "111": 5
+    },
+    "orthographic_verb": {
+      "000": 9,
+      "001": 4,
+      "100": 1,
+      "101": 1
+    },
+    "phrase_segmentation": {
+      "000": 6,
+      "001": 2,
+      "010": 2,
+      "011": 2,
+      "100": 1,
+      "101": 1,
+      "110": 3,
+      "111": 3
+    },
+    "predicate_collocation": {
+      "000": 4,
+      "011": 2,
+      "100": 1,
+      "101": 1,
+      "110": 3,
+      "111": 4
+    }
+  },
+  "candidate_questions_sha256": "2f58370529f7d5cc0489be0d511579bf5f6d9ac8e02996e752843fc29c8ad2b3",
+  "candidate_answer_key_sha256": "fe0c2dcb05516979c436ec30000494430c88ce3f2d4eb635c6ecbc11d941c410",
+  "selected_master_sha256": "d1b3bb22f8e4405e4d2e571570cc612e97e1c0d81fe6a61b86a1b36329ce7c20",
+  "selected_questions_sha256": "202d89df737ac3ed433ae3fd35b5082a053cc9b71110797d606c684bf7c4f11f",
+  "selected_answer_key_sha256": "63d841438eb457b3ab2ef1a9b49367835cef31111c40f1538af6bb482603187f",
+  "reserve_master_sha256": "e69992df8dc05397593a06a2f45211377acfe734fb3343863695a748eea89e75",
+  "seed": "AFH-400-round2-balanced-v1"
+}

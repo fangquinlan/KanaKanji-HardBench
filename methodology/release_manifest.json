@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "release": "AFH-400 v3.2",
+  "created_utc": "2026-08-15T04:46:36.100387+00:00",
+  "base_release": "AFH-300 v2.2",
+  "base_questions_sha256": "8648bb6b1a9eb06654022ccbee64e848d949517449ac3f0a47a0fca9e291eb8d",
+  "base_answer_key_sha256": "bb1a9ea37b7a33275fd1b3fc99d0dc3c080fe497ccda1b8a65f2104a1f2883c4",
+  "example_count": 1,
+  "scored_count": 400,
+  "category_counts": {
+    "boundary_compound": 23,
+    "contextual_homophone": 202,
+    "contextual_homophone_new": 25,
+    "fixed_collocation": 45,
+    "idiomatic_phrase": 25,
+    "orthographic_verb": 15,
+    "phrase_segmentation": 20,
+    "predicate_collocation": 15,
+    "specialist_term": 30
+  },
+  "questions_sha256": "d1a16c3584ba5d5ddebd95f6f86070b59dcc51457983fe47445de92ef579ed48",
+  "master_sha256": "f30d3619f972db32536b0d76aff3af7250b3238f8c7ba85f348d5c60e136bbc2",
+  "round2_selection_report_sha256": "ddab877a2139bbbaf539fcdfcce6236a4e929f2f1c6bfee010e4e1d7a0b3033a",
+  "selection_scope": "Only AFH-301..AFH-400 were calibrated; AFH-001..AFH-300 are frozen from AFH-300 v2.2.",
+  "round2_selection_models": [
+    "Zenz",
+    "Jinen",
+    "Shion"
+  ],
+  "round2_selection_model_score_disclosure": "32/100 for every reference family by symmetric optimization",
+  "reading_normalization": "NFKC plus katakana-to-hiragana before inference",
+  "scoring_normalization": "NFC exact match against all accepted_outputs",
+  "status": "final",
+  "answer_key_sha256": "72c860ce698f74e4cc102af6a3ec64a8cbb25c6a716d4299d2e604dad0b31e0b",
+  "variant_decisions_sha256": "731b6e3962f34d6a4c35efe9e3720d972114f32850943e01cd3d0cc37d721559",
+  "question_repairs": 19,
+  "items_with_added_variants": 42,
+  "system_count": 24,
+  "excluded_systems": [
+    "ime_seq2seq_48m_cp2000_q5"
+  ],
+  "second_audit_decisions_sha256": "01400ddf00aba8fc2b0b2a84dd826b7195b3eba3e425a5f794c4ca714739c042",
+  "second_audit_question_replacements": 5,
+  "leaderboard_json_sha256": "94417f83ab8735bfbb2b50f2a82688b6aaf1aa82cc5559bfd017dd66f1e21b4c",
+  "leaderboard_csv_sha256": "b08686c5c0caa75e7a4b63597369774793b0c10e627c1c7156c5368b9a0408c0",
+  "validation_sha256": "acc7bef68d340a01a70b37e43aad5d8b458e411f73a009a3e380804d444732ed",
+  "anonymous_variant_packet_sha256": "595553ecd7d44a1c6492ba6208c48545ea5f4e9b8a21bbe5d9d529f8da17124e",
+  "anonymous_linguistic_audit_sha256": "4c4db355a78d33d387a6b8a938f6318712132c6280444b973ce1b019f07f9f3b",
+  "google_predictions_sha256": "ec4ef2800c393df647edbe5d9351ce438892f80e7d73fc990957a0d2ebb24e04",
+  "google_run_manifest_sha256": "6a051e1cfd113c18e3cdb0c33205ed2aad3e2d085d486fec33fbaa98f499497c",
+  "publication_snapshot": {
+    "questions": "data/questions.jsonl",
+    "answer_key": "data/answer_key.jsonl",
+    "master": "data/master.jsonl",
+    "leaderboard_json": "results/leaderboard.json",
+    "leaderboard_csv": "results/leaderboard.csv",
+    "anonymous_variant_packet": "methodology/anonymous_variant_packet.v3.2.jsonl",
+    "anonymous_linguistic_audit": "methodology/anonymous_variant_audit.v3.2.jsonl",
+    "google_run_manifest": "methodology/google_run_manifest.json",
+    "validation": "methodology/validation.json"
+  }
+}

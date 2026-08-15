@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-08-15T06:10:40.921813Z",
+  "model_id": "wanxiang_zenz32_depth15_hardmine_v2_alpha075_q5",
+  "display_name": "Wanxiang Zenz 3.2+ anime/dictionary v2 α0.75 (Q5_K_M)",
+  "official": false,
+  "provenance_status": "unofficial_derivative",
+  "provenance_note": "Zenz-derived fine-tune/interpolation enabled in the inspected Wanxiang Japanese input deployment; not an upstream Zenz release.",
+  "deployment": {
+    "snapshot_version": "2026.07.20.zenz32-depth15-hardmine-v2-alpha075",
+    "candidate_label": "Zenz 3.2+ anime/dictionary v2",
+    "selected_interpolation": "alpha-0.75"
+  },
+  "artifact": {
+    "format": "GGUF",
+    "quantization": "Q5_K_M",
+    "bytes": 87730016,
+    "sha256": "e438533782a67a03cf511e103f31664ec132bd2c4d107a3c92d7bd070b10a7bc"
+  },
+  "tokenizer": {
+    "sha256": "e76762c615a848e2292180f3a017f1a75c5b3f84d219b1627d1e3fb021dbdbe5",
+    "pre_tokenizer_override": "gpt-2"
+  },
+  "engine": {
+    "name": "jinen-sidecar-v1",
+    "sha256": "d69b25220124fd265a8026fefbaa80d3ab658f7cd985bdbe14f2b02028fdedba",
+    "decoding": "deterministic greedy"
+  },
+  "inference": {
+    "n_ctx": 512,
+    "max_context_codepoints": 64,
+    "max_reading_codepoints": 126,
+    "reading_normalization": "NFKC plus katakana-to-hiragana",
+    "desktop_ui_timeout_applied": false
+  },
+  "benchmark": {
+    "release": "AFH-400 v3.3",
+    "blind_inference": true,
+    "private_answer_key_opened_by_runner": false,
+    "question_count": 400,
+    "questions_sha256": "d1a16c3584ba5d5ddebd95f6f86070b59dcc51457983fe47445de92ef579ed48",
+    "predictions_sha256": "329341a95e161a4752a5e3b02d00fe95f95a7590431f684af7096e9a10d936e2"
+  },
+  "timing_ms": {
+    "model_load": 52.4963,
+    "total_wall": 24093.1828,
+    "per_item_mean": 59.734406,
+    "per_item_p50": 57.0219,
+    "per_item_p95": 82.1974,
+    "per_item_max": 112.0654
+  },
+  "result": {
+    "fair_exact": 158,
+    "fair_exact_accuracy": 0.395,
+    "base_exact_300": 89,
+    "added_exact_100": 69,
+    "micro_cer": 0.414738646101114
+  }
+}

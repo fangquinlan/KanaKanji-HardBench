@@ -191,6 +191,16 @@
       "provenance_status": "official_service_user_submission",
       "source_url": "https://ai.google.dev/gemini-api/docs/models",
       "note": "Official hosted Google model name; predictions were supplied by the benchmark owner. Service-side model routing and the High setting were not independently attested by the runner."
+    },
+    {
+      "model_id": "wanxiang_zenz32_depth15_hardmine_v2_alpha075_q5",
+      "display_name": "Wanxiang Zenz 3.2+ anime/dictionary v2 α0.75 (Q5_K_M)",
+      "family": "Zenz",
+      "calibrator": false,
+      "official": false,
+      "provenance_status": "unofficial_derivative",
+      "source_url": null,
+      "note": "Local Zenz-derived fine-tune/interpolation deployed by the Wanxiang Japanese input configuration; not an upstream Zenz release. Artifact SHA-256: e438533782a67a03cf511e103f31664ec132bd2c4d107a3c92d7bd070b10a7bc."
     }
   ]
 }

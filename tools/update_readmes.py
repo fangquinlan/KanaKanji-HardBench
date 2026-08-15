@@ -82,14 +82,37 @@ def main() -> None:
         if replacements != 1:
             raise RuntimeError(f"{filename}: could not locate exactly one leaderboard table")
         updated = re.sub(r"AFH-400 v\d+\.\d+", board["release"], updated)
-        updated = updated.replace("24 tested systems", f"{count} tested systems")
-        updated = updated.replace("all 24 systems", f"all {count} systems")
-        updated = updated.replace("other 21 systems", f"other {non_calibrators} systems")
-        updated = updated.replace("24 个参测系统", f"{count} 个参测系统")
-        updated = updated.replace("24 个系统", f"{count} 个系统")
-        updated = updated.replace("其余 21 个系统", f"其余 {non_calibrators} 个系统")
-        updated = updated.replace("24 システム", f"{count} システム")
-        updated = updated.replace("他の 21 システム", f"他の {non_calibrators} システム")
+        # Update only current-inventory statements. Historical audit counts later in
+        # each README describe a specific release event and must remain unchanged.
+        updated = re.sub(
+            r"Complete predictions and per-item score details for \d+ tested systems",
+            f"Complete predictions and per-item score details for {count} tested systems",
+            updated,
+        )
+        updated = re.sub(
+            r"predictions, scores, and per-item details for all \d+ systems",
+            f"predictions, scores, and per-item details for all {count} systems",
+            updated,
+        )
+        updated = re.sub(r"The other \d+ systems", f"The other {non_calibrators} systems", updated)
+        updated = re.sub(r"公开 \d+ 个参测系统", f"公开 {count} 个参测系统", updated)
+        updated = re.sub(
+            r"：\d+ 个系统的预测、总分和逐题明细",
+            f"：{count} 个系统的预测、总分和逐题明细",
+            updated,
+        )
+        updated = re.sub(r"其余 \d+ 个系统", f"其余 {non_calibrators} 个系统", updated)
+        updated = re.sub(
+            r"- \d+ システムの予測全文と項目別採点結果を公開",
+            f"- {count} システムの予測全文と項目別採点結果を公開",
+            updated,
+        )
+        updated = re.sub(
+            r"：\d+ システムの予測・得点・項目別結果",
+            f"：{count} システムの予測・得点・項目別結果",
+            updated,
+        )
+        updated = re.sub(r"他の \d+ システム", f"他の {non_calibrators} システム", updated)
         prefixes = ("- Answer key SHA-256: ", "- 金标 SHA-256：", "- 正解キー SHA-256：")
         updated = "\n".join(
             f"{prefix}`{answer_hash}`"

@@ -10,7 +10,7 @@ KanaKanji HardBench は、日本語のかな漢字変換モデルおよびデス
 
 - 文脈依存同音語、定型連語、専門用語、複合語境界、慣用句、動詞表記、文節分割、述語連語を含む 400 問。
 - Unicode NFC 正規化後、事前登録された複数の現代表記に対して Top-1 完全一致で採点。
-- 26 システムの予測全文と項目別採点結果を公開。
+- 27 システムの予測全文と項目別採点結果を公開。
 - 出所を明示し、ローカル微調整、マージ、再構成 checkpoint、内部継続学習モデルはすべて **⚠️ 非公式／実験版** と表示。
 - Mozc による代用ではなく、Google 日本語入力 3.34.6260.0 の実際の Windows TSF プロファイルを使用。
 
@@ -28,22 +28,23 @@ KanaKanji HardBench は、日本語のかな漢字変換モデルおよびデス
 | 8 | [Zenz v3.1 small (FP32)](https://huggingface.co/Miwa-Keita/zenz-v3.1-small) | 公式上流版 | **171/400 (42.8%)** | 72 | 99 |
 | 9 | [Zenz v3.1 small (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.1-small-gguf) | 公式上流版 | **170/400 (42.5%)** | 72 | 98 |
 | 10 | Zenz v3.1 Aozora ctx64 full cp100 (Q5) | ⚠️ **非公式** | **169/400 (42.2%)** | 71 | 98 |
-| 11 | Zenz v3.2 reconstructed ctx64 cp75 (Q5) | ⚠️ **非公式** | **154/400 (38.5%)** | 70 | 84 |
-| 12 | Zenz v3.2 hard cp20 α0.75 (Q5) | ⚠️ **非公式** | **153/400 (38.2%)** | 69 | 84 |
-| 13 | Zenz v3.2 hard cp20 (Q5) | ⚠️ **非公式** | **153/400 (38.2%)** | 70 | 83 |
-| 14 | Zenz v3.2 hard cp20 α0.5 (Q5) | ⚠️ **非公式** | **150/400 (37.5%)** | 67 | 83 |
-| 15 | Zenz v3.2 hard cp20 F32 merge (Q5) | ⚠️ **非公式** | **150/400 (37.5%)** | 68 | 82 |
-| 16 | Zenz v3.2 hard cp20 α0.875 (Q5) | ⚠️ **非公式** | **149/400 (37.2%)** | 67 | 82 |
-| 17 | Jinen v7 cp1750 (Q5_K_M) | ⚠️ **非公式** | **148/400 (37.0%)** | 66 | 82 |
-| 18 | Jinen safe α0.75 (Q5_K_M) | ⚠️ **非公式** | **147/400 (36.8%)** | 64 | 83 |
-| 19 | [Zenz v3.2 small (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-small-gguf) † | 公式上流版 | **147/400 (36.8%)** | 70 | 77 |
-| 20 | Jinen safe α0.50 (Q5_K_M) | ⚠️ **非公式** | **141/400 (35.2%)** | 61 | 80 |
-| 21 | Jinen safe α0.25 (Q5_K_M) | ⚠️ **非公式** | **137/400 (34.2%)** | 61 | 76 |
-| 22 | [Jinen v1 small (Q5_K_M)](https://huggingface.co/togatogah/jinen-v1-small.gguf) | 公式上流版 | **132/400 (33.0%)** | 61 | 71 |
-| 23 | [Zenz v3.2 xsmall (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall-gguf) | 公式上流版 | **123/400 (30.8%)** | 66 | 57 |
-| 24 | [Google 日本語入力 3.34.6260.0 (desktop TSF Top-1)](https://www.google.co.jp/ime/) | 公式製品 | **118/400 (29.5%)** | 55 | 63 |
-| 25 | Shion v4.4 (FP32 greedy) † | ⚠️ **非公式** | **96/400 (24.0%)** | 60 | 36 |
-| 26 | Shion v4.4 (INT8 greedy) | ⚠️ **非公式** | **94/400 (23.5%)** | 57 | 37 |
+| 11 | Wanxiang Zenz 3.2+ anime/dictionary v2 α0.75 (Q5_K_M) | ⚠️ **非公式** | **158/400 (39.5%)** | 69 | 89 |
+| 12 | Zenz v3.2 reconstructed ctx64 cp75 (Q5) | ⚠️ **非公式** | **154/400 (38.5%)** | 70 | 84 |
+| 13 | Zenz v3.2 hard cp20 α0.75 (Q5) | ⚠️ **非公式** | **153/400 (38.2%)** | 69 | 84 |
+| 14 | Zenz v3.2 hard cp20 (Q5) | ⚠️ **非公式** | **153/400 (38.2%)** | 70 | 83 |
+| 15 | Zenz v3.2 hard cp20 α0.5 (Q5) | ⚠️ **非公式** | **150/400 (37.5%)** | 67 | 83 |
+| 16 | Zenz v3.2 hard cp20 F32 merge (Q5) | ⚠️ **非公式** | **150/400 (37.5%)** | 68 | 82 |
+| 17 | Zenz v3.2 hard cp20 α0.875 (Q5) | ⚠️ **非公式** | **149/400 (37.2%)** | 67 | 82 |
+| 18 | Jinen v7 cp1750 (Q5_K_M) | ⚠️ **非公式** | **148/400 (37.0%)** | 66 | 82 |
+| 19 | Jinen safe α0.75 (Q5_K_M) | ⚠️ **非公式** | **147/400 (36.8%)** | 64 | 83 |
+| 20 | [Zenz v3.2 small (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-small-gguf) † | 公式上流版 | **147/400 (36.8%)** | 70 | 77 |
+| 21 | Jinen safe α0.50 (Q5_K_M) | ⚠️ **非公式** | **141/400 (35.2%)** | 61 | 80 |
+| 22 | Jinen safe α0.25 (Q5_K_M) | ⚠️ **非公式** | **137/400 (34.2%)** | 61 | 76 |
+| 23 | [Jinen v1 small (Q5_K_M)](https://huggingface.co/togatogah/jinen-v1-small.gguf) | 公式上流版 | **132/400 (33.0%)** | 61 | 71 |
+| 24 | [Zenz v3.2 xsmall (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall-gguf) | 公式上流版 | **123/400 (30.8%)** | 66 | 57 |
+| 25 | [Google 日本語入力 3.34.6260.0 (desktop TSF Top-1)](https://www.google.co.jp/ime/) | 公式製品 | **118/400 (29.5%)** | 55 | 63 |
+| 26 | Shion v4.4 (FP32 greedy) † | ⚠️ **非公式** | **96/400 (24.0%)** | 60 | 36 |
+| 27 | Shion v4.4 (INT8 greedy) | ⚠️ **非公式** | **94/400 (23.5%)** | 57 | 37 |
 
 「公式」はテストしたモデルファイルまたはサービスの出所だけを表し、上流作者によるスコアの提出・検証・承認を意味しません。**⚠️ 非公式**はローカル実験成果物です。項目別の説明は [`results/models.json`](results/models.json) を参照してください。Gemini のホスト型モデル 2 件はベンチマーク所有者から提供された出力で、元ファイルとハッシュを保存していますが、サービス側のモデルルーティングと `High` 設定は独立に検証していません。† は追加 100 問の総合難易度調整で等しく参照した 3 モデルファミリーを示します。
 
@@ -56,9 +57,10 @@ KanaKanji HardBench は、日本語のかな漢字変換モデルおよびデス
 - [`data/master.jsonl`](data/master.jsonl)：項目メタデータおよび根拠。
 - [`prompts/one_shot_prompt.txt`](prompts/one_shot_prompt.txt)：LLM にそのまま渡せる一括評価プロンプト。
 - [`results/leaderboard.json`](results/leaderboard.json) / [`results/leaderboard.csv`](results/leaderboard.csv)：機械可読リーダーボード。
-- [`results/runs/`](results/runs)：26 システムの予測・得点・項目別結果。
+- [`results/runs/`](results/runs)：27 システムの予測・得点・項目別結果。
 - [`methodology/release_manifest.json`](methodology/release_manifest.json)：リリースハッシュと公開ファイル対応表。
 - [`methodology/google_run_manifest.json`](methodology/google_run_manifest.json)：ローカルパスを除いたデスクトップ Google IME 実行記録。
+- [`results/runs/wanxiang_zenz32_depth15_hardmine_v2_alpha075_q5/run_manifest.json`](results/runs/wanxiang_zenz32_depth15_hardmine_v2_alpha075_q5/run_manifest.json)：ローカルパスを除いた万象配備 Zenz のモデル識別情報と推論条件。
 
 予測 JSONL は、次の形式で 400 行を問題順に格納します。
 
@@ -76,7 +78,7 @@ python tools/evaluate.py path/to/predictions.jsonl
 
 主指標は、NFC 正規化後の許容解いずれかとの Top-1 完全一致です。同点の場合のみ micro-CER で順位を決めます。最終匿名監査では妥当な表記揺れを全モデルに同じ基準で追加し、限定不足の 19 問を修正、残った境界事例 5 問を置換しました。変更された問題は全システムで再推論した後、同じ最終キーで再採点しています。v3.3 は正解キーのみのパッチで、新規 2 提出から判明した辞書根拠のある表記揺れ 4 件を追加し、保存済み予測 26 件を一括再採点しました。問題文は変更していません。
 
-追加 100 問は Zenz・Jinen・Shion の 3 ファミリーを等価に扱って総合難易度を調整したため、この 3 参照モデルに対する完全未見 holdout ではありません。他の 23 システム（Google 日本語入力を含む）は問題選択に使っていません。詳細は [`methodology/METHODOLOGY.md`](methodology/METHODOLOGY.md) を参照してください。
+追加 100 問は Zenz・Jinen・Shion の 3 ファミリーを等価に扱って総合難易度を調整したため、この 3 参照モデルに対する完全未見 holdout ではありません。他の 24 システム（Google 日本語入力を含む）は問題選択に使っていません。詳細は [`methodology/METHODOLOGY.md`](methodology/METHODOLOGY.md) を参照してください。
 
 ## 完全性
 

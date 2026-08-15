@@ -12,7 +12,7 @@ Predictions and accepted outputs are normalized to Unicode NFC. An item is corre
 
 ## Difficulty calibration and its limitation
 
-The added round was selected from a 542-item candidate pool with equal aggregate weight assigned to Zenz v3.2 small, Jinen v2 small, and Shion v4.4 FP32. No family-specific error string was used as a positive selection target. Nevertheless, those three systems are calibration references rather than a fully unseen holdout; the other 23 systems were not involved in item selection.
+The added round was selected from a 542-item candidate pool with equal aggregate weight assigned to Zenz v3.2 small, Jinen v2 small, and Shion v4.4 FP32. No family-specific error string was used as a positive selection target. Nevertheless, those three systems are calibration references rather than a fully unseen holdout; the other 24 systems were not involved in item selection.
 
 The provisional single-spelling key produced 32/100 for each reference system. Anonymous review of unmatched strings then added legitimate modern spellings to 42 items, repaired 19 underdetermined prompts, and replaced five residual edge cases. Every changed prompt was inferred again for all 24 systems, and every saved prediction was rescored against the same final key. Final added-round scores became 70/100 for Zenz v3.2 small, 68/100 for Jinen v2 small, and 60/100 for Shion v4.4 FP32. The increase is intentionally disclosed: much of the provisional apparent difficulty came from an overly narrow answer key rather than conversion ability.
 
@@ -22,13 +22,17 @@ Two later user-supplied hosted-model outputs exposed four additional dictionary-
 
 Google Japanese Input 3.34.6260.0 was exercised through the real Windows TSF profile. The runner seeded the left context, entered the reading through physical-key-style romaji events in hiragana mode, pressed Space once, and captured the converted segment. It then cancelled the conversion with Escape, so benchmark candidates were not committed into learning history. This protocol measures first-conversion Top-1 and may differ from interactive candidate-list use.
 
+## Wanxiang-deployed Zenz protocol
+
+The Wanxiang entry reproduces the Zenz-derived model enabled in the inspected deployment snapshot (`2026.07.20.zenz32-depth15-hardmine-v2-alpha075`). It is an unofficial local fine-tune/interpolation, identified by the Q5_K_M artifact SHA-256 recorded in its [public run manifest](../results/runs/wanxiang_zenz32_depth15_hardmine_v2_alpha075_q5/run_manifest.json). Blind inference used the deployment tokenizer, GPT-2 pre-tokenizer override, NFKC-plus-hiragana reading normalization, 64-code-point left context, 126-code-point reading limit, `n_ctx=512`, and deterministic greedy decoding. The desktop UI's per-request timeout was not applied to the offline benchmark.
+
 ## Provenance labels
 
 `official_upstream` means the tested artifact was published in the upstream model author's repository. `official_product` is used for the released Google desktop IME. `official_service_user_submission` identifies an official hosted model whose outputs were supplied by the benchmark owner; the original response and its hash are preserved, but service-side routing and settings were not independently attested. `unofficial_derivative` covers all local fine-tunes, merges, reconstructed checkpoints, and in-house continuations. Official provenance does not mean that an upstream author ran, submitted, verified, or endorsed the score. See [`../results/models.json`](../results/models.json).
 
 ## Reproducibility and known limitations
 
-- The full public predictions and per-item score details for all 26 systems are included under `results/runs/`.
+- The full public predictions and per-item score details for all 27 systems are included under `results/runs/`.
 - Public answer keys make independent verification easy but also permit benchmark contamination; future serious comparisons should use a sealed holdout.
 - Exact-match benchmarks cannot capture every stylistic preference. The accepted-output audit reduces, but cannot eliminate, this limitation.
 - The benchmark emphasizes difficult disambiguation and orthography; it is not a frequency-weighted simulation of ordinary typing.

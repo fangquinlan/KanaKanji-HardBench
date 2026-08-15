@@ -32,6 +32,8 @@ ARTIFACTS = {
     "gemini_3_7_raw_submission_sha256": "results/runs/gemini_3_7_flash_high/raw_response.md",
     "gemini_3_7_predictions_sha256": "results/runs/gemini_3_7_flash_high/predictions.jsonl",
     "gemini_3_7_submission_metadata_sha256": "results/runs/gemini_3_7_flash_high/submission.json",
+    "wanxiang_zenz_predictions_sha256": "results/runs/wanxiang_zenz32_depth15_hardmine_v2_alpha075_q5/predictions.jsonl",
+    "wanxiang_zenz_run_manifest_sha256": "results/runs/wanxiang_zenz32_depth15_hardmine_v2_alpha075_q5/run_manifest.json",
 }
 
 

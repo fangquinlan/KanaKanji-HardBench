@@ -9,19 +9,20 @@ rank,model_id,display_name,family,official,provenance_status,source_url,exact_40
 8,zenz_v3_1_small_fp32,Zenz v3.1 small (FP32),Zenz,True,official_upstream,https://huggingface.co/Miwa-Keita/zenz-v3.1-small,171,0.4275,72,99,0.3878424657534247,False
 9,zenz_v3_1_small_q5,Zenz v3.1 small (Q5_K_M),Zenz,True,official_upstream,https://huggingface.co/Miwa-Keita/zenz-v3.1-small-gguf,170,0.425,72,98,0.3981164383561644,False
 10,zenz31_aozora_ctx64_full_cp100_q5,Zenz v3.1 Aozora ctx64 full cp100 (Q5),Zenz,False,unofficial_derivative,,169,0.4225,71,98,0.4006849315068493,False
-11,zenz32_reconstructed_ctx64_cp75_q5,Zenz v3.2 reconstructed ctx64 cp75 (Q5),Zenz,False,unofficial_derivative,,154,0.385,70,84,0.45276595744680853,False
-12,zenz32_hard_cp20_alpha075_q5,Zenz v3.2 hard cp20 α0.75 (Q5),Zenz,False,unofficial_derivative,,153,0.3825,69,84,0.45191489361702125,False
-13,zenz32_hard_cp20_q5,Zenz v3.2 hard cp20 (Q5),Zenz,False,unofficial_derivative,,153,0.3825,70,83,0.45229982964224874,False
-14,zenz32_hard_cp20_alpha05_q5,Zenz v3.2 hard cp20 α0.5 (Q5),Zenz,False,unofficial_derivative,,150,0.375,67,83,0.46127659574468083,False
-15,zenz32_hard_cp20_f32merge_q5,Zenz v3.2 hard cp20 F32 merge (Q5),Zenz,False,unofficial_derivative,,150,0.375,68,82,0.4621276595744681,False
-16,zenz32_hard_cp20_alpha0875_q5,Zenz v3.2 hard cp20 α0.875 (Q5),Zenz,False,unofficial_derivative,,149,0.3725,67,82,0.4817021276595745,False
-17,jinen_v7_cp1750_q5,Jinen v7 cp1750 (Q5_K_M),Jinen,False,unofficial_derivative,,148,0.37,66,82,0.4097938144329897,False
-18,jinen_safe_alpha075_q5,Jinen safe α0.75 (Q5_K_M),Jinen,False,unofficial_derivative,,147,0.3675,64,83,0.412725709372313,False
-19,zenz_v3_2_small_q5,Zenz v3.2 small (Q5_K_M),Zenz,True,official_upstream,https://huggingface.co/Miwa-Keita/zenz-v3.2-small-gguf,147,0.3675,70,77,0.46422487223168657,True
-20,jinen_safe_alpha050_q5,Jinen safe α0.50 (Q5_K_M),Jinen,False,unofficial_derivative,,141,0.3525,61,80,0.4228130360205832,False
-21,jinen_safe_alpha025_q5,Jinen safe α0.25 (Q5_K_M),Jinen,False,unofficial_derivative,,137,0.3425,61,76,0.4305317324185249,False
-22,jinen_v1_small_q5,Jinen v1 small (Q5_K_M),Jinen,True,official_upstream,https://huggingface.co/togatogah/jinen-v1-small.gguf,132,0.33,61,71,0.4391080617495712,False
-23,zenz_v3_2_xsmall_q5,Zenz v3.2 xsmall (Q5_K_M),Zenz,True,official_upstream,https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall-gguf,123,0.3075,66,57,0.5030042918454936,False
-24,google_japanese_input_3_34_6260,Google 日本語入力 3.34.6260.0 (desktop TSF Top-1),Google IME,True,official_product,https://www.google.co.jp/ime/,118,0.295,55,63,0.4536082474226804,False
-25,shion_v4_4_fp32_greedy,Shion v4.4 (FP32 greedy),Shion,False,unofficial_derivative,,96,0.24,60,36,0.4616709732988803,True
-26,shion_v4_4_int8_greedy,Shion v4.4 (INT8 greedy),Shion,False,unofficial_derivative,,94,0.235,57,37,0.4616709732988803,False
+11,wanxiang_zenz32_depth15_hardmine_v2_alpha075_q5,Wanxiang Zenz 3.2+ anime/dictionary v2 α0.75 (Q5_K_M),Zenz,False,unofficial_derivative,,158,0.395,69,89,0.414738646101114,False
+12,zenz32_reconstructed_ctx64_cp75_q5,Zenz v3.2 reconstructed ctx64 cp75 (Q5),Zenz,False,unofficial_derivative,,154,0.385,70,84,0.45276595744680853,False
+13,zenz32_hard_cp20_alpha075_q5,Zenz v3.2 hard cp20 α0.75 (Q5),Zenz,False,unofficial_derivative,,153,0.3825,69,84,0.45191489361702125,False
+14,zenz32_hard_cp20_q5,Zenz v3.2 hard cp20 (Q5),Zenz,False,unofficial_derivative,,153,0.3825,70,83,0.45229982964224874,False
+15,zenz32_hard_cp20_alpha05_q5,Zenz v3.2 hard cp20 α0.5 (Q5),Zenz,False,unofficial_derivative,,150,0.375,67,83,0.46127659574468083,False
+16,zenz32_hard_cp20_f32merge_q5,Zenz v3.2 hard cp20 F32 merge (Q5),Zenz,False,unofficial_derivative,,150,0.375,68,82,0.4621276595744681,False
+17,zenz32_hard_cp20_alpha0875_q5,Zenz v3.2 hard cp20 α0.875 (Q5),Zenz,False,unofficial_derivative,,149,0.3725,67,82,0.4817021276595745,False
+18,jinen_v7_cp1750_q5,Jinen v7 cp1750 (Q5_K_M),Jinen,False,unofficial_derivative,,148,0.37,66,82,0.4097938144329897,False
+19,jinen_safe_alpha075_q5,Jinen safe α0.75 (Q5_K_M),Jinen,False,unofficial_derivative,,147,0.3675,64,83,0.412725709372313,False
+20,zenz_v3_2_small_q5,Zenz v3.2 small (Q5_K_M),Zenz,True,official_upstream,https://huggingface.co/Miwa-Keita/zenz-v3.2-small-gguf,147,0.3675,70,77,0.46422487223168657,True
+21,jinen_safe_alpha050_q5,Jinen safe α0.50 (Q5_K_M),Jinen,False,unofficial_derivative,,141,0.3525,61,80,0.4228130360205832,False
+22,jinen_safe_alpha025_q5,Jinen safe α0.25 (Q5_K_M),Jinen,False,unofficial_derivative,,137,0.3425,61,76,0.4305317324185249,False
+23,jinen_v1_small_q5,Jinen v1 small (Q5_K_M),Jinen,True,official_upstream,https://huggingface.co/togatogah/jinen-v1-small.gguf,132,0.33,61,71,0.4391080617495712,False
+24,zenz_v3_2_xsmall_q5,Zenz v3.2 xsmall (Q5_K_M),Zenz,True,official_upstream,https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall-gguf,123,0.3075,66,57,0.5030042918454936,False
+25,google_japanese_input_3_34_6260,Google 日本語入力 3.34.6260.0 (desktop TSF Top-1),Google IME,True,official_product,https://www.google.co.jp/ime/,118,0.295,55,63,0.4536082474226804,False
+26,shion_v4_4_fp32_greedy,Shion v4.4 (FP32 greedy),Shion,False,unofficial_derivative,,96,0.24,60,36,0.4616709732988803,True
+27,shion_v4_4_int8_greedy,Shion v4.4 (INT8 greedy),Shion,False,unofficial_derivative,,94,0.235,57,37,0.4616709732988803,False

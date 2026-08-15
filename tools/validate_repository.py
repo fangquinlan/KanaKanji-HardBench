@@ -72,6 +72,8 @@ def main() -> None:
         "gemini_3_7_raw_submission_sha256": ROOT / "results" / "runs" / "gemini_3_7_flash_high" / "raw_response.md",
         "gemini_3_7_predictions_sha256": ROOT / "results" / "runs" / "gemini_3_7_flash_high" / "predictions.jsonl",
         "gemini_3_7_submission_metadata_sha256": ROOT / "results" / "runs" / "gemini_3_7_flash_high" / "submission.json",
+        "wanxiang_zenz_predictions_sha256": ROOT / "results" / "runs" / "wanxiang_zenz32_depth15_hardmine_v2_alpha075_q5" / "predictions.jsonl",
+        "wanxiang_zenz_run_manifest_sha256": ROOT / "results" / "runs" / "wanxiang_zenz32_depth15_hardmine_v2_alpha075_q5" / "run_manifest.json",
     }
     for key, path in published_hashes.items():
         if manifest[key] != sha256(path):
@@ -134,6 +136,18 @@ def main() -> None:
             raise RuntimeError(f"{model_id}: raw submission hash mismatch")
         if submission["prediction_count"] != 400 or submission["prediction_text_modified"]:
             raise RuntimeError(f"{model_id}: invalid import disclosure")
+
+    wanxiang_id = "wanxiang_zenz32_depth15_hardmine_v2_alpha075_q5"
+    wanxiang_manifest = json.loads((run_root / wanxiang_id / "run_manifest.json").read_text(encoding="utf-8"))
+    if (
+        wanxiang_manifest["model_id"] != wanxiang_id
+        or wanxiang_manifest["provenance_status"] != "unofficial_derivative"
+        or wanxiang_manifest["benchmark"]["questions_sha256"] != manifest["questions_sha256"]
+        or wanxiang_manifest["benchmark"]["question_count"] != 400
+        or wanxiang_manifest["artifact"]["sha256"]
+        != "e438533782a67a03cf511e103f31664ec132bd2c4d107a3c92d7bd070b10a7bc"
+    ):
+        raise RuntimeError("Wanxiang Zenz run manifest identity mismatch")
 
     documentation = (
         ROOT / "README.md",

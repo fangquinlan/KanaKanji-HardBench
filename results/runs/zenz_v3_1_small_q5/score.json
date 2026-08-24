@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
   "items": 400,
-  "fair_exact": 170,
-  "fair_exact_accuracy": 0.425,
-  "canonical_exact": 146,
-  "canonical_exact_accuracy": 0.365,
-  "nfkc_exact": 170,
-  "nfkc_exact_accuracy": 0.425,
-  "micro_cer": 0.3981164383561644,
-  "edit_distance_total": 465,
+  "fair_exact": 172,
+  "fair_exact_accuracy": 0.43,
+  "canonical_exact": 147,
+  "canonical_exact_accuracy": 0.3675,
+  "nfkc_exact": 172,
+  "nfkc_exact_accuracy": 0.43,
+  "micro_cer": 0.3955479452054795,
+  "edit_distance_total": 462,
   "reference_characters": 1168,
   "category_scores": {
     "boundary_compound": {
       "items": 23,
-      "fair_exact": 11,
-      "accuracy": 0.4782608695652174
+      "fair_exact": 13,
+      "accuracy": 0.5652173913043478
     },
     "contextual_homophone": {
       "items": 202,

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "run_date": "2026-08-24",
+  "benchmark": "AFH-400 v3.3",
+  "questions_sha256": "d1a16c3584ba5d5ddebd95f6f86070b59dcc51457983fe47445de92ef579ed48",
+  "model": {
+    "repo_id": "Miwa-Keita/zenz-v3.1-small-gguf",
+    "revision": "ddf6e44b2e05ab7ea9a3e31559c5e7948761365c",
+    "filename": "ggml-model-Q5_K_M.gguf",
+    "file_size": 73871968,
+    "sha256": "4de930c06bef8c263aa1aa40684af206db4ce1b96375b3b8ed0ea508e0b14f6c"
+  },
+  "runtime": {
+    "repository": "https://github.com/azooKey/llama.cpp",
+    "tag": "b4846",
+    "commit": "10131b23ee0dbd9d03dfc618cec9fe3402919277",
+    "build": "MSVC 19.44.35228, Release, AVX2 CPU backend",
+    "server_sha256": "016fb46c084ef670c3eae5955683560d15224206ef1c335ea5ae12241c9845b6",
+    "hardware": "AMD Ryzen 5 4600H, 6 cores / 12 logical processors",
+    "gpu_layers": 0,
+    "context_size": 1024,
+    "parallel_slots": 1
+  },
+  "inference": {
+    "runner": "tools/run_zenz_server.py",
+    "runner_sha256": "51bd0d5bbd274b0002730c82c8e41c86cfae127e2d82730379daaeccf283e459",
+    "prompt_format": "v3-left",
+    "prompt_template": "U+EE02 + left_context[-40:] + U+EE00 + katakana_input + U+EE01",
+    "decoding": "greedy Top-1",
+    "temperature": 0,
+    "repeat_penalty": 1,
+    "n_predict": 64,
+    "cache_prompt": false
+  },
+  "result": {
+    "exact": 172,
+    "items": 400,
+    "accuracy": 0.43,
+    "prior_published_exact": 170,
+    "prior_prediction_matches": 380,
+    "base_300_exact": 100,
+    "added_100_exact": 72,
+    "predictions_sha256": "d2146533d39068ec8bac024caaffa5d1db5a2e3014bbc713c57fcba239576898"
+  }
+}

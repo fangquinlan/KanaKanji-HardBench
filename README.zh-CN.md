@@ -4,6 +4,8 @@
 
 KanaKanji HardBench 是面向日语假名汉字转换模型和桌面输入法的高难度、表记变体友好测试集及可复现榜单。当前版本为 **AFH-400 v3.3**，包含 1 道不计分示例和 400 道带短左文脉的正式题。
 
+> **文脉范围：**全部正式题的 `suffix_text` 都为空。该榜单只比较**左文脉**转换能力，不评测 Zenz v3.2 的 `U+EE07` 右文脉功能。
+
 这是独立的社区测试集，不是 [AJIMEE-Bench](https://github.com/azooKey/AJIMEE-Bench) 的官方版本，也未得到其维护者背书。
 
 ## 特点
@@ -25,9 +27,9 @@ KanaKanji HardBench 是面向日语假名汉字转换模型和桌面输入法的
 | 2 | [Gemini 3.7 Flash (High)](https://ai.google.dev/gemini-api/docs/models) | 官方服务·用户提交结果 | **382/400 (95.5%)** | 99 | 283 |
 | 3 | [Zenz v2.5 medium (official BF16)](https://huggingface.co/Miwa-Keita/zenz-v2.5-medium) | 上游官方 | **216/400 (54.0%)** | 77 | 139 |
 | 4 | [Jinen v2 small official (Q5_K_M)](https://huggingface.co/togatogah/jinen-v2-small.gguf) † | 上游官方 | **180/400 (45.0%)** | 68 | 112 |
-| 5 | [Zenz v3.1 small (FP32)](https://huggingface.co/Miwa-Keita/zenz-v3.1-small) | 上游官方 | **171/400 (42.8%)** | 72 | 99 |
-| 6 | [Zenz v3.1 small (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.1-small-gguf) | 上游官方 | **170/400 (42.5%)** | 72 | 98 |
-| 7 | [Zenz v3.2 small (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-small-gguf) † | 上游官方 | **147/400 (36.8%)** | 70 | 77 |
+| 5 | [Zenz v3.1 small (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.1-small-gguf) | 上游官方 | **172/400 (43.0%)** | 72 | 100 |
+| 6 | [Zenz v3.1 small (FP32)](https://huggingface.co/Miwa-Keita/zenz-v3.1-small) | 上游官方 | **171/400 (42.8%)** | 72 | 99 |
+| 7 | [Zenz v3.2 small (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-small-gguf) † | 上游官方 | **152/400 (38.0%)** | 68 | 84 |
 | 8 | [Jinen v1 small (Q5_K_M)](https://huggingface.co/togatogah/jinen-v1-small.gguf) | 上游官方 | **132/400 (33.0%)** | 61 | 71 |
 | 9 | [Zenz v3.2 xsmall (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall-gguf) | 上游官方 | **123/400 (30.8%)** | 66 | 57 |
 | 10 | [Google 日本語入力 3.34.6260.0 (desktop TSF Top-1)](https://www.google.co.jp/ime/) | 官方产品 | **118/400 (29.5%)** | 55 | 63 |
@@ -43,20 +45,20 @@ KanaKanji HardBench 是面向日语假名汉字转换模型和桌面输入法的
 | 4 | [Zenz v2.5 medium (official BF16)](https://huggingface.co/Miwa-Keita/zenz-v2.5-medium) | 上游官方 | **216/400 (54.0%)** | 77 | 139 |
 | 5 | [Jinen v2 small official (Q5_K_M)](https://huggingface.co/togatogah/jinen-v2-small.gguf) † | 上游官方 | **180/400 (45.0%)** | 68 | 112 |
 | 6 | Zenz v3.1 Aozora last2 cp100 α0.5 (Q5) | ⚠️ **非官方** | **177/400 (44.2%)** | 71 | 106 |
-| 7 | Zenz v3.1 Aozora last2 cp100 α0.75 (Q5) | ⚠️ **非官方** | **172/400 (43.0%)** | 72 | 100 |
-| 8 | [Zenz v3.1 small (FP32)](https://huggingface.co/Miwa-Keita/zenz-v3.1-small) | 上游官方 | **171/400 (42.8%)** | 72 | 99 |
-| 9 | [Zenz v3.1 small (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.1-small-gguf) | 上游官方 | **170/400 (42.5%)** | 72 | 98 |
+| 7 | [Zenz v3.1 small (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.1-small-gguf) | 上游官方 | **172/400 (43.0%)** | 72 | 100 |
+| 8 | Zenz v3.1 Aozora last2 cp100 α0.75 (Q5) | ⚠️ **非官方** | **172/400 (43.0%)** | 72 | 100 |
+| 9 | [Zenz v3.1 small (FP32)](https://huggingface.co/Miwa-Keita/zenz-v3.1-small) | 上游官方 | **171/400 (42.8%)** | 72 | 99 |
 | 10 | Zenz v3.1 Aozora ctx64 full cp100 (Q5) | ⚠️ **非官方** | **169/400 (42.2%)** | 71 | 98 |
 | 11 | Zenz 3.2+ anime/dictionary v2 α0.75 (Q5_K_M) | ⚠️ **非官方** | **158/400 (39.5%)** | 69 | 89 |
 | 12 | Zenz v3.2 reconstructed ctx64 cp75 (Q5) | ⚠️ **非官方** | **154/400 (38.5%)** | 70 | 84 |
 | 13 | Zenz v3.2 hard cp20 α0.75 (Q5) | ⚠️ **非官方** | **153/400 (38.2%)** | 69 | 84 |
 | 14 | Zenz v3.2 hard cp20 (Q5) | ⚠️ **非官方** | **153/400 (38.2%)** | 70 | 83 |
-| 15 | Zenz v3.2 hard cp20 α0.5 (Q5) | ⚠️ **非官方** | **150/400 (37.5%)** | 67 | 83 |
-| 16 | Zenz v3.2 hard cp20 F32 merge (Q5) | ⚠️ **非官方** | **150/400 (37.5%)** | 68 | 82 |
-| 17 | Zenz v3.2 hard cp20 α0.875 (Q5) | ⚠️ **非官方** | **149/400 (37.2%)** | 67 | 82 |
-| 18 | Jinen v7 cp1750 (Q5_K_M) | ⚠️ **非官方** | **148/400 (37.0%)** | 66 | 82 |
-| 19 | Jinen safe α0.75 (Q5_K_M) | ⚠️ **非官方** | **147/400 (36.8%)** | 64 | 83 |
-| 20 | [Zenz v3.2 small (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-small-gguf) † | 上游官方 | **147/400 (36.8%)** | 70 | 77 |
+| 15 | [Zenz v3.2 small (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-small-gguf) † | 上游官方 | **152/400 (38.0%)** | 68 | 84 |
+| 16 | Zenz v3.2 hard cp20 α0.5 (Q5) | ⚠️ **非官方** | **150/400 (37.5%)** | 67 | 83 |
+| 17 | Zenz v3.2 hard cp20 F32 merge (Q5) | ⚠️ **非官方** | **150/400 (37.5%)** | 68 | 82 |
+| 18 | Zenz v3.2 hard cp20 α0.875 (Q5) | ⚠️ **非官方** | **149/400 (37.2%)** | 67 | 82 |
+| 19 | Jinen v7 cp1750 (Q5_K_M) | ⚠️ **非官方** | **148/400 (37.0%)** | 66 | 82 |
+| 20 | Jinen safe α0.75 (Q5_K_M) | ⚠️ **非官方** | **147/400 (36.8%)** | 64 | 83 |
 | 21 | Jinen safe α0.50 (Q5_K_M) | ⚠️ **非官方** | **141/400 (35.2%)** | 61 | 80 |
 | 22 | Jinen safe α0.25 (Q5_K_M) | ⚠️ **非官方** | **137/400 (34.2%)** | 61 | 76 |
 | 23 | [Jinen v1 small (Q5_K_M)](https://huggingface.co/togatogah/jinen-v1-small.gguf) | 上游官方 | **132/400 (33.0%)** | 61 | 71 |

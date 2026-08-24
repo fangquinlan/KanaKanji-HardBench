@@ -49,7 +49,7 @@
       "official": true,
       "provenance_status": "official_upstream",
       "source_url": "https://huggingface.co/Miwa-Keita/zenz-v3.1-small-gguf",
-      "note": "Official upstream Zenz v3.1 small Q5_K_M artifact."
+      "note": "Official upstream Zenz v3.1 small Q5_K_M artifact; rerun on 2026-08-24 with the documented v3 prompt and azooKey llama.cpp b4846 CPU backend."
     },
     {
       "model_id": "zenz31_aozora_ctx64_full_cp100_q5",
@@ -119,7 +119,7 @@
       "official": true,
       "provenance_status": "official_upstream",
       "source_url": "https://huggingface.co/Miwa-Keita/zenz-v3.2-small-gguf",
-      "note": "Official upstream Zenz v3.2 small Q5_K_M artifact."
+      "note": "Official upstream Zenz v3.2 small Q5_K_M artifact; rerun on 2026-08-24 with the documented v3 prompt and azooKey llama.cpp b4846 CPU backend."
     },
     {
       "model_id": "jinen_safe_alpha050_q5",

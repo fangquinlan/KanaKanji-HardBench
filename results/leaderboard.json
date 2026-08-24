@@ -394,6 +394,70 @@
       "rank": 6
     },
     {
+      "model_id": "zenz_v3_1_small_q5",
+      "display_name": "Zenz v3.1 small (Q5_K_M)",
+      "family": "Zenz",
+      "calibrator": false,
+      "exact_400": 172,
+      "accuracy_400": 0.43,
+      "base_exact_300": 100,
+      "round2_exact_100": 72,
+      "round2_accuracy": 0.72,
+      "micro_cer": 0.3955479452054795,
+      "category_scores": {
+        "boundary_compound": {
+          "items": 23,
+          "fair_exact": 13,
+          "accuracy": 0.5652173913043478
+        },
+        "contextual_homophone": {
+          "items": 202,
+          "fair_exact": 66,
+          "accuracy": 0.32673267326732675
+        },
+        "contextual_homophone_new": {
+          "items": 25,
+          "fair_exact": 8,
+          "accuracy": 0.32
+        },
+        "fixed_collocation": {
+          "items": 45,
+          "fair_exact": 7,
+          "accuracy": 0.15555555555555556
+        },
+        "idiomatic_phrase": {
+          "items": 25,
+          "fair_exact": 20,
+          "accuracy": 0.8
+        },
+        "orthographic_verb": {
+          "items": 15,
+          "fair_exact": 13,
+          "accuracy": 0.8666666666666667
+        },
+        "phrase_segmentation": {
+          "items": 20,
+          "fair_exact": 17,
+          "accuracy": 0.85
+        },
+        "predicate_collocation": {
+          "items": 15,
+          "fair_exact": 14,
+          "accuracy": 0.9333333333333333
+        },
+        "specialist_term": {
+          "items": 30,
+          "fair_exact": 14,
+          "accuracy": 0.4666666666666667
+        }
+      },
+      "official": true,
+      "provenance_status": "official_upstream",
+      "source_url": "https://huggingface.co/Miwa-Keita/zenz-v3.1-small-gguf",
+      "provenance_note": "Official upstream Zenz v3.1 small Q5_K_M artifact; rerun on 2026-08-24 with the documented v3 prompt and azooKey llama.cpp b4846 CPU backend.",
+      "rank": 7
+    },
+    {
       "model_id": "zenz31_aozora_last2_cp100_alpha075_q5",
       "display_name": "Zenz v3.1 Aozora last2 cp100 α0.75 (Q5)",
       "family": "Zenz",
@@ -455,7 +519,7 @@
       "provenance_status": "unofficial_derivative",
       "source_url": null,
       "provenance_note": "Local experimental Aozora fine-tune/merge; not an upstream Zenz release.",
-      "rank": 7
+      "rank": 8
     },
     {
       "model_id": "zenz_v3_1_small_fp32",
@@ -519,70 +583,6 @@
       "provenance_status": "official_upstream",
       "source_url": "https://huggingface.co/Miwa-Keita/zenz-v3.1-small",
       "provenance_note": "Official upstream Zenz v3.1 small checkpoint.",
-      "rank": 8
-    },
-    {
-      "model_id": "zenz_v3_1_small_q5",
-      "display_name": "Zenz v3.1 small (Q5_K_M)",
-      "family": "Zenz",
-      "calibrator": false,
-      "exact_400": 170,
-      "accuracy_400": 0.425,
-      "base_exact_300": 98,
-      "round2_exact_100": 72,
-      "round2_accuracy": 0.72,
-      "micro_cer": 0.3981164383561644,
-      "category_scores": {
-        "boundary_compound": {
-          "items": 23,
-          "fair_exact": 11,
-          "accuracy": 0.4782608695652174
-        },
-        "contextual_homophone": {
-          "items": 202,
-          "fair_exact": 66,
-          "accuracy": 0.32673267326732675
-        },
-        "contextual_homophone_new": {
-          "items": 25,
-          "fair_exact": 8,
-          "accuracy": 0.32
-        },
-        "fixed_collocation": {
-          "items": 45,
-          "fair_exact": 7,
-          "accuracy": 0.15555555555555556
-        },
-        "idiomatic_phrase": {
-          "items": 25,
-          "fair_exact": 20,
-          "accuracy": 0.8
-        },
-        "orthographic_verb": {
-          "items": 15,
-          "fair_exact": 13,
-          "accuracy": 0.8666666666666667
-        },
-        "phrase_segmentation": {
-          "items": 20,
-          "fair_exact": 17,
-          "accuracy": 0.85
-        },
-        "predicate_collocation": {
-          "items": 15,
-          "fair_exact": 14,
-          "accuracy": 0.9333333333333333
-        },
-        "specialist_term": {
-          "items": 30,
-          "fair_exact": 14,
-          "accuracy": 0.4666666666666667
-        }
-      },
-      "official": true,
-      "provenance_status": "official_upstream",
-      "source_url": "https://huggingface.co/Miwa-Keita/zenz-v3.1-small-gguf",
-      "provenance_note": "Official upstream Zenz v3.1 small Q5_K_M artifact.",
       "rank": 9
     },
     {
@@ -906,6 +906,70 @@
       "rank": 14
     },
     {
+      "model_id": "zenz_v3_2_small_q5",
+      "display_name": "Zenz v3.2 small (Q5_K_M)",
+      "family": "Zenz",
+      "calibrator": true,
+      "exact_400": 152,
+      "accuracy_400": 0.38,
+      "base_exact_300": 84,
+      "round2_exact_100": 68,
+      "round2_accuracy": 0.68,
+      "micro_cer": 0.4557069846678024,
+      "category_scores": {
+        "boundary_compound": {
+          "items": 23,
+          "fair_exact": 8,
+          "accuracy": 0.34782608695652173
+        },
+        "contextual_homophone": {
+          "items": 202,
+          "fair_exact": 63,
+          "accuracy": 0.3118811881188119
+        },
+        "contextual_homophone_new": {
+          "items": 25,
+          "fair_exact": 9,
+          "accuracy": 0.36
+        },
+        "fixed_collocation": {
+          "items": 45,
+          "fair_exact": 6,
+          "accuracy": 0.13333333333333333
+        },
+        "idiomatic_phrase": {
+          "items": 25,
+          "fair_exact": 20,
+          "accuracy": 0.8
+        },
+        "orthographic_verb": {
+          "items": 15,
+          "fair_exact": 10,
+          "accuracy": 0.6666666666666666
+        },
+        "phrase_segmentation": {
+          "items": 20,
+          "fair_exact": 15,
+          "accuracy": 0.75
+        },
+        "predicate_collocation": {
+          "items": 15,
+          "fair_exact": 14,
+          "accuracy": 0.9333333333333333
+        },
+        "specialist_term": {
+          "items": 30,
+          "fair_exact": 7,
+          "accuracy": 0.23333333333333334
+        }
+      },
+      "official": true,
+      "provenance_status": "official_upstream",
+      "source_url": "https://huggingface.co/Miwa-Keita/zenz-v3.2-small-gguf",
+      "provenance_note": "Official upstream Zenz v3.2 small Q5_K_M artifact; rerun on 2026-08-24 with the documented v3 prompt and azooKey llama.cpp b4846 CPU backend.",
+      "rank": 15
+    },
+    {
       "model_id": "zenz32_hard_cp20_alpha05_q5",
       "display_name": "Zenz v3.2 hard cp20 α0.5 (Q5)",
       "family": "Zenz",
@@ -967,7 +1031,7 @@
       "provenance_status": "unofficial_derivative",
       "source_url": null,
       "provenance_note": "Local hard-set experimental checkpoint/merge; not an upstream Zenz release.",
-      "rank": 15
+      "rank": 16
     },
     {
       "model_id": "zenz32_hard_cp20_f32merge_q5",
@@ -1031,7 +1095,7 @@
       "provenance_status": "unofficial_derivative",
       "source_url": null,
       "provenance_note": "Local hard-set FP32 merge experiment; not an upstream Zenz release.",
-      "rank": 16
+      "rank": 17
     },
     {
       "model_id": "zenz32_hard_cp20_alpha0875_q5",
@@ -1095,7 +1159,7 @@
       "provenance_status": "unofficial_derivative",
       "source_url": null,
       "provenance_note": "Local hard-set experimental checkpoint/merge; not an upstream Zenz release.",
-      "rank": 17
+      "rank": 18
     },
     {
       "model_id": "jinen_v7_cp1750_q5",
@@ -1159,7 +1223,7 @@
       "provenance_status": "unofficial_derivative",
       "source_url": null,
       "provenance_note": "Local experimental Jinen checkpoint; no upstream public release is claimed.",
-      "rank": 18
+      "rank": 19
     },
     {
       "model_id": "jinen_safe_alpha075_q5",
@@ -1223,70 +1287,6 @@
       "provenance_status": "unofficial_derivative",
       "source_url": null,
       "provenance_note": "Local experimental safe/alpha merge; not an upstream Jinen release.",
-      "rank": 19
-    },
-    {
-      "model_id": "zenz_v3_2_small_q5",
-      "display_name": "Zenz v3.2 small (Q5_K_M)",
-      "family": "Zenz",
-      "calibrator": true,
-      "exact_400": 147,
-      "accuracy_400": 0.3675,
-      "base_exact_300": 77,
-      "round2_exact_100": 70,
-      "round2_accuracy": 0.7,
-      "micro_cer": 0.46422487223168657,
-      "category_scores": {
-        "boundary_compound": {
-          "items": 23,
-          "fair_exact": 7,
-          "accuracy": 0.30434782608695654
-        },
-        "contextual_homophone": {
-          "items": 202,
-          "fair_exact": 59,
-          "accuracy": 0.29207920792079206
-        },
-        "contextual_homophone_new": {
-          "items": 25,
-          "fair_exact": 9,
-          "accuracy": 0.36
-        },
-        "fixed_collocation": {
-          "items": 45,
-          "fair_exact": 5,
-          "accuracy": 0.1111111111111111
-        },
-        "idiomatic_phrase": {
-          "items": 25,
-          "fair_exact": 21,
-          "accuracy": 0.84
-        },
-        "orthographic_verb": {
-          "items": 15,
-          "fair_exact": 10,
-          "accuracy": 0.6666666666666666
-        },
-        "phrase_segmentation": {
-          "items": 20,
-          "fair_exact": 16,
-          "accuracy": 0.8
-        },
-        "predicate_collocation": {
-          "items": 15,
-          "fair_exact": 14,
-          "accuracy": 0.9333333333333333
-        },
-        "specialist_term": {
-          "items": 30,
-          "fair_exact": 6,
-          "accuracy": 0.2
-        }
-      },
-      "official": true,
-      "provenance_status": "official_upstream",
-      "source_url": "https://huggingface.co/Miwa-Keita/zenz-v3.2-small-gguf",
-      "provenance_note": "Official upstream Zenz v3.2 small Q5_K_M artifact.",
       "rank": 20
     },
     {
@@ -1741,19 +1741,19 @@
   "difficulty": {
     "median_score_400": 153,
     "best_score_400": 384,
-    "median_round2_score_100": 69,
+    "median_round2_score_100": 68,
     "all_systems_wrong_items": 5,
     "all_systems_correct_items": 38,
     "category_summary": {
       "boundary_compound": {
         "items": 23,
-        "mean_accuracy": 0.3816425120772947,
+        "mean_accuracy": 0.3864734299516908,
         "median_accuracy": 0.34782608695652173,
         "best_accuracy": 0.9565217391304348
       },
       "contextual_homophone": {
         "items": 202,
-        "mean_accuracy": 0.3162816281628163,
+        "mean_accuracy": 0.31701503483681703,
         "median_accuracy": 0.30198019801980197,
         "best_accuracy": 0.9306930693069307
       },
@@ -1765,13 +1765,13 @@
       },
       "fixed_collocation": {
         "items": 45,
-        "mean_accuracy": 0.31440329218106994,
+        "mean_accuracy": 0.31522633744855966,
         "median_accuracy": 0.2,
         "best_accuracy": 1.0
       },
       "idiomatic_phrase": {
         "items": 25,
-        "mean_accuracy": 0.8103703703703704,
+        "mean_accuracy": 0.8088888888888889,
         "median_accuracy": 0.8,
         "best_accuracy": 1.0
       },
@@ -1783,7 +1783,7 @@
       },
       "phrase_segmentation": {
         "items": 20,
-        "mean_accuracy": 0.8314814814814815,
+        "mean_accuracy": 0.8296296296296296,
         "median_accuracy": 0.85,
         "best_accuracy": 1.0
       },
@@ -1795,7 +1795,7 @@
       },
       "specialist_term": {
         "items": 30,
-        "mean_accuracy": 0.45308641975308644,
+        "mean_accuracy": 0.454320987654321,
         "median_accuracy": 0.43333333333333335,
         "best_accuracy": 1.0
       }

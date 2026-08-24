@@ -12,9 +12,9 @@ Scoring: NFC-normalized exact Top-1 match against every accepted output. Ties ar
 | 2 | [Gemini 3.7 Flash (High)](https://ai.google.dev/gemini-api/docs/models) | Gemini | Official service · user-supplied run | 382/400 (95.5%) | 99/100 | 283/300 |
 | 3 | [Zenz v2.5 medium (official BF16)](https://huggingface.co/Miwa-Keita/zenz-v2.5-medium) | Zenz | Official upstream | 216/400 (54.0%) | 77/100 | 139/300 |
 | 4 | [Jinen v2 small official (Q5_K_M)](https://huggingface.co/togatogah/jinen-v2-small.gguf) † | Jinen | Official upstream | 180/400 (45.0%) | 68/100 | 112/300 |
-| 5 | [Zenz v3.1 small (FP32)](https://huggingface.co/Miwa-Keita/zenz-v3.1-small) | Zenz | Official upstream | 171/400 (42.8%) | 72/100 | 99/300 |
-| 6 | [Zenz v3.1 small (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.1-small-gguf) | Zenz | Official upstream | 170/400 (42.5%) | 72/100 | 98/300 |
-| 7 | [Zenz v3.2 small (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-small-gguf) † | Zenz | Official upstream | 147/400 (36.8%) | 70/100 | 77/300 |
+| 5 | [Zenz v3.1 small (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.1-small-gguf) | Zenz | Official upstream | 172/400 (43.0%) | 72/100 | 100/300 |
+| 6 | [Zenz v3.1 small (FP32)](https://huggingface.co/Miwa-Keita/zenz-v3.1-small) | Zenz | Official upstream | 171/400 (42.8%) | 72/100 | 99/300 |
+| 7 | [Zenz v3.2 small (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-small-gguf) † | Zenz | Official upstream | 152/400 (38.0%) | 68/100 | 84/300 |
 | 8 | [Jinen v1 small (Q5_K_M)](https://huggingface.co/togatogah/jinen-v1-small.gguf) | Jinen | Official upstream | 132/400 (33.0%) | 61/100 | 71/300 |
 | 9 | [Zenz v3.2 xsmall (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall-gguf) | Zenz | Official upstream | 123/400 (30.8%) | 66/100 | 57/300 |
 | 10 | [Google 日本語入力 3.34.6260.0 (desktop TSF Top-1)](https://www.google.co.jp/ime/) | Google IME | Official product | 118/400 (29.5%) | 55/100 | 63/300 |
@@ -30,20 +30,20 @@ Scoring: NFC-normalized exact Top-1 match against every accepted output. Ties ar
 | 4 | [Zenz v2.5 medium (official BF16)](https://huggingface.co/Miwa-Keita/zenz-v2.5-medium) | Zenz | Official upstream | 216/400 (54.0%) | 77/100 | 139/300 |
 | 5 | [Jinen v2 small official (Q5_K_M)](https://huggingface.co/togatogah/jinen-v2-small.gguf) † | Jinen | Official upstream | 180/400 (45.0%) | 68/100 | 112/300 |
 | 6 | Zenz v3.1 Aozora last2 cp100 α0.5 (Q5) | Zenz | ⚠️ **Unofficial / experimental** | 177/400 (44.2%) | 71/100 | 106/300 |
-| 7 | Zenz v3.1 Aozora last2 cp100 α0.75 (Q5) | Zenz | ⚠️ **Unofficial / experimental** | 172/400 (43.0%) | 72/100 | 100/300 |
-| 8 | [Zenz v3.1 small (FP32)](https://huggingface.co/Miwa-Keita/zenz-v3.1-small) | Zenz | Official upstream | 171/400 (42.8%) | 72/100 | 99/300 |
-| 9 | [Zenz v3.1 small (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.1-small-gguf) | Zenz | Official upstream | 170/400 (42.5%) | 72/100 | 98/300 |
+| 7 | [Zenz v3.1 small (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.1-small-gguf) | Zenz | Official upstream | 172/400 (43.0%) | 72/100 | 100/300 |
+| 8 | Zenz v3.1 Aozora last2 cp100 α0.75 (Q5) | Zenz | ⚠️ **Unofficial / experimental** | 172/400 (43.0%) | 72/100 | 100/300 |
+| 9 | [Zenz v3.1 small (FP32)](https://huggingface.co/Miwa-Keita/zenz-v3.1-small) | Zenz | Official upstream | 171/400 (42.8%) | 72/100 | 99/300 |
 | 10 | Zenz v3.1 Aozora ctx64 full cp100 (Q5) | Zenz | ⚠️ **Unofficial / experimental** | 169/400 (42.2%) | 71/100 | 98/300 |
 | 11 | Zenz 3.2+ anime/dictionary v2 α0.75 (Q5_K_M) | Zenz | ⚠️ **Unofficial / experimental** | 158/400 (39.5%) | 69/100 | 89/300 |
 | 12 | Zenz v3.2 reconstructed ctx64 cp75 (Q5) | Zenz | ⚠️ **Unofficial / experimental** | 154/400 (38.5%) | 70/100 | 84/300 |
 | 13 | Zenz v3.2 hard cp20 α0.75 (Q5) | Zenz | ⚠️ **Unofficial / experimental** | 153/400 (38.2%) | 69/100 | 84/300 |
 | 14 | Zenz v3.2 hard cp20 (Q5) | Zenz | ⚠️ **Unofficial / experimental** | 153/400 (38.2%) | 70/100 | 83/300 |
-| 15 | Zenz v3.2 hard cp20 α0.5 (Q5) | Zenz | ⚠️ **Unofficial / experimental** | 150/400 (37.5%) | 67/100 | 83/300 |
-| 16 | Zenz v3.2 hard cp20 F32 merge (Q5) | Zenz | ⚠️ **Unofficial / experimental** | 150/400 (37.5%) | 68/100 | 82/300 |
-| 17 | Zenz v3.2 hard cp20 α0.875 (Q5) | Zenz | ⚠️ **Unofficial / experimental** | 149/400 (37.2%) | 67/100 | 82/300 |
-| 18 | Jinen v7 cp1750 (Q5_K_M) | Jinen | ⚠️ **Unofficial / experimental** | 148/400 (37.0%) | 66/100 | 82/300 |
-| 19 | Jinen safe α0.75 (Q5_K_M) | Jinen | ⚠️ **Unofficial / experimental** | 147/400 (36.8%) | 64/100 | 83/300 |
-| 20 | [Zenz v3.2 small (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-small-gguf) † | Zenz | Official upstream | 147/400 (36.8%) | 70/100 | 77/300 |
+| 15 | [Zenz v3.2 small (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-small-gguf) † | Zenz | Official upstream | 152/400 (38.0%) | 68/100 | 84/300 |
+| 16 | Zenz v3.2 hard cp20 α0.5 (Q5) | Zenz | ⚠️ **Unofficial / experimental** | 150/400 (37.5%) | 67/100 | 83/300 |
+| 17 | Zenz v3.2 hard cp20 F32 merge (Q5) | Zenz | ⚠️ **Unofficial / experimental** | 150/400 (37.5%) | 68/100 | 82/300 |
+| 18 | Zenz v3.2 hard cp20 α0.875 (Q5) | Zenz | ⚠️ **Unofficial / experimental** | 149/400 (37.2%) | 67/100 | 82/300 |
+| 19 | Jinen v7 cp1750 (Q5_K_M) | Jinen | ⚠️ **Unofficial / experimental** | 148/400 (37.0%) | 66/100 | 82/300 |
+| 20 | Jinen safe α0.75 (Q5_K_M) | Jinen | ⚠️ **Unofficial / experimental** | 147/400 (36.8%) | 64/100 | 83/300 |
 | 21 | Jinen safe α0.50 (Q5_K_M) | Jinen | ⚠️ **Unofficial / experimental** | 141/400 (35.2%) | 61/100 | 80/300 |
 | 22 | Jinen safe α0.25 (Q5_K_M) | Jinen | ⚠️ **Unofficial / experimental** | 137/400 (34.2%) | 61/100 | 76/300 |
 | 23 | [Jinen v1 small (Q5_K_M)](https://huggingface.co/togatogah/jinen-v1-small.gguf) | Jinen | Official upstream | 132/400 (33.0%) | 61/100 | 71/300 |

@@ -4,11 +4,21 @@
 
 AFH-400 v3.3 evaluates Japanese kana-kanji conversion as an exact Top-1 task. Each item supplies a short left context and a katakana reading. A system must return only the surface string corresponding to the reading; the context itself is not part of the answer.
 
+All 400 published `suffix_text` values are empty. AFH-400 therefore measures left-context conversion only. In particular, its Zenz v3.2 row does **not** measure the model's `U+EE07` right-context feature and must not be presented as a full bidirectional-context evaluation.
+
 The release contains one unscored example and 400 scored items. Items AFH-001–300 were frozen from AFH-300 v2.2. AFH-301–400 form a separately authored round with 25 contextual homophones, 25 idiomatic phrases, 15 orthographic verbs, 20 phrase-segmentation items, and 15 predicate-collocation items. Their left contexts contain 2–9 Unicode code points.
 
 ## Scoring
 
 Predictions and accepted outputs are normalized to Unicode NFC. An item is correct if the entire prediction exactly equals any string in its predeclared `accepted_outputs` list. The primary score is the number correct out of 400. Micro character error rate is used only to order equal exact scores.
+
+## Zenz v3.2 reproducibility retest (2026-08-24)
+
+Zenz v3.2 small Q5_K_M was rerun with the prompt order recommended for Zenz v3: `U+EE02 + left_context[-40:] + U+EE00 + katakana_input + U+EE01`. Deterministic greedy decoding used the official azooKey llama.cpp fork at tag `b4846` on its AVX2 CPU backend. The rerun scored **152/400 (38.0%)**, split as 84/300 on the original set and 68/100 on the added round. It reproduced 380 of the previously published 400 prediction strings; eight previously wrong items became correct and three previously correct items became wrong, for a net gain of five.
+
+The controlled Zenz v3.1 small Q5_K_M rerun scored **172/400 (43.0%)** under the same runtime and prompt, split as 100/300 and 72/100. Its leaderboard row was refreshed as well. Thus backend drift explains part, but not most, of the v3.1/v3.2 gap on this left-only benchmark. Artifact hashes and the full protocol are recorded in the [v3.1](../results/runs/zenz_v3_1_small_q5/run_manifest.json) and [v3.2](../results/runs/zenz_v3_2_small_q5/run_manifest.json) run manifests.
+
+The converter repository's standalone `zenz_evaluate` helper is not used here: at the inspected revision it constructs the legacy input-before-context prompt and does not incorporate `right_context`. The benchmark runner keeps prompt construction explicit in [`tools/run_zenz_server.py`](../tools/run_zenz_server.py).
 
 ## Difficulty calibration and its limitation
 

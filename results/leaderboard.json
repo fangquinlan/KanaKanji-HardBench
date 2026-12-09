@@ -3,7 +3,7 @@
   "release": "AFH-400 v3.3",
   "questions_sha256": "d1a16c3584ba5d5ddebd95f6f86070b59dcc51457983fe47445de92ef579ed48",
   "answer_key_sha256": "ef313e41f3911b2f250b5c1051400739a6ca8c7e4d759169f63ad6cb8d6a1abc",
-  "system_count": 32,
+  "system_count": 29,
   "excluded": [
     "ime_seq2seq_48m_cp2000_q5"
   ],
@@ -76,204 +76,6 @@
       "rank": 1
     },
     {
-      "model_id": "gemini_neon_high",
-      "display_name": "Gemini Neon (High)",
-      "family": "Gemini",
-      "calibrator": false,
-      "exact_400": 388,
-      "accuracy_400": 0.97,
-      "base_exact_300": 288,
-      "round2_exact_100": 100,
-      "round2_accuracy": 1.0,
-      "micro_cer": 0.018072289156626505,
-      "category_scores": {
-        "boundary_compound": {
-          "items": 23,
-          "fair_exact": 22,
-          "accuracy": 0.9565217391304348
-        },
-        "contextual_homophone": {
-          "items": 202,
-          "fair_exact": 192,
-          "accuracy": 0.9504950495049505
-        },
-        "contextual_homophone_new": {
-          "items": 25,
-          "fair_exact": 25,
-          "accuracy": 1.0
-        },
-        "fixed_collocation": {
-          "items": 45,
-          "fair_exact": 44,
-          "accuracy": 0.9777777777777777
-        },
-        "idiomatic_phrase": {
-          "items": 25,
-          "fair_exact": 25,
-          "accuracy": 1.0
-        },
-        "orthographic_verb": {
-          "items": 15,
-          "fair_exact": 15,
-          "accuracy": 1.0
-        },
-        "phrase_segmentation": {
-          "items": 20,
-          "fair_exact": 20,
-          "accuracy": 1.0
-        },
-        "predicate_collocation": {
-          "items": 15,
-          "fair_exact": 15,
-          "accuracy": 1.0
-        },
-        "specialist_term": {
-          "items": 30,
-          "fair_exact": 30,
-          "accuracy": 1.0
-        }
-      },
-      "official": true,
-      "provenance_status": "official_service_user_submission",
-      "source_url": "https://ai.google.dev/gemini-api/docs/models",
-      "provenance_note": "Model label, reasoning setting and predictions supplied by the benchmark owner. Service-side routing and settings were not independently attested.",
-      "model_size_bytes": null,
-      "correct_per_mib": null,
-      "rank": 2
-    },
-    {
-      "model_id": "gemini_3_1_pro_high",
-      "display_name": "Gemini 3.1 Pro (High)",
-      "family": "Gemini",
-      "calibrator": false,
-      "exact_400": 384,
-      "accuracy_400": 0.96,
-      "base_exact_300": 284,
-      "round2_exact_100": 100,
-      "round2_accuracy": 1.0,
-      "micro_cer": 0.025021570319240724,
-      "category_scores": {
-        "boundary_compound": {
-          "items": 23,
-          "fair_exact": 21,
-          "accuracy": 0.9130434782608695
-        },
-        "contextual_homophone": {
-          "items": 202,
-          "fair_exact": 188,
-          "accuracy": 0.9306930693069307
-        },
-        "contextual_homophone_new": {
-          "items": 25,
-          "fair_exact": 25,
-          "accuracy": 1.0
-        },
-        "fixed_collocation": {
-          "items": 45,
-          "fair_exact": 45,
-          "accuracy": 1.0
-        },
-        "idiomatic_phrase": {
-          "items": 25,
-          "fair_exact": 25,
-          "accuracy": 1.0
-        },
-        "orthographic_verb": {
-          "items": 15,
-          "fair_exact": 15,
-          "accuracy": 1.0
-        },
-        "phrase_segmentation": {
-          "items": 20,
-          "fair_exact": 20,
-          "accuracy": 1.0
-        },
-        "predicate_collocation": {
-          "items": 15,
-          "fair_exact": 15,
-          "accuracy": 1.0
-        },
-        "specialist_term": {
-          "items": 30,
-          "fair_exact": 30,
-          "accuracy": 1.0
-        }
-      },
-      "official": true,
-      "provenance_status": "official_service_user_submission",
-      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/",
-      "provenance_note": "Official hosted Google model name; predictions were supplied by the benchmark owner. Service-side model routing and the High setting were not independently attested by the runner.",
-      "model_size_bytes": null,
-      "correct_per_mib": null,
-      "rank": 3
-    },
-    {
-      "model_id": "gemini_3_7_flash_high",
-      "display_name": "Gemini 3.7 Flash (High)",
-      "family": "Gemini",
-      "calibrator": false,
-      "exact_400": 382,
-      "accuracy_400": 0.955,
-      "base_exact_300": 283,
-      "round2_exact_100": 99,
-      "round2_accuracy": 0.99,
-      "micro_cer": 0.025839793281653745,
-      "category_scores": {
-        "boundary_compound": {
-          "items": 23,
-          "fair_exact": 22,
-          "accuracy": 0.9565217391304348
-        },
-        "contextual_homophone": {
-          "items": 202,
-          "fair_exact": 187,
-          "accuracy": 0.9257425742574258
-        },
-        "contextual_homophone_new": {
-          "items": 25,
-          "fair_exact": 24,
-          "accuracy": 0.96
-        },
-        "fixed_collocation": {
-          "items": 45,
-          "fair_exact": 44,
-          "accuracy": 0.9777777777777777
-        },
-        "idiomatic_phrase": {
-          "items": 25,
-          "fair_exact": 25,
-          "accuracy": 1.0
-        },
-        "orthographic_verb": {
-          "items": 15,
-          "fair_exact": 15,
-          "accuracy": 1.0
-        },
-        "phrase_segmentation": {
-          "items": 20,
-          "fair_exact": 20,
-          "accuracy": 1.0
-        },
-        "predicate_collocation": {
-          "items": 15,
-          "fair_exact": 15,
-          "accuracy": 1.0
-        },
-        "specialist_term": {
-          "items": 30,
-          "fair_exact": 30,
-          "accuracy": 1.0
-        }
-      },
-      "official": true,
-      "provenance_status": "official_service_user_submission",
-      "source_url": "https://ai.google.dev/gemini-api/docs/models",
-      "provenance_note": "Official hosted Google model name; predictions were supplied by the benchmark owner. Service-side model routing and the High setting were not independently attested by the runner.",
-      "model_size_bytes": null,
-      "correct_per_mib": null,
-      "rank": 4
-    },
-    {
       "model_id": "nagamochi_v1_stage2_q5",
       "display_name": "Nagamochi v1 Stage 2 (Q5_K_M)",
       "family": "Nagamochi",
@@ -337,7 +139,7 @@
       "provenance_note": "Official upstream Nagamochi v1 Stage 2 (Q5_K_M) artifact, locally evaluated with the left-context prompt.",
       "model_size_bytes": 79340960,
       "correct_per_mib": 3.0793452461376822,
-      "rank": 5
+      "rank": 2
     },
     {
       "model_id": "nagamochi_v1_stage2_bf16",
@@ -403,7 +205,7 @@
       "provenance_note": "Official upstream Nagamochi v1 Stage 2 (BF16) artifact, locally evaluated with the left-context prompt.",
       "model_size_bytes": 199313576,
       "correct_per_mib": 1.225798126265117,
-      "rank": 6
+      "rank": 3
     },
     {
       "model_id": "zenz25_medium_alpha05_q5",
@@ -469,7 +271,7 @@
       "provenance_note": "Local experimental alpha-0.5 merge derived from Zenz v2.5 medium; not published by the upstream Zenz author.",
       "model_size_bytes": null,
       "correct_per_mib": null,
-      "rank": 7
+      "rank": 4
     },
     {
       "model_id": "zenz_v2_5_medium_bf16_official",
@@ -535,7 +337,7 @@
       "provenance_note": "Official upstream Zenz v2.5 medium checkpoint.",
       "model_size_bytes": 619038328,
       "correct_per_mib": 0.3658778556277052,
-      "rank": 8
+      "rank": 5
     },
     {
       "model_id": "jinen_v2_small_q5_official",
@@ -601,7 +403,7 @@
       "provenance_note": "Official upstream Jinen v2 small Q5_K_M artifact.",
       "model_size_bytes": 81117824,
       "correct_per_mib": 2.3267843082181296,
-      "rank": 9
+      "rank": 6
     },
     {
       "model_id": "nagamochi_v1_stage1_bf16",
@@ -667,7 +469,7 @@
       "provenance_note": "Official upstream Nagamochi v1 Stage 1 (BF16) artifact, locally evaluated with the left-context prompt.",
       "model_size_bytes": 199313576,
       "correct_per_mib": 0.9364466372325787,
-      "rank": 10
+      "rank": 7
     },
     {
       "model_id": "zenz31_aozora_last2_cp100_alpha05_q5",
@@ -733,7 +535,7 @@
       "provenance_note": "Local experimental Aozora fine-tune/merge; not an upstream Zenz release.",
       "model_size_bytes": null,
       "correct_per_mib": null,
-      "rank": 11
+      "rank": 8
     },
     {
       "model_id": "zenz_v3_1_small_q5",
@@ -799,7 +601,7 @@
       "provenance_note": "Official upstream Zenz v3.1 small Q5_K_M artifact; rerun on 2026-08-24 with the documented v3 prompt and azooKey llama.cpp b4846 CPU backend.",
       "model_size_bytes": 73871968,
       "correct_per_mib": 2.4414548154450144,
-      "rank": 12
+      "rank": 9
     },
     {
       "model_id": "zenz31_aozora_last2_cp100_alpha075_q5",
@@ -865,7 +667,7 @@
       "provenance_note": "Local experimental Aozora fine-tune/merge; not an upstream Zenz release.",
       "model_size_bytes": null,
       "correct_per_mib": null,
-      "rank": 13
+      "rank": 10
     },
     {
       "model_id": "zenz_v3_1_small_fp32",
@@ -931,7 +733,7 @@
       "provenance_note": "Official upstream Zenz v3.1 small checkpoint.",
       "model_size_bytes": 180915904,
       "correct_per_mib": 0.9911041098962754,
-      "rank": 14
+      "rank": 11
     },
     {
       "model_id": "zenz31_aozora_ctx64_full_cp100_q5",
@@ -997,7 +799,7 @@
       "provenance_note": "Local experimental Aozora context-64 checkpoint; not an upstream Zenz release.",
       "model_size_bytes": null,
       "correct_per_mib": null,
-      "rank": 15
+      "rank": 12
     },
     {
       "model_id": "wanxiang_zenz32_depth15_hardmine_v2_alpha075_q5",
@@ -1063,7 +865,7 @@
       "provenance_note": "Local Zenz-derived fine-tune/interpolation deployed by the Wanxiang Japanese input configuration; not an upstream Zenz release. Artifact SHA-256: e438533782a67a03cf511e103f31664ec132bd2c4d107a3c92d7bd070b10a7bc.",
       "model_size_bytes": null,
       "correct_per_mib": null,
-      "rank": 16
+      "rank": 13
     },
     {
       "model_id": "zenz32_reconstructed_ctx64_cp75_q5",
@@ -1129,7 +931,7 @@
       "provenance_note": "Locally reconstructed experimental checkpoint; not an upstream Zenz release.",
       "model_size_bytes": null,
       "correct_per_mib": null,
-      "rank": 17
+      "rank": 14
     },
     {
       "model_id": "zenz32_hard_cp20_alpha075_q5",
@@ -1195,7 +997,7 @@
       "provenance_note": "Local hard-set experimental checkpoint/merge; not an upstream Zenz release.",
       "model_size_bytes": null,
       "correct_per_mib": null,
-      "rank": 18
+      "rank": 15
     },
     {
       "model_id": "zenz32_hard_cp20_q5",
@@ -1261,7 +1063,7 @@
       "provenance_note": "Local hard-set experimental checkpoint; not an upstream Zenz release.",
       "model_size_bytes": null,
       "correct_per_mib": null,
-      "rank": 19
+      "rank": 16
     },
     {
       "model_id": "zenz_v3_2_small_q5",
@@ -1327,7 +1129,7 @@
       "provenance_note": "Official upstream Zenz v3.2 small Q5_K_M artifact; rerun on 2026-08-24 with the documented v3 prompt and azooKey llama.cpp b4846 CPU backend.",
       "model_size_bytes": 73871936,
       "correct_per_mib": 2.1575656552442326,
-      "rank": 20
+      "rank": 17
     },
     {
       "model_id": "zenz32_hard_cp20_alpha05_q5",
@@ -1393,7 +1195,7 @@
       "provenance_note": "Local hard-set experimental checkpoint/merge; not an upstream Zenz release.",
       "model_size_bytes": null,
       "correct_per_mib": null,
-      "rank": 21
+      "rank": 18
     },
     {
       "model_id": "zenz32_hard_cp20_f32merge_q5",
@@ -1459,7 +1261,7 @@
       "provenance_note": "Local hard-set FP32 merge experiment; not an upstream Zenz release.",
       "model_size_bytes": null,
       "correct_per_mib": null,
-      "rank": 22
+      "rank": 19
     },
     {
       "model_id": "zenz32_hard_cp20_alpha0875_q5",
@@ -1525,7 +1327,7 @@
       "provenance_note": "Local hard-set experimental checkpoint/merge; not an upstream Zenz release.",
       "model_size_bytes": null,
       "correct_per_mib": null,
-      "rank": 23
+      "rank": 20
     },
     {
       "model_id": "jinen_v7_cp1750_q5",
@@ -1591,7 +1393,7 @@
       "provenance_note": "Local experimental Jinen checkpoint; no upstream public release is claimed.",
       "model_size_bytes": null,
       "correct_per_mib": null,
-      "rank": 24
+      "rank": 21
     },
     {
       "model_id": "jinen_safe_alpha075_q5",
@@ -1657,7 +1459,7 @@
       "provenance_note": "Local experimental safe/alpha merge; not an upstream Jinen release.",
       "model_size_bytes": null,
       "correct_per_mib": null,
-      "rank": 25
+      "rank": 22
     },
     {
       "model_id": "jinen_safe_alpha050_q5",
@@ -1723,7 +1525,7 @@
       "provenance_note": "Local experimental safe/alpha merge; not an upstream Jinen release.",
       "model_size_bytes": null,
       "correct_per_mib": null,
-      "rank": 26
+      "rank": 23
     },
     {
       "model_id": "jinen_safe_alpha025_q5",
@@ -1789,7 +1591,7 @@
       "provenance_note": "Local experimental safe/alpha merge; not an upstream Jinen release.",
       "model_size_bytes": null,
       "correct_per_mib": null,
-      "rank": 27
+      "rank": 24
     },
     {
       "model_id": "jinen_v1_small_q5",
@@ -1855,7 +1657,7 @@
       "provenance_note": "Official upstream Jinen v1 small Q5_K_M artifact.",
       "model_size_bytes": 88484544,
       "correct_per_mib": 1.5642509498608028,
-      "rank": 28
+      "rank": 25
     },
     {
       "model_id": "zenz_v3_2_xsmall_q5",
@@ -1921,7 +1723,7 @@
       "provenance_note": "Official upstream Zenz v3.2 xsmall Q5_K_M artifact.",
       "model_size_bytes": 20970304,
       "correct_per_mib": 6.150356618578348,
-      "rank": 29
+      "rank": 26
     },
     {
       "model_id": "google_japanese_input_3_34_6260",
@@ -1987,7 +1789,7 @@
       "provenance_note": "Official Google Japanese Input desktop product, version 3.34.6260.0.",
       "model_size_bytes": null,
       "correct_per_mib": null,
-      "rank": 30
+      "rank": 27
     },
     {
       "model_id": "shion_v4_4_fp32_greedy",
@@ -2053,7 +1855,7 @@
       "provenance_note": "Local in-house continuation of Shion v4.2; Shion v4.4 is not an upstream public release.",
       "model_size_bytes": null,
       "correct_per_mib": null,
-      "rank": 31
+      "rank": 28
     },
     {
       "model_id": "shion_v4_4_int8_greedy",
@@ -2119,67 +1921,67 @@
       "provenance_note": "INT8 export of the local in-house Shion v4.4 continuation; not an upstream public release.",
       "model_size_bytes": null,
       "correct_per_mib": null,
-      "rank": 32
+      "rank": 29
     }
   ],
   "difficulty": {
-    "median_score_400": 156.0,
+    "median_score_400": 153,
     "best_score_400": 390,
-    "median_round2_score_100": 69.5,
-    "all_systems_wrong_items": 3,
+    "median_round2_score_100": 69,
+    "all_systems_wrong_items": 5,
     "all_systems_correct_items": 37,
     "category_summary": {
       "boundary_compound": {
         "items": 23,
-        "mean_accuracy": 0.43342391304347827,
-        "median_accuracy": 0.391304347826087,
+        "mean_accuracy": 0.3808095952023988,
+        "median_accuracy": 0.34782608695652173,
         "best_accuracy": 0.9565217391304348
       },
       "contextual_homophone": {
         "items": 202,
-        "mean_accuracy": 0.3689665841584158,
-        "median_accuracy": 0.3094059405940594,
+        "mean_accuracy": 0.3103448275862069,
+        "median_accuracy": 0.3069306930693069,
         "best_accuracy": 0.9554455445544554
       },
       "contextual_homophone_new": {
         "items": 25,
-        "mean_accuracy": 0.42625,
+        "mean_accuracy": 0.3682758620689655,
         "median_accuracy": 0.36,
         "best_accuracy": 1.0
       },
       "fixed_collocation": {
         "items": 45,
-        "mean_accuracy": 0.3701388888888889,
-        "median_accuracy": 0.25555555555555554,
+        "mean_accuracy": 0.3065134099616858,
+        "median_accuracy": 0.2,
         "best_accuracy": 1.0
       },
       "idiomatic_phrase": {
         "items": 25,
-        "mean_accuracy": 0.82875,
+        "mean_accuracy": 0.8110344827586207,
         "median_accuracy": 0.8,
         "best_accuracy": 1.0
       },
       "orthographic_verb": {
         "items": 15,
-        "mean_accuracy": 0.7,
-        "median_accuracy": 0.7333333333333333,
+        "mean_accuracy": 0.6689655172413793,
+        "median_accuracy": 0.6666666666666666,
         "best_accuracy": 1.0
       },
       "phrase_segmentation": {
         "items": 20,
-        "mean_accuracy": 0.846875,
+        "mean_accuracy": 0.8310344827586207,
         "median_accuracy": 0.85,
         "best_accuracy": 1.0
       },
       "predicate_collocation": {
         "items": 15,
-        "mean_accuracy": 0.9041666666666667,
+        "mean_accuracy": 0.8942528735632184,
         "median_accuracy": 0.9333333333333333,
         "best_accuracy": 1.0
       },
       "specialist_term": {
         "items": 30,
-        "mean_accuracy": 0.48854166666666665,
+        "mean_accuracy": 0.435632183908046,
         "median_accuracy": 0.43333333333333335,
         "best_accuracy": 1.0
       }

@@ -188,26 +188,6 @@
       "note": "INT8 export of the local in-house Shion v4.4 continuation; not an upstream public release."
     },
     {
-      "model_id": "gemini_3_1_pro_high",
-      "display_name": "Gemini 3.1 Pro (High)",
-      "family": "Gemini",
-      "calibrator": false,
-      "official": true,
-      "provenance_status": "official_service_user_submission",
-      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/",
-      "note": "Official hosted Google model name; predictions were supplied by the benchmark owner. Service-side model routing and the High setting were not independently attested by the runner."
-    },
-    {
-      "model_id": "gemini_3_7_flash_high",
-      "display_name": "Gemini 3.7 Flash (High)",
-      "family": "Gemini",
-      "calibrator": false,
-      "official": true,
-      "provenance_status": "official_service_user_submission",
-      "source_url": "https://ai.google.dev/gemini-api/docs/models",
-      "note": "Official hosted Google model name; predictions were supplied by the benchmark owner. Service-side model routing and the High setting were not independently attested by the runner."
-    },
-    {
       "model_id": "wanxiang_zenz32_depth15_hardmine_v2_alpha075_q5",
       "display_name": "Zenz 3.2+ anime/dictionary v2 α0.75 (Q5_K_M)",
       "family": "Zenz",
@@ -258,16 +238,6 @@
       "official": true,
       "provenance_status": "official_service_user_submission",
       "source_url": "https://developers.openai.com/api/docs/models",
-      "note": "Model label, reasoning setting and predictions supplied by the benchmark owner. Service-side routing and settings were not independently attested."
-    },
-    {
-      "model_id": "gemini_neon_high",
-      "display_name": "Gemini Neon (High)",
-      "family": "Gemini",
-      "calibrator": false,
-      "official": true,
-      "provenance_status": "official_service_user_submission",
-      "source_url": "https://ai.google.dev/gemini-api/docs/models",
       "note": "Model label, reasoning setting and predictions supplied by the benchmark owner. Service-side routing and settings were not independently attested."
     }
   ]

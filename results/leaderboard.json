@@ -71,6 +71,8 @@
       "provenance_status": "official_service_user_submission",
       "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/",
       "provenance_note": "Official hosted Google model name; predictions were supplied by the benchmark owner. Service-side model routing and the High setting were not independently attested by the runner.",
+      "model_size_bytes": null,
+      "correct_per_mib": null,
       "rank": 1
     },
     {
@@ -135,6 +137,8 @@
       "provenance_status": "official_service_user_submission",
       "source_url": "https://ai.google.dev/gemini-api/docs/models",
       "provenance_note": "Official hosted Google model name; predictions were supplied by the benchmark owner. Service-side model routing and the High setting were not independently attested by the runner.",
+      "model_size_bytes": null,
+      "correct_per_mib": null,
       "rank": 2
     },
     {
@@ -199,6 +203,8 @@
       "provenance_status": "official_upstream",
       "source_url": "https://huggingface.co/Miwa-Keita/nagamochi-v1-stage2-gguf",
       "provenance_note": "Official upstream Nagamochi v1 Stage 2 (Q5_K_M) artifact, locally evaluated with the left-context prompt.",
+      "model_size_bytes": 79340960,
+      "correct_per_mib": 3.0793452461376822,
       "rank": 3
     },
     {
@@ -263,6 +269,8 @@
       "provenance_status": "official_upstream",
       "source_url": "https://huggingface.co/Miwa-Keita/nagamochi-v1-stage2",
       "provenance_note": "Official upstream Nagamochi v1 Stage 2 (BF16) artifact, locally evaluated with the left-context prompt.",
+      "model_size_bytes": 199313576,
+      "correct_per_mib": 1.225798126265117,
       "rank": 4
     },
     {
@@ -327,6 +335,8 @@
       "provenance_status": "unofficial_derivative",
       "source_url": null,
       "provenance_note": "Local experimental alpha-0.5 merge derived from Zenz v2.5 medium; not published by the upstream Zenz author.",
+      "model_size_bytes": null,
+      "correct_per_mib": null,
       "rank": 5
     },
     {
@@ -391,6 +401,8 @@
       "provenance_status": "official_upstream",
       "source_url": "https://huggingface.co/Miwa-Keita/zenz-v2.5-medium",
       "provenance_note": "Official upstream Zenz v2.5 medium checkpoint.",
+      "model_size_bytes": 619038328,
+      "correct_per_mib": 0.3658778556277052,
       "rank": 6
     },
     {
@@ -455,6 +467,8 @@
       "provenance_status": "official_upstream",
       "source_url": "https://huggingface.co/togatogah/jinen-v2-small.gguf",
       "provenance_note": "Official upstream Jinen v2 small Q5_K_M artifact.",
+      "model_size_bytes": 81117824,
+      "correct_per_mib": 2.3267843082181296,
       "rank": 7
     },
     {
@@ -519,6 +533,8 @@
       "provenance_status": "official_upstream",
       "source_url": "https://huggingface.co/Miwa-Keita/nagamochi-v1-stage1",
       "provenance_note": "Official upstream Nagamochi v1 Stage 1 (BF16) artifact, locally evaluated with the left-context prompt.",
+      "model_size_bytes": 199313576,
+      "correct_per_mib": 0.9364466372325787,
       "rank": 8
     },
     {
@@ -583,6 +599,8 @@
       "provenance_status": "unofficial_derivative",
       "source_url": null,
       "provenance_note": "Local experimental Aozora fine-tune/merge; not an upstream Zenz release.",
+      "model_size_bytes": null,
+      "correct_per_mib": null,
       "rank": 9
     },
     {
@@ -647,6 +665,8 @@
       "provenance_status": "official_upstream",
       "source_url": "https://huggingface.co/Miwa-Keita/zenz-v3.1-small-gguf",
       "provenance_note": "Official upstream Zenz v3.1 small Q5_K_M artifact; rerun on 2026-08-24 with the documented v3 prompt and azooKey llama.cpp b4846 CPU backend.",
+      "model_size_bytes": 73871968,
+      "correct_per_mib": 2.4414548154450144,
       "rank": 10
     },
     {
@@ -711,6 +731,8 @@
       "provenance_status": "unofficial_derivative",
       "source_url": null,
       "provenance_note": "Local experimental Aozora fine-tune/merge; not an upstream Zenz release.",
+      "model_size_bytes": null,
+      "correct_per_mib": null,
       "rank": 11
     },
     {
@@ -775,6 +797,8 @@
       "provenance_status": "official_upstream",
       "source_url": "https://huggingface.co/Miwa-Keita/zenz-v3.1-small",
       "provenance_note": "Official upstream Zenz v3.1 small checkpoint.",
+      "model_size_bytes": 180915904,
+      "correct_per_mib": 0.9911041098962754,
       "rank": 12
     },
     {
@@ -839,6 +863,8 @@
       "provenance_status": "unofficial_derivative",
       "source_url": null,
       "provenance_note": "Local experimental Aozora context-64 checkpoint; not an upstream Zenz release.",
+      "model_size_bytes": null,
+      "correct_per_mib": null,
       "rank": 13
     },
     {
@@ -903,6 +929,8 @@
       "provenance_status": "unofficial_derivative",
       "source_url": null,
       "provenance_note": "Local Zenz-derived fine-tune/interpolation deployed by the Wanxiang Japanese input configuration; not an upstream Zenz release. Artifact SHA-256: e438533782a67a03cf511e103f31664ec132bd2c4d107a3c92d7bd070b10a7bc.",
+      "model_size_bytes": null,
+      "correct_per_mib": null,
       "rank": 14
     },
     {
@@ -967,6 +995,8 @@
       "provenance_status": "unofficial_derivative",
       "source_url": null,
       "provenance_note": "Locally reconstructed experimental checkpoint; not an upstream Zenz release.",
+      "model_size_bytes": null,
+      "correct_per_mib": null,
       "rank": 15
     },
     {
@@ -1031,6 +1061,8 @@
       "provenance_status": "unofficial_derivative",
       "source_url": null,
       "provenance_note": "Local hard-set experimental checkpoint/merge; not an upstream Zenz release.",
+      "model_size_bytes": null,
+      "correct_per_mib": null,
       "rank": 16
     },
     {
@@ -1095,6 +1127,8 @@
       "provenance_status": "unofficial_derivative",
       "source_url": null,
       "provenance_note": "Local hard-set experimental checkpoint; not an upstream Zenz release.",
+      "model_size_bytes": null,
+      "correct_per_mib": null,
       "rank": 17
     },
     {
@@ -1159,6 +1193,8 @@
       "provenance_status": "official_upstream",
       "source_url": "https://huggingface.co/Miwa-Keita/zenz-v3.2-small-gguf",
       "provenance_note": "Official upstream Zenz v3.2 small Q5_K_M artifact; rerun on 2026-08-24 with the documented v3 prompt and azooKey llama.cpp b4846 CPU backend.",
+      "model_size_bytes": 73871936,
+      "correct_per_mib": 2.1575656552442326,
       "rank": 18
     },
     {
@@ -1223,6 +1259,8 @@
       "provenance_status": "unofficial_derivative",
       "source_url": null,
       "provenance_note": "Local hard-set experimental checkpoint/merge; not an upstream Zenz release.",
+      "model_size_bytes": null,
+      "correct_per_mib": null,
       "rank": 19
     },
     {
@@ -1287,6 +1325,8 @@
       "provenance_status": "unofficial_derivative",
       "source_url": null,
       "provenance_note": "Local hard-set FP32 merge experiment; not an upstream Zenz release.",
+      "model_size_bytes": null,
+      "correct_per_mib": null,
       "rank": 20
     },
     {
@@ -1351,6 +1391,8 @@
       "provenance_status": "unofficial_derivative",
       "source_url": null,
       "provenance_note": "Local hard-set experimental checkpoint/merge; not an upstream Zenz release.",
+      "model_size_bytes": null,
+      "correct_per_mib": null,
       "rank": 21
     },
     {
@@ -1415,6 +1457,8 @@
       "provenance_status": "unofficial_derivative",
       "source_url": null,
       "provenance_note": "Local experimental Jinen checkpoint; no upstream public release is claimed.",
+      "model_size_bytes": null,
+      "correct_per_mib": null,
       "rank": 22
     },
     {
@@ -1479,6 +1523,8 @@
       "provenance_status": "unofficial_derivative",
       "source_url": null,
       "provenance_note": "Local experimental safe/alpha merge; not an upstream Jinen release.",
+      "model_size_bytes": null,
+      "correct_per_mib": null,
       "rank": 23
     },
     {
@@ -1543,6 +1589,8 @@
       "provenance_status": "unofficial_derivative",
       "source_url": null,
       "provenance_note": "Local experimental safe/alpha merge; not an upstream Jinen release.",
+      "model_size_bytes": null,
+      "correct_per_mib": null,
       "rank": 24
     },
     {
@@ -1607,6 +1655,8 @@
       "provenance_status": "unofficial_derivative",
       "source_url": null,
       "provenance_note": "Local experimental safe/alpha merge; not an upstream Jinen release.",
+      "model_size_bytes": null,
+      "correct_per_mib": null,
       "rank": 25
     },
     {
@@ -1671,6 +1721,8 @@
       "provenance_status": "official_upstream",
       "source_url": "https://huggingface.co/togatogah/jinen-v1-small.gguf",
       "provenance_note": "Official upstream Jinen v1 small Q5_K_M artifact.",
+      "model_size_bytes": 88484544,
+      "correct_per_mib": 1.5642509498608028,
       "rank": 26
     },
     {
@@ -1735,6 +1787,8 @@
       "provenance_status": "official_upstream",
       "source_url": "https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall-gguf",
       "provenance_note": "Official upstream Zenz v3.2 xsmall Q5_K_M artifact.",
+      "model_size_bytes": 20970304,
+      "correct_per_mib": 6.150356618578348,
       "rank": 27
     },
     {
@@ -1799,6 +1853,8 @@
       "provenance_status": "official_product",
       "source_url": "https://www.google.co.jp/ime/",
       "provenance_note": "Official Google Japanese Input desktop product, version 3.34.6260.0.",
+      "model_size_bytes": null,
+      "correct_per_mib": null,
       "rank": 28
     },
     {
@@ -1863,6 +1919,8 @@
       "provenance_status": "unofficial_derivative",
       "source_url": null,
       "provenance_note": "Local in-house continuation of Shion v4.2; Shion v4.4 is not an upstream public release.",
+      "model_size_bytes": null,
+      "correct_per_mib": null,
       "rank": 29
     },
     {
@@ -1927,6 +1985,8 @@
       "provenance_status": "unofficial_derivative",
       "source_url": null,
       "provenance_note": "INT8 export of the local in-house Shion v4.4 continuation; not an upstream public release.",
+      "model_size_bytes": null,
+      "correct_per_mib": null,
       "rank": 30
     }
   ],

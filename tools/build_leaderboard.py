@@ -12,6 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
+BYTES_PER_MIB = 1024**2
 
 
 def read_jsonl(path: Path) -> list[dict]:
@@ -20,6 +21,13 @@ def read_jsonl(path: Path) -> list[dict]:
 
 def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def format_size_efficiency(row: dict) -> str:
+    size = row.get("model_size_bytes")
+    if size is None:
+        return "—"
+    return f"{row['correct_per_mib']:.2f} ({size / BYTES_PER_MIB:.2f} MiB)"
 
 
 def main() -> None:
@@ -53,6 +61,7 @@ def main() -> None:
         calibrator = old.get("calibrator", meta.get("calibrator", False))
         if not display_name or not family:
             raise RuntimeError(f"{model_id}: display_name/family metadata is missing")
+        model_size = meta.get("model_size_bytes")
         enriched.append(
             {
                 "model_id": model_id,
@@ -70,6 +79,11 @@ def main() -> None:
                 "provenance_status": meta["provenance_status"],
                 "source_url": meta.get("source_url"),
                 "provenance_note": meta["note"],
+                "model_size_bytes": model_size,
+                "correct_per_mib": (
+                    score["fair_exact"] * BYTES_PER_MIB / model_size
+                    if model_size is not None else None
+                ),
             }
         )
     enriched.sort(key=lambda row: (-row["exact_400"], row["micro_cer"], row["model_id"]))
@@ -117,7 +131,7 @@ def main() -> None:
     fields = [
         "rank", "model_id", "display_name", "family", "official", "provenance_status",
         "source_url", "exact_400", "accuracy_400", "round2_exact_100", "base_exact_300",
-        "micro_cer", "calibrator",
+        "micro_cer", "calibrator", "model_size_bytes", "correct_per_mib",
     ]
     with (RESULTS / "leaderboard.csv").open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields)
@@ -134,8 +148,8 @@ def main() -> None:
 
     def render_table(rows: list[dict], *, rerank: bool = False) -> list[str]:
         table = [
-            "| Rank | Model | Family | Provenance | AFH-400 | Added 100 | Prior 300 |",
-            "|---:|---|---|---|---:|---:|---:|",
+            "| Rank | Model | Family | Provenance | AFH-400 | Added 100 | Prior 300 | Correct/MiB |",
+            "|---:|---|---|---|---:|---:|---:|---:|",
         ]
         for index, row in enumerate(rows, 1):
             name = row["display_name"]
@@ -147,7 +161,7 @@ def main() -> None:
             table.append(
                 f"| {rank} | {name} | {row['family']} | {labels[row['provenance_status']]} | "
                 f"{row['exact_400']}/400 ({row['accuracy_400']:.1%}) | {row['round2_exact_100']}/100 | "
-                f"{row['base_exact_300']}/300 |"
+                f"{row['base_exact_300']}/300 | {format_size_efficiency(row)} |"
             )
         return table
 
@@ -158,6 +172,8 @@ def main() -> None:
         "[English](../README.md) · [简体中文](../README.zh-CN.md) · [日本語](../README.ja.md)",
         "",
         "Scoring: NFC-normalized exact Top-1 match against every accepted output. Ties are ordered by micro-CER.",
+        "",
+        "**Correct/MiB** divides the AFH-400 correct count by the published weight file size in MiB (1,048,576 bytes). Larger values indicate more correct answers per MiB. File sources are listed in [`models.json`](models.json).",
         "",
         f"## Official systems ({len(official)})",
         "",

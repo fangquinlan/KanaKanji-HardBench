@@ -9,6 +9,7 @@ import re
 import unicodedata
 from pathlib import Path
 
+from build_leaderboard import BYTES_PER_MIB
 from verify_release_hashes import ARTIFACTS
 
 
@@ -87,6 +88,17 @@ def main() -> None:
             raise RuntimeError(f"{row['model_id']}: provenance mismatch")
         if meta["official"] and not meta.get("source_url"):
             raise RuntimeError(f"{row['model_id']}: official entry lacks a source URL")
+        size = meta.get("model_size_bytes")
+        if size is not None and (
+            type(size) is not int
+            or size <= 0
+            or meta["provenance_status"] != "official_upstream"
+            or not meta.get("model_size_source")
+        ):
+            raise RuntimeError(f"{row['model_id']}: invalid model size or provenance")
+        correct_per_mib = row["exact_400"] * BYTES_PER_MIB / size if size is not None else None
+        if row.get("model_size_bytes") != size or row.get("correct_per_mib") != correct_per_mib:
+            raise RuntimeError(f"{row['model_id']}: model size efficiency mismatch")
 
     answer_map = {
         row["id"]: {unicodedata.normalize("NFC", value) for value in row["accepted_outputs"]}

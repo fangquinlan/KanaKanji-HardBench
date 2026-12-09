@@ -8,13 +8,16 @@ import json
 import re
 from pathlib import Path
 
+from build_leaderboard import format_size_efficiency
+
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 LOCALES = {
     "README.md": {
-        "header": "| Rank | Model | Provenance | AFH-400 | Added 100 | Prior 300 |\n|---:|---|---|---:|---:|---:|",
+        "header": "| Rank | Model | Provenance | AFH-400 | Added 100 | Prior 300 | Correct/MiB |\n|---:|---|---|---:|---:|---:|---:|",
+        "efficiency_note": "**Correct/MiB** divides the AFH-400 correct count by the published weight file size in MiB (1,048,576 bytes). Larger values indicate more correct answers per MiB.",
         "official_heading": "### Official systems ({official_count})",
         "all_summary": "Show all {count} systems, including unofficial / experimental entries",
         "labels": {
@@ -25,7 +28,8 @@ LOCALES = {
         },
     },
     "README.zh-CN.md": {
-        "header": "| 排名 | 模型 | 来源 | AFH-400 | 新增100题 | 原300题 |\n|---:|---|---|---:|---:|---:|",
+        "header": "| 排名 | 模型 | 来源 | AFH-400 | 新增100题 | 原300题 | 正确题数/MiB |\n|---:|---|---|---:|---:|---:|---:|",
+        "efficiency_note": "**正确题数/MiB** 为 AFH-400 答对题数除以发布的权重文件体积（1 MiB = 1,048,576 字节）。数值越高，单位体积答对的题越多。",
         "official_heading": "### 官方模型（{official_count}）",
         "all_summary": "展开全部 {count} 个系统（含非官方/实验性模型）",
         "labels": {
@@ -36,7 +40,8 @@ LOCALES = {
         },
     },
     "README.ja.md": {
-        "header": "| 順位 | モデル | 出所 | AFH-400 | 追加100問 | 従来300問 |\n|---:|---|---|---:|---:|---:|",
+        "header": "| 順位 | モデル | 出所 | AFH-400 | 追加100問 | 従来300問 | 正答数/MiB |\n|---:|---|---|---:|---:|---:|---:|",
+        "efficiency_note": "**正答数/MiB** は、AFH-400 の正答数を公開された重みファイルのサイズ（1 MiB = 1,048,576 バイト）で割った値です。値が大きいほど、単位サイズあたりの正答数が多くなります。",
         "official_heading": "### 公式システム（{official_count}）",
         "all_summary": "全 {count} システム（非公式・実験版を含む）を表示",
         "labels": {
@@ -66,7 +71,7 @@ def render_table(rows: list[dict], locale: dict, *, rerank: bool = False) -> str
         lines.append(
             f"| {rank} | {name} | {provenance} | "
             f"**{row['exact_400']}/400 ({row['accuracy_400']:.1%})** | "
-            f"{row['round2_exact_100']} | {row['base_exact_300']} |"
+            f"{row['round2_exact_100']} | {row['base_exact_300']} | {format_size_efficiency(row)} |"
         )
     return "\n".join(lines)
 
@@ -81,6 +86,8 @@ def render_leaderboard_block(board: dict, locale: dict) -> str:
             official_heading,
             "",
             render_table(official, locale, rerank=True),
+            "",
+            locale["efficiency_note"],
             "",
             "<details>",
             f"<summary>{all_summary}</summary>",

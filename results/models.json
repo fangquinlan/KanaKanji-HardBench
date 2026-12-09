@@ -14,14 +14,18 @@
       "official": true,
       "provenance_status": "official_upstream",
       "source_url": "https://huggingface.co/Miwa-Keita/zenz-v2.5-medium",
-      "note": "Official upstream Zenz v2.5 medium checkpoint."
+      "note": "Official upstream Zenz v2.5 medium checkpoint.",
+      "model_size_bytes": 619038328,
+      "model_size_source": "https://huggingface.co/Miwa-Keita/zenz-v2.5-medium/blob/623bc8edf5417129b8269b628223d08245e9c68e/model.safetensors"
     },
     {
       "model_id": "jinen_v2_small_q5_official",
       "official": true,
       "provenance_status": "official_upstream",
       "source_url": "https://huggingface.co/togatogah/jinen-v2-small.gguf",
-      "note": "Official upstream Jinen v2 small Q5_K_M artifact."
+      "note": "Official upstream Jinen v2 small Q5_K_M artifact.",
+      "model_size_bytes": 81117824,
+      "model_size_source": "https://huggingface.co/togatogah/jinen-v2-small.gguf/blob/3461d0573ab447985badde3174165b967d06076c/jinen-v2-small-Q5_K_M.gguf"
     },
     {
       "model_id": "zenz31_aozora_last2_cp100_alpha05_q5",
@@ -42,14 +46,19 @@
       "official": true,
       "provenance_status": "official_upstream",
       "source_url": "https://huggingface.co/Miwa-Keita/zenz-v3.1-small",
-      "note": "Official upstream Zenz v3.1 small checkpoint."
+      "note": "Official upstream Zenz v3.1 small checkpoint.",
+      "model_size_bytes": 180915904,
+      "model_size_source": "https://huggingface.co/Miwa-Keita/zenz-v3.1-small/blob/344612e331bf3ba752a9bfef6633c93c6b933ebb/model.safetensors",
+      "model_size_note": "The denominator is the published BF16 Safetensors file size for this checkpoint."
     },
     {
       "model_id": "zenz_v3_1_small_q5",
       "official": true,
       "provenance_status": "official_upstream",
       "source_url": "https://huggingface.co/Miwa-Keita/zenz-v3.1-small-gguf",
-      "note": "Official upstream Zenz v3.1 small Q5_K_M artifact; rerun on 2026-08-24 with the documented v3 prompt and azooKey llama.cpp b4846 CPU backend."
+      "note": "Official upstream Zenz v3.1 small Q5_K_M artifact; rerun on 2026-08-24 with the documented v3 prompt and azooKey llama.cpp b4846 CPU backend.",
+      "model_size_bytes": 73871968,
+      "model_size_source": "results/runs/zenz_v3_1_small_q5/run_manifest.json"
     },
     {
       "model_id": "zenz31_aozora_ctx64_full_cp100_q5",
@@ -119,7 +128,9 @@
       "official": true,
       "provenance_status": "official_upstream",
       "source_url": "https://huggingface.co/Miwa-Keita/zenz-v3.2-small-gguf",
-      "note": "Official upstream Zenz v3.2 small Q5_K_M artifact; rerun on 2026-08-24 with the documented v3 prompt and azooKey llama.cpp b4846 CPU backend."
+      "note": "Official upstream Zenz v3.2 small Q5_K_M artifact; rerun on 2026-08-24 with the documented v3 prompt and azooKey llama.cpp b4846 CPU backend.",
+      "model_size_bytes": 73871936,
+      "model_size_source": "results/runs/zenz_v3_2_small_q5/run_manifest.json"
     },
     {
       "model_id": "jinen_safe_alpha050_q5",
@@ -140,14 +151,18 @@
       "official": true,
       "provenance_status": "official_upstream",
       "source_url": "https://huggingface.co/togatogah/jinen-v1-small.gguf",
-      "note": "Official upstream Jinen v1 small Q5_K_M artifact."
+      "note": "Official upstream Jinen v1 small Q5_K_M artifact.",
+      "model_size_bytes": 88484544,
+      "model_size_source": "https://huggingface.co/togatogah/jinen-v1-small.gguf/blob/514e71f64b5f0fda750f2bffc284b008213c64ab/jinen-v1-small-Q5_K_M.gguf"
     },
     {
       "model_id": "zenz_v3_2_xsmall_q5",
       "official": true,
       "provenance_status": "official_upstream",
       "source_url": "https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall-gguf",
-      "note": "Official upstream Zenz v3.2 xsmall Q5_K_M artifact."
+      "note": "Official upstream Zenz v3.2 xsmall Q5_K_M artifact.",
+      "model_size_bytes": 20970304,
+      "model_size_source": "https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall-gguf/blob/42cab8392a3727d1cf80932cf2275b7d523fbb9f/ggml-model-Q5_K_M.gguf"
     },
     {
       "model_id": "google_japanese_input_3_34_6260",
@@ -209,7 +224,9 @@
       "official": true,
       "provenance_status": "official_upstream",
       "source_url": "https://huggingface.co/Miwa-Keita/nagamochi-v1-stage1",
-      "note": "Official upstream Nagamochi v1 Stage 1 (BF16) artifact, locally evaluated with the left-context prompt."
+      "note": "Official upstream Nagamochi v1 Stage 1 (BF16) artifact, locally evaluated with the left-context prompt.",
+      "model_size_bytes": 199313576,
+      "model_size_source": "results/runs/nagamochi_v1_stage1_bf16/run_manifest.json"
     },
     {
       "model_id": "nagamochi_v1_stage2_bf16",
@@ -218,7 +235,9 @@
       "official": true,
       "provenance_status": "official_upstream",
       "source_url": "https://huggingface.co/Miwa-Keita/nagamochi-v1-stage2",
-      "note": "Official upstream Nagamochi v1 Stage 2 (BF16) artifact, locally evaluated with the left-context prompt."
+      "note": "Official upstream Nagamochi v1 Stage 2 (BF16) artifact, locally evaluated with the left-context prompt.",
+      "model_size_bytes": 199313576,
+      "model_size_source": "results/runs/nagamochi_v1_stage2_bf16/run_manifest.json"
     },
     {
       "model_id": "nagamochi_v1_stage2_q5",
@@ -227,7 +246,9 @@
       "official": true,
       "provenance_status": "official_upstream",
       "source_url": "https://huggingface.co/Miwa-Keita/nagamochi-v1-stage2-gguf",
-      "note": "Official upstream Nagamochi v1 Stage 2 (Q5_K_M) artifact, locally evaluated with the left-context prompt."
+      "note": "Official upstream Nagamochi v1 Stage 2 (Q5_K_M) artifact, locally evaluated with the left-context prompt.",
+      "model_size_bytes": 79340960,
+      "model_size_source": "results/runs/nagamochi_v1_stage2_q5/run_manifest.json"
     }
   ]
 }

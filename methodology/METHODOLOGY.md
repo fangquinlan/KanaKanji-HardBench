@@ -44,6 +44,15 @@ The Wanxiang entry reproduces the Zenz-derived model enabled in the inspected de
 
 The leaderboard retains Astra Low as its hosted-model reference. It scored 390/400 overall and 100/100 on the added round. Earlier hosted submissions reached 99 or 100 on the added round, where the scores cluster at the ceiling.
 
+| Review of Astra's 10 misses | Items | Finding |
+|---|---|---|
+| Reasonable alternatives | AFH-024, AFH-065, AFH-113 | `成果`, `校歌`, and `正史` match the supplied readings and fit their left contexts. The answer key lists `精華`, `工科`, and `青史`, respectively. |
+| Ambiguous context and extra text | AFH-088, AFH-112 | The left contexts leave room for `正科` and `効果` alongside the intended `製菓` and `香火`. Astra returned `専科ではなく正科` and `効験ではなく効果`. |
+| Correct term inside an explanation | AFH-110, AFH-276, AFH-286 | The responses ended with `商科`, `胚子`, and `家政`, respectively. Exact-match scoring compares the entire prediction string. |
+| Conversion errors | AFH-037, AFH-094 | Astra missed `構成子` and `旋光`. On AFH-094, the returned `煎熬` is read `センゴウ`, while the input was `センコウ`. |
+
+The [per-item score details](../results/runs/openai_6_2_astra_low/score_details.jsonl) record the full prediction and accepted answers for every item.
+
 ## Provenance labels
 
 `official_upstream` means the tested artifact was published in the upstream model author's repository. `official_product` is used for the released Google desktop IME. `official_service_user_submission` identifies an official hosted model whose outputs were supplied by the benchmark owner; the original response and its hash are preserved, but service-side routing and settings were not independently attested. `unofficial_derivative` covers all local fine-tunes, merges, reconstructed checkpoints, and in-house continuations. Official provenance does not mean that an upstream author ran, submitted, verified, or endorsed the score. See [`../results/models.json`](../results/models.json).

@@ -23,7 +23,7 @@ KanaKanji HardBench 是面向日语假名汉字转换模型和桌面输入法的
 
 | 排名 | 模型 | 来源 | AFH-400 | 新增100题 | 原300题 | 正确题数/MiB |
 |---:|---|---|---:|---:|---:|---:|
-| 1 | [OpenAI 6.2 Astra (Low)](https://developers.openai.com/api/docs/models) | 官方服务·用户提交结果 | **390/400 (97.5%)** | 100 | 290 | — |
+| 1 | [OpenAI 6.2 Astra (Low)](https://developers.openai.com/api/docs/models) | 官方服务·用户提交结果 | **390/400 (97.5%)** ‡ | 100 | 290 | — |
 | 2 | [Nagamochi v1 Stage 2 (Q5_K_M)](https://huggingface.co/Miwa-Keita/nagamochi-v1-stage2-gguf) | 上游官方 | **233/400 (58.2%)** | 79 | 154 | 3.08 (75.67 MiB) |
 | 3 | [Nagamochi v1 Stage 2 (BF16)](https://huggingface.co/Miwa-Keita/nagamochi-v1-stage2) | 上游官方 | **233/400 (58.2%)** | 81 | 152 | 1.23 (190.08 MiB) |
 | 4 | [Zenz v2.5 medium (official BF16)](https://huggingface.co/Miwa-Keita/zenz-v2.5-medium) | 上游官方 | **216/400 (54.0%)** | 77 | 139 | 0.37 (590.36 MiB) |
@@ -36,6 +36,8 @@ KanaKanji HardBench 是面向日语假名汉字转换模型和桌面输入法的
 | 11 | [Zenz v3.2 xsmall (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall-gguf) | 上游官方 | **123/400 (30.8%)** | 66 | 57 | 6.15 (20.00 MiB) |
 | 12 | [Google 日本語入力 3.34.6260.0 (desktop TSF Top-1)](https://www.google.co.jp/ime/) | 官方产品 | **118/400 (29.5%)** | 55 | 63 | — |
 
+‡ Astra 在新增 100 题中拿到满分。复核其余 10 道失分题时，发现 3 题给出了合理的同音答案，2 题既有题面歧义又多写了解释，3 题选中了金标词但把解释一并写入答案，另有 2 题确实转错了词。[逐题复核](methodology/METHODOLOGY.md#hosted-model-reference)
+
 **正确题数/MiB** 为 AFH-400 答对题数除以发布的权重文件体积（1 MiB = 1,048,576 字节）。数值越高，单位体积答对的题越多。
 
 <details>
@@ -43,7 +45,7 @@ KanaKanji HardBench 是面向日语假名汉字转换模型和桌面输入法的
 
 | 排名 | 模型 | 来源 | AFH-400 | 新增100题 | 原300题 | 正确题数/MiB |
 |---:|---|---|---:|---:|---:|---:|
-| 1 | [OpenAI 6.2 Astra (Low)](https://developers.openai.com/api/docs/models) | 官方服务·用户提交结果 | **390/400 (97.5%)** | 100 | 290 | — |
+| 1 | [OpenAI 6.2 Astra (Low)](https://developers.openai.com/api/docs/models) | 官方服务·用户提交结果 | **390/400 (97.5%)** ‡ | 100 | 290 | — |
 | 2 | [Nagamochi v1 Stage 2 (Q5_K_M)](https://huggingface.co/Miwa-Keita/nagamochi-v1-stage2-gguf) | 上游官方 | **233/400 (58.2%)** | 79 | 154 | 3.08 (75.67 MiB) |
 | 3 | [Nagamochi v1 Stage 2 (BF16)](https://huggingface.co/Miwa-Keita/nagamochi-v1-stage2) | 上游官方 | **233/400 (58.2%)** | 81 | 152 | 1.23 (190.08 MiB) |
 | 4 | Zenz v2.5 medium α0.5 merge (Q5_K_M) | ⚠️ **非官方** | **222/400 (55.5%)** | 79 | 143 | — |

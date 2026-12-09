@@ -10,7 +10,7 @@ Scoring: NFC-normalized exact Top-1 match against every accepted output. Ties ar
 
 | Rank | Model | Family | Provenance | AFH-400 | Added 100 | Prior 300 | Correct/MiB |
 |---:|---|---|---|---:|---:|---:|---:|
-| 1 | [OpenAI 6.2 Astra (Low)](https://developers.openai.com/api/docs/models) | OpenAI | Official service · user-supplied run | 390/400 (97.5%) | 100/100 | 290/300 | — |
+| 1 | [OpenAI 6.2 Astra (Low)](https://developers.openai.com/api/docs/models) | OpenAI | Official service · user-supplied run | 390/400 (97.5%) ‡ | 100/100 | 290/300 | — |
 | 2 | [Nagamochi v1 Stage 2 (Q5_K_M)](https://huggingface.co/Miwa-Keita/nagamochi-v1-stage2-gguf) | Nagamochi | Official upstream | 233/400 (58.2%) | 79/100 | 154/300 | 3.08 (75.67 MiB) |
 | 3 | [Nagamochi v1 Stage 2 (BF16)](https://huggingface.co/Miwa-Keita/nagamochi-v1-stage2) | Nagamochi | Official upstream | 233/400 (58.2%) | 81/100 | 152/300 | 1.23 (190.08 MiB) |
 | 4 | [Zenz v2.5 medium (official BF16)](https://huggingface.co/Miwa-Keita/zenz-v2.5-medium) | Zenz | Official upstream | 216/400 (54.0%) | 77/100 | 139/300 | 0.37 (590.36 MiB) |
@@ -23,12 +23,14 @@ Scoring: NFC-normalized exact Top-1 match against every accepted output. Ties ar
 | 11 | [Zenz v3.2 xsmall (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall-gguf) | Zenz | Official upstream | 123/400 (30.8%) | 66/100 | 57/300 | 6.15 (20.00 MiB) |
 | 12 | [Google 日本語入力 3.34.6260.0 (desktop TSF Top-1)](https://www.google.co.jp/ime/) | Google IME | Official product | 118/400 (29.5%) | 55/100 | 63/300 | — |
 
+‡ Astra scored 100/100 on the added round. A review of the 10 misses found 3 reasonable alternatives to the answer key, 2 cases combining ambiguous context with an overlong answer, 3 cases where the correct term appeared inside an explanation, and 2 conversion errors. [Item review](../methodology/METHODOLOGY.md#hosted-model-reference).
+
 <details>
 <summary>Show all 29 systems, including unofficial / experimental entries</summary>
 
 | Rank | Model | Family | Provenance | AFH-400 | Added 100 | Prior 300 | Correct/MiB |
 |---:|---|---|---|---:|---:|---:|---:|
-| 1 | [OpenAI 6.2 Astra (Low)](https://developers.openai.com/api/docs/models) | OpenAI | Official service · user-supplied run | 390/400 (97.5%) | 100/100 | 290/300 | — |
+| 1 | [OpenAI 6.2 Astra (Low)](https://developers.openai.com/api/docs/models) | OpenAI | Official service · user-supplied run | 390/400 (97.5%) ‡ | 100/100 | 290/300 | — |
 | 2 | [Nagamochi v1 Stage 2 (Q5_K_M)](https://huggingface.co/Miwa-Keita/nagamochi-v1-stage2-gguf) | Nagamochi | Official upstream | 233/400 (58.2%) | 79/100 | 154/300 | 3.08 (75.67 MiB) |
 | 3 | [Nagamochi v1 Stage 2 (BF16)](https://huggingface.co/Miwa-Keita/nagamochi-v1-stage2) | Nagamochi | Official upstream | 233/400 (58.2%) | 81/100 | 152/300 | 1.23 (190.08 MiB) |
 | 4 | Zenz v2.5 medium α0.5 merge (Q5_K_M) | Zenz | ⚠️ **Unofficial / experimental** | 222/400 (55.5%) | 79/100 | 143/300 | — |

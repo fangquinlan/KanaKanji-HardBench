@@ -13,6 +13,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results"
 BYTES_PER_MIB = 1024**2
+ASTRA_MODEL_ID = "openai_6_2_astra_low"
+ASTRA_SCORE_NOTE = (
+    "‡ Astra scored 100/100 on the added round. A review of the 10 misses found "
+    "3 reasonable alternatives to the answer key, 2 cases combining ambiguous context "
+    "with an overlong answer, 3 cases where the correct term appeared inside an explanation, "
+    "and 2 conversion errors."
+)
 
 
 def read_jsonl(path: Path) -> list[dict]:
@@ -28,6 +35,10 @@ def format_size_efficiency(row: dict) -> str:
     if size is None:
         return "—"
     return f"{row['correct_per_mib']:.2f} ({size / BYTES_PER_MIB:.2f} MiB)"
+
+
+def format_score_marker(row: dict) -> str:
+    return " ‡" if row["model_id"] == ASTRA_MODEL_ID else ""
 
 
 def main() -> None:
@@ -160,7 +171,8 @@ def main() -> None:
             rank = index if rerank else row["rank"]
             table.append(
                 f"| {rank} | {name} | {row['family']} | {labels[row['provenance_status']]} | "
-                f"{row['exact_400']}/400 ({row['accuracy_400']:.1%}) | {row['round2_exact_100']}/100 | "
+                f"{row['exact_400']}/400 ({row['accuracy_400']:.1%}){format_score_marker(row)} | "
+                f"{row['round2_exact_100']}/100 | "
                 f"{row['base_exact_300']}/300 | {format_size_efficiency(row)} |"
             )
         return table
@@ -178,6 +190,8 @@ def main() -> None:
         f"## Official systems ({len(official)})",
         "",
         *render_table(official, rerank=True),
+        "",
+        f"{ASTRA_SCORE_NOTE} [Item review](../methodology/METHODOLOGY.md#hosted-model-reference).",
         "",
         "<details>",
         f"<summary>Show all {len(enriched)} systems, including unofficial / experimental entries</summary>",

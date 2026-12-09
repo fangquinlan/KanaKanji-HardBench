@@ -23,7 +23,7 @@ This is an independent community benchmark. It is not an official release of, or
 
 | Rank | Model | Provenance | AFH-400 | Added 100 | Prior 300 | Correct/MiB |
 |---:|---|---|---:|---:|---:|---:|
-| 1 | [OpenAI 6.2 Astra (Low)](https://developers.openai.com/api/docs/models) | Official service · user-supplied run | **390/400 (97.5%)** | 100 | 290 | — |
+| 1 | [OpenAI 6.2 Astra (Low)](https://developers.openai.com/api/docs/models) | Official service · user-supplied run | **390/400 (97.5%)** ‡ | 100 | 290 | — |
 | 2 | [Nagamochi v1 Stage 2 (Q5_K_M)](https://huggingface.co/Miwa-Keita/nagamochi-v1-stage2-gguf) | Official upstream | **233/400 (58.2%)** | 79 | 154 | 3.08 (75.67 MiB) |
 | 3 | [Nagamochi v1 Stage 2 (BF16)](https://huggingface.co/Miwa-Keita/nagamochi-v1-stage2) | Official upstream | **233/400 (58.2%)** | 81 | 152 | 1.23 (190.08 MiB) |
 | 4 | [Zenz v2.5 medium (official BF16)](https://huggingface.co/Miwa-Keita/zenz-v2.5-medium) | Official upstream | **216/400 (54.0%)** | 77 | 139 | 0.37 (590.36 MiB) |
@@ -36,6 +36,8 @@ This is an independent community benchmark. It is not an official release of, or
 | 11 | [Zenz v3.2 xsmall (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall-gguf) | Official upstream | **123/400 (30.8%)** | 66 | 57 | 6.15 (20.00 MiB) |
 | 12 | [Google 日本語入力 3.34.6260.0 (desktop TSF Top-1)](https://www.google.co.jp/ime/) | Official product | **118/400 (29.5%)** | 55 | 63 | — |
 
+‡ Astra scored 100/100 on the added round. A review of the 10 misses found 3 reasonable alternatives to the answer key, 2 cases combining ambiguous context with an overlong answer, 3 cases where the correct term appeared inside an explanation, and 2 conversion errors. [Item review](methodology/METHODOLOGY.md#hosted-model-reference).
+
 **Correct/MiB** divides the AFH-400 correct count by the published weight file size in MiB (1,048,576 bytes). Larger values indicate more correct answers per MiB.
 
 <details>
@@ -43,7 +45,7 @@ This is an independent community benchmark. It is not an official release of, or
 
 | Rank | Model | Provenance | AFH-400 | Added 100 | Prior 300 | Correct/MiB |
 |---:|---|---|---:|---:|---:|---:|
-| 1 | [OpenAI 6.2 Astra (Low)](https://developers.openai.com/api/docs/models) | Official service · user-supplied run | **390/400 (97.5%)** | 100 | 290 | — |
+| 1 | [OpenAI 6.2 Astra (Low)](https://developers.openai.com/api/docs/models) | Official service · user-supplied run | **390/400 (97.5%)** ‡ | 100 | 290 | — |
 | 2 | [Nagamochi v1 Stage 2 (Q5_K_M)](https://huggingface.co/Miwa-Keita/nagamochi-v1-stage2-gguf) | Official upstream | **233/400 (58.2%)** | 79 | 154 | 3.08 (75.67 MiB) |
 | 3 | [Nagamochi v1 Stage 2 (BF16)](https://huggingface.co/Miwa-Keita/nagamochi-v1-stage2) | Official upstream | **233/400 (58.2%)** | 81 | 152 | 1.23 (190.08 MiB) |
 | 4 | Zenz v2.5 medium α0.5 merge (Q5_K_M) | ⚠️ **Unofficial** | **222/400 (55.5%)** | 79 | 143 | — |

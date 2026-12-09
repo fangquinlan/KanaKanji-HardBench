@@ -122,7 +122,9 @@ def main() -> None:
         if exact != score["fair_exact"] or exact != score_map[run_dir.name]:
             raise RuntimeError(f"{run_dir.name}: score mismatch")
 
-    for model_id in ("gemini_3_1_pro_high", "gemini_3_7_flash_high"):
+    for model_id, meta in models.items():
+        if meta["provenance_status"] != "official_service_user_submission":
+            continue
         run_dir = run_root / model_id
         submission = json.loads((run_dir / "submission.json").read_text(encoding="utf-8"))
         if submission["submission_sha256"] != sha256(run_dir / "raw_response.md"):

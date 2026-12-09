@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "submitted_benchmark": "AFH-400-v3.3",
+  "scored_release": "AFH-400-v3.3",
+  "model_id": "gemini_neon_high",
+  "display_name": "Gemini Neon (High)",
+  "submission_file": "raw_response.md",
+  "submission_sha256": "bb452b5202ee14ae194c0028b48d7fa85c49f94f153e7a2597abff0f8c0e51b8",
+  "prediction_count": 400,
+  "syntax_repairs": [],
+  "prediction_text_modified": false,
+  "identity_attestation": "submitter-supplied label; service-side routing was not independently verified"
+}

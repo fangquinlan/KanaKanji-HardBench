@@ -36,13 +36,22 @@ def parse_response(text: str) -> tuple[dict, list[str]]:
         document = json.loads(candidate)
     except json.JSONDecodeError as original_error:
         repaired, count = re.subn(r"\\([\[\]])", r"\1", candidate)
-        if not count:
-            raise original_error
         try:
             document = json.loads(repaired)
-        except json.JSONDecodeError:
-            raise original_error
-        repairs.append(f"removed {count} Markdown escape(s) before square brackets")
+        except json.JSONDecodeError as error:
+            # Recover a complete quoted prediction followed by a stray literal suffix.
+            prefix = re.search(
+                r'\{"id":"(AFH-\d{3})","prediction":"(?:[^"\\]|\\.)*"$',
+                repaired[:error.pos],
+            )
+            suffix = ".replace"
+            end = error.pos + len(suffix)
+            if not prefix or repaired[error.pos:end] != suffix or repaired[end:end + 1] != "}":
+                raise original_error
+            document = json.loads(repaired[:error.pos] + repaired[end:])
+            repairs.append(f"{prefix[1]}: removed stray .replace after the quoted prediction")
+        if count:
+            repairs.insert(0, f"removed {count} Markdown escape(s) before square brackets")
     if not isinstance(document, dict):
         raise ValueError("top-level response must be a JSON object")
     return document, repairs

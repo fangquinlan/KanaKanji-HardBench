@@ -35,7 +35,7 @@
   "variant_decisions_sha256": "731b6e3962f34d6a4c35efe9e3720d972114f32850943e01cd3d0cc37d721559",
   "question_repairs": 19,
   "items_with_added_variants": 42,
-  "system_count": 30,
+  "system_count": 32,
   "excluded_systems": [
     "ime_seq2seq_48m_cp2000_q5"
   ],
@@ -44,9 +44,9 @@
   "third_audit_decisions_sha256": "97b51b393236b485dfe5d36484367738e4d4df6d3b98ba977144382ed25df116",
   "third_audit_variants_added": 4,
   "third_audit_question_changes": 0,
-  "leaderboard_json_sha256": "066857b7a7406e2f9568305d84ba7dbb9f71ff7b2560aaeb17997699842c83f8",
-  "leaderboard_csv_sha256": "f2d3c6d143c621303b861be3c899a31f7bd644f29973658bd76cc76205b6dc46",
-  "validation_sha256": "cf1fe15df4aa65e53a1162b48666a8e3b7c5cf05216652ae78e61c4163881ba9",
+  "leaderboard_json_sha256": "278f3a95509cdd74ca015ab23060f4f6b3d336ba4aa77954a016c490f8f71340",
+  "leaderboard_csv_sha256": "02a858eb4c2c417b7075fd686670bff9c8fc4425002f4e1c62d787d189db62a1",
+  "validation_sha256": "4dfb7526e98277348338673975a566e63e93cb957b549e0973eeeadba93954f7",
   "anonymous_variant_packet_sha256": "595553ecd7d44a1c6492ba6208c48545ea5f4e9b8a21bbe5d9d529f8da17124e",
   "anonymous_linguistic_audit_sha256": "4c4db355a78d33d387a6b8a938f6318712132c6280444b973ce1b019f07f9f3b",
   "google_predictions_sha256": "ec4ef2800c393df647edbe5d9351ce438892f80e7d73fc990957a0d2ebb24e04",
@@ -63,7 +63,7 @@
   "zenz_v3_2_run_manifest_sha256": "da491149c3395e3b388c8ba6eb986cba131749c81c6e4e978d6e3b13a12fae94",
   "zenz_v3_1_predictions_sha256": "d2146533d39068ec8bac024caaffa5d1db5a2e3014bbc713c57fcba239576898",
   "zenz_v3_1_run_manifest_sha256": "c7567603d40bf145dcd342d3ecc94bc8afba2aa2b5a9da3fbbf22b421cd35945",
-  "hosted_submission_identity_note": "Model labels and High settings were supplied by the benchmark owner; service-side routing was not independently attested.",
+  "hosted_submission_identity_note": "The benchmark owner supplied model labels and reasoning settings. Service-side routing and settings were not independently attested.",
   "publication_snapshot": {
     "questions": "data/questions.jsonl",
     "answer_key": "data/answer_key.jsonl",
@@ -92,12 +92,24 @@
     "nagamochi_v1_stage2_bf16_predictions": "results/runs/nagamochi_v1_stage2_bf16/predictions.jsonl",
     "nagamochi_v1_stage2_bf16_run_manifest": "results/runs/nagamochi_v1_stage2_bf16/run_manifest.json",
     "nagamochi_v1_stage2_q5_predictions": "results/runs/nagamochi_v1_stage2_q5/predictions.jsonl",
-    "nagamochi_v1_stage2_q5_run_manifest": "results/runs/nagamochi_v1_stage2_q5/run_manifest.json"
+    "nagamochi_v1_stage2_q5_run_manifest": "results/runs/nagamochi_v1_stage2_q5/run_manifest.json",
+    "openai_6_2_astra_raw_submission": "results/runs/openai_6_2_astra_low/raw_response.md",
+    "openai_6_2_astra_predictions": "results/runs/openai_6_2_astra_low/predictions.jsonl",
+    "openai_6_2_astra_submission_metadata": "results/runs/openai_6_2_astra_low/submission.json",
+    "gemini_neon_raw_submission": "results/runs/gemini_neon_high/raw_response.md",
+    "gemini_neon_predictions": "results/runs/gemini_neon_high/predictions.jsonl",
+    "gemini_neon_submission_metadata": "results/runs/gemini_neon_high/submission.json"
   },
   "nagamochi_v1_stage1_bf16_predictions_sha256": "9d496201a0445a89fc5dd8660adcd7ed6e85bfde56a6f79d5ebd7a9df84d8c40",
   "nagamochi_v1_stage1_bf16_run_manifest_sha256": "8ae07e5f3cd14b00c39776b23e4e9da62891c43e74a0bea545879552015ead7b",
   "nagamochi_v1_stage2_bf16_predictions_sha256": "56330d83052960d1016844999cb9c5ba4f12b628fa4bfe7fdcab576054051cd6",
   "nagamochi_v1_stage2_bf16_run_manifest_sha256": "584238dc0ce671ab6efb01fb8e9f57403c93eeda382f15548008df4e2ee7c733",
   "nagamochi_v1_stage2_q5_predictions_sha256": "810585fcbaceaeac40bea2add2d953833b08a8b2a1cea54632e06f800bd33632",
-  "nagamochi_v1_stage2_q5_run_manifest_sha256": "7386d03bcc6620b56b7c580321779cee0a3a16f4931f73e406ab376bf79c5831"
+  "nagamochi_v1_stage2_q5_run_manifest_sha256": "7386d03bcc6620b56b7c580321779cee0a3a16f4931f73e406ab376bf79c5831",
+  "openai_6_2_astra_raw_submission_sha256": "7b8146697e1053a01ee4a438614089a85c477015353ab01a2d203b424897900e",
+  "openai_6_2_astra_predictions_sha256": "e7f8f6f951ffda795151088ac6c39f850d35290d36d66c6eeaeaa758e1b319b3",
+  "openai_6_2_astra_submission_metadata_sha256": "ae9fcc86f3963033ace12cacfdc5343261b58f68875a734d381bf71ef812b9ed",
+  "gemini_neon_raw_submission_sha256": "bb452b5202ee14ae194c0028b48d7fa85c49f94f153e7a2597abff0f8c0e51b8",
+  "gemini_neon_predictions_sha256": "2e8eac972f80e9334aae2ad215909cf4d0d6b9c822e973cb2dcd60245c638453",
+  "gemini_neon_submission_metadata_sha256": "a21f659815dfdf2517e0027f0a2e73c0edc2efd7746c2f56019c4f10c5b7bff9"
 }

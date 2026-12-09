@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "submitted_benchmark": "AFH-400-v3.3",
+  "scored_release": "AFH-400-v3.3",
+  "model_id": "openai_6_2_astra_low",
+  "display_name": "OpenAI 6.2 Astra (Low)",
+  "submission_file": "raw_response.md",
+  "submission_sha256": "7b8146697e1053a01ee4a438614089a85c477015353ab01a2d203b424897900e",
+  "prediction_count": 400,
+  "syntax_repairs": [
+    "AFH-037: removed stray .replace after the quoted prediction"
+  ],
+  "prediction_text_modified": false,
+  "identity_attestation": "submitter-supplied label; service-side routing was not independently verified"
+}

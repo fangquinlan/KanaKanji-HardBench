@@ -20,9 +20,13 @@ The controlled Zenz v3.1 small Q5_K_M rerun scored **172/400 (43.0%)** under the
 
 The converter repository's standalone `zenz_evaluate` helper is not used here: at the inspected revision it constructs the legacy input-before-context prompt and does not incorporate `right_context`. The benchmark runner keeps prompt construction explicit in [`tools/run_zenz_server.py`](../tools/run_zenz_server.py).
 
+## Nagamochi v1 protocol
+
+Nagamochi Stage 1 and Stage 2 BF16 ran with PyTorch and the upstream RWKV-7 implementation. Stage 2 Q5_K_M ran with llama.cpp and the GGUF's embedded tokenizer. All three runs used the `v3-left` prompt above, with no BOS token and a fresh model state for each item. The two tokenizers produced identical prompt token IDs for all 400 items. Greedy decoding used a 32-token cap, and all outputs reached EOS. The [Stage 1 BF16](../results/runs/nagamochi_v1_stage1_bf16/run_manifest.json), [Stage 2 BF16](../results/runs/nagamochi_v1_stage2_bf16/run_manifest.json), and [Stage 2 Q5_K_M](../results/runs/nagamochi_v1_stage2_q5/run_manifest.json) manifests record the exact revisions, hashes, and replay commands.
+
 ## Difficulty calibration and its limitation
 
-The added round was selected from a 542-item candidate pool with equal aggregate weight assigned to Zenz v3.2 small, Jinen v2 small, and Shion v4.4 FP32. No family-specific error string was used as a positive selection target. Nevertheless, those three systems are calibration references rather than a fully unseen holdout; the other 24 systems were not involved in item selection.
+The added round was selected from a 542-item candidate pool with equal aggregate weight assigned to Zenz v3.2 small, Jinen v2 small, and Shion v4.4 FP32. No family-specific error string was used as a positive selection target. Nevertheless, those three systems are calibration references rather than a fully unseen holdout; the other 27 systems were not involved in item selection.
 
 The provisional single-spelling key produced 32/100 for each reference system. Anonymous review of unmatched strings then added legitimate modern spellings to 42 items, repaired 19 underdetermined prompts, and replaced five residual edge cases. Every changed prompt was inferred again for all 24 systems, and every saved prediction was rescored against the same final key. Final added-round scores became 70/100 for Zenz v3.2 small, 68/100 for Jinen v2 small, and 60/100 for Shion v4.4 FP32. The increase is intentionally disclosed: much of the provisional apparent difficulty came from an overly narrow answer key rather than conversion ability.
 
@@ -42,7 +46,7 @@ The Wanxiang entry reproduces the Zenz-derived model enabled in the inspected de
 
 ## Reproducibility and known limitations
 
-- The full public predictions and per-item score details for all 27 systems are included under `results/runs/`.
+- The full public predictions and per-item score details for all 30 systems are included under `results/runs/`.
 - Public answer keys make independent verification easy but also permit benchmark contamination; future serious comparisons should use a sealed holdout.
 - Exact-match benchmarks cannot capture every stylistic preference. The accepted-output audit reduces, but cannot eliminate, this limitation.
 - The benchmark emphasizes difficult disambiguation and orthography; it is not a frequency-weighted simulation of ordinary typing.

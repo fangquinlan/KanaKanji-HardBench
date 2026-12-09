@@ -35,7 +35,7 @@
   "variant_decisions_sha256": "731b6e3962f34d6a4c35efe9e3720d972114f32850943e01cd3d0cc37d721559",
   "question_repairs": 19,
   "items_with_added_variants": 42,
-  "system_count": 27,
+  "system_count": 30,
   "excluded_systems": [
     "ime_seq2seq_48m_cp2000_q5"
   ],
@@ -44,9 +44,9 @@
   "third_audit_decisions_sha256": "97b51b393236b485dfe5d36484367738e4d4df6d3b98ba977144382ed25df116",
   "third_audit_variants_added": 4,
   "third_audit_question_changes": 0,
-  "leaderboard_json_sha256": "a706f62d174b76ff7c3a05fedd65715037e2fff30646a25dd017b3e19093ae3c",
-  "leaderboard_csv_sha256": "94f821b3f4d44d0fbd718748f263e4bbd290ee9ec3700cd77b57e3e07235fd4b",
-  "validation_sha256": "6e937e2929543ded5158c1cad23018d0b3c953f9db493bcf89692c37b641118d",
+  "leaderboard_json_sha256": "817623054f72d691a18c3b35fd10a0fd5f6b9152109527845ee04385f2d42ddd",
+  "leaderboard_csv_sha256": "4dc78c037945bd23b1190b714bb0b1ce91c6823cc9ca612e1638eef188b89f58",
+  "validation_sha256": "cf1fe15df4aa65e53a1162b48666a8e3b7c5cf05216652ae78e61c4163881ba9",
   "anonymous_variant_packet_sha256": "595553ecd7d44a1c6492ba6208c48545ea5f4e9b8a21bbe5d9d529f8da17124e",
   "anonymous_linguistic_audit_sha256": "4c4db355a78d33d387a6b8a938f6318712132c6280444b973ce1b019f07f9f3b",
   "google_predictions_sha256": "ec4ef2800c393df647edbe5d9351ce438892f80e7d73fc990957a0d2ebb24e04",
@@ -86,6 +86,18 @@
     "zenz_v3_2_run_manifest": "results/runs/zenz_v3_2_small_q5/run_manifest.json",
     "zenz_v3_1_predictions": "results/runs/zenz_v3_1_small_q5/predictions.jsonl",
     "zenz_v3_1_run_manifest": "results/runs/zenz_v3_1_small_q5/run_manifest.json",
-    "validation": "methodology/validation.json"
-  }
+    "validation": "methodology/validation.json",
+    "nagamochi_v1_stage1_bf16_predictions": "results/runs/nagamochi_v1_stage1_bf16/predictions.jsonl",
+    "nagamochi_v1_stage1_bf16_run_manifest": "results/runs/nagamochi_v1_stage1_bf16/run_manifest.json",
+    "nagamochi_v1_stage2_bf16_predictions": "results/runs/nagamochi_v1_stage2_bf16/predictions.jsonl",
+    "nagamochi_v1_stage2_bf16_run_manifest": "results/runs/nagamochi_v1_stage2_bf16/run_manifest.json",
+    "nagamochi_v1_stage2_q5_predictions": "results/runs/nagamochi_v1_stage2_q5/predictions.jsonl",
+    "nagamochi_v1_stage2_q5_run_manifest": "results/runs/nagamochi_v1_stage2_q5/run_manifest.json"
+  },
+  "nagamochi_v1_stage1_bf16_predictions_sha256": "9d496201a0445a89fc5dd8660adcd7ed6e85bfde56a6f79d5ebd7a9df84d8c40",
+  "nagamochi_v1_stage1_bf16_run_manifest_sha256": "8ae07e5f3cd14b00c39776b23e4e9da62891c43e74a0bea545879552015ead7b",
+  "nagamochi_v1_stage2_bf16_predictions_sha256": "56330d83052960d1016844999cb9c5ba4f12b628fa4bfe7fdcab576054051cd6",
+  "nagamochi_v1_stage2_bf16_run_manifest_sha256": "584238dc0ce671ab6efb01fb8e9f57403c93eeda382f15548008df4e2ee7c733",
+  "nagamochi_v1_stage2_q5_predictions_sha256": "810585fcbaceaeac40bea2add2d953833b08a8b2a1cea54632e06f800bd33632",
+  "nagamochi_v1_stage2_q5_run_manifest_sha256": "7386d03bcc6620b56b7c580321779cee0a3a16f4931f73e406ab376bf79c5831"
 }

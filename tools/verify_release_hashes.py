@@ -38,6 +38,12 @@ ARTIFACTS = {
     "zenz_v3_2_run_manifest_sha256": "results/runs/zenz_v3_2_small_q5/run_manifest.json",
     "zenz_v3_1_predictions_sha256": "results/runs/zenz_v3_1_small_q5/predictions.jsonl",
     "zenz_v3_1_run_manifest_sha256": "results/runs/zenz_v3_1_small_q5/run_manifest.json",
+    "nagamochi_v1_stage1_bf16_predictions_sha256": "results/runs/nagamochi_v1_stage1_bf16/predictions.jsonl",
+    "nagamochi_v1_stage1_bf16_run_manifest_sha256": "results/runs/nagamochi_v1_stage1_bf16/run_manifest.json",
+    "nagamochi_v1_stage2_bf16_predictions_sha256": "results/runs/nagamochi_v1_stage2_bf16/predictions.jsonl",
+    "nagamochi_v1_stage2_bf16_run_manifest_sha256": "results/runs/nagamochi_v1_stage2_bf16/run_manifest.json",
+    "nagamochi_v1_stage2_q5_predictions_sha256": "results/runs/nagamochi_v1_stage2_q5/predictions.jsonl",
+    "nagamochi_v1_stage2_q5_run_manifest_sha256": "results/runs/nagamochi_v1_stage2_q5/run_manifest.json",
 }
 
 

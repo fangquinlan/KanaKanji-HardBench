@@ -9,6 +9,8 @@ import re
 import unicodedata
 from pathlib import Path
 
+from verify_release_hashes import ARTIFACTS
+
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -54,34 +56,9 @@ def main() -> None:
     for key, actual in expected_hashes.items():
         if manifest[key] != actual:
             raise RuntimeError(f"{key} mismatch: {actual} != {manifest[key]}")
-    published_hashes = {
-        "round2_selection_report_sha256": ROOT / "methodology" / "round2_selection_report.json",
-        "variant_decisions_sha256": ROOT / "methodology" / "variant_decisions.v3.1.jsonl",
-        "second_audit_decisions_sha256": ROOT / "methodology" / "variant_decisions.v3.2.jsonl",
-        "third_audit_decisions_sha256": ROOT / "methodology" / "variant_decisions.v3.3.jsonl",
-        "leaderboard_json_sha256": ROOT / "results" / "leaderboard.json",
-        "leaderboard_csv_sha256": ROOT / "results" / "leaderboard.csv",
-        "validation_sha256": ROOT / "methodology" / "validation.json",
-        "anonymous_variant_packet_sha256": ROOT / "methodology" / "anonymous_variant_packet.v3.2.jsonl",
-        "anonymous_linguistic_audit_sha256": ROOT / "methodology" / "anonymous_variant_audit.v3.2.jsonl",
-        "google_predictions_sha256": ROOT / "results" / "runs" / "google_japanese_input_3_34_6260" / "predictions.jsonl",
-        "google_run_manifest_sha256": ROOT / "methodology" / "google_run_manifest.json",
-        "gemini_3_1_raw_submission_sha256": ROOT / "results" / "runs" / "gemini_3_1_pro_high" / "raw_response.md",
-        "gemini_3_1_predictions_sha256": ROOT / "results" / "runs" / "gemini_3_1_pro_high" / "predictions.jsonl",
-        "gemini_3_1_submission_metadata_sha256": ROOT / "results" / "runs" / "gemini_3_1_pro_high" / "submission.json",
-        "gemini_3_7_raw_submission_sha256": ROOT / "results" / "runs" / "gemini_3_7_flash_high" / "raw_response.md",
-        "gemini_3_7_predictions_sha256": ROOT / "results" / "runs" / "gemini_3_7_flash_high" / "predictions.jsonl",
-        "gemini_3_7_submission_metadata_sha256": ROOT / "results" / "runs" / "gemini_3_7_flash_high" / "submission.json",
-        "wanxiang_zenz_predictions_sha256": ROOT / "results" / "runs" / "wanxiang_zenz32_depth15_hardmine_v2_alpha075_q5" / "predictions.jsonl",
-        "wanxiang_zenz_run_manifest_sha256": ROOT / "results" / "runs" / "wanxiang_zenz32_depth15_hardmine_v2_alpha075_q5" / "run_manifest.json",
-        "zenz_v3_2_predictions_sha256": ROOT / "results" / "runs" / "zenz_v3_2_small_q5" / "predictions.jsonl",
-        "zenz_v3_2_run_manifest_sha256": ROOT / "results" / "runs" / "zenz_v3_2_small_q5" / "run_manifest.json",
-        "zenz_v3_1_predictions_sha256": ROOT / "results" / "runs" / "zenz_v3_1_small_q5" / "predictions.jsonl",
-        "zenz_v3_1_run_manifest_sha256": ROOT / "results" / "runs" / "zenz_v3_1_small_q5" / "run_manifest.json",
-    }
-    for key, path in published_hashes.items():
-        if manifest[key] != sha256(path):
-            raise RuntimeError(f"{key} does not match {path.relative_to(ROOT)}")
+    for key, relative_path in ARTIFACTS.items():
+        if key not in expected_hashes and manifest[key] != sha256(ROOT / relative_path):
+            raise RuntimeError(f"{key} does not match {relative_path}")
     for relative_path in manifest["publication_snapshot"].values():
         if not (ROOT / relative_path).is_file():
             raise RuntimeError(f"publication manifest points to missing file: {relative_path}")

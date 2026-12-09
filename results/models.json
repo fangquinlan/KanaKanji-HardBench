@@ -201,6 +201,33 @@
       "provenance_status": "unofficial_derivative",
       "source_url": null,
       "note": "Local Zenz-derived fine-tune/interpolation deployed by the Wanxiang Japanese input configuration; not an upstream Zenz release. Artifact SHA-256: e438533782a67a03cf511e103f31664ec132bd2c4d107a3c92d7bd070b10a7bc."
+    },
+    {
+      "model_id": "nagamochi_v1_stage1_bf16",
+      "display_name": "Nagamochi v1 Stage 1 (BF16)",
+      "family": "Nagamochi",
+      "official": true,
+      "provenance_status": "official_upstream",
+      "source_url": "https://huggingface.co/Miwa-Keita/nagamochi-v1-stage1",
+      "note": "Official upstream Nagamochi v1 Stage 1 (BF16) artifact, locally evaluated with the left-context prompt."
+    },
+    {
+      "model_id": "nagamochi_v1_stage2_bf16",
+      "display_name": "Nagamochi v1 Stage 2 (BF16)",
+      "family": "Nagamochi",
+      "official": true,
+      "provenance_status": "official_upstream",
+      "source_url": "https://huggingface.co/Miwa-Keita/nagamochi-v1-stage2",
+      "note": "Official upstream Nagamochi v1 Stage 2 (BF16) artifact, locally evaluated with the left-context prompt."
+    },
+    {
+      "model_id": "nagamochi_v1_stage2_q5",
+      "display_name": "Nagamochi v1 Stage 2 (Q5_K_M)",
+      "family": "Nagamochi",
+      "official": true,
+      "provenance_status": "official_upstream",
+      "source_url": "https://huggingface.co/Miwa-Keita/nagamochi-v1-stage2-gguf",
+      "note": "Official upstream Nagamochi v1 Stage 2 (Q5_K_M) artifact, locally evaluated with the left-context prompt."
     }
   ]
 }

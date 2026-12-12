@@ -360,6 +360,17 @@
       "note": "Official Q5_K_M GGUF with azooKey's experimental Nagamochi backend and default dictionary. Weight size excludes the dictionary.",
       "model_size_bytes": 79340960,
       "model_size_source": "results/runs/nagamochi_v1_stage2_q5_azkkc/run_manifest.json"
+    },
+    {
+      "model_id": "zenz_v3_5_xsmall_q8",
+      "display_name": "Zenz v3.5 xsmall (Q8_0)",
+      "family": "Zenz",
+      "official": true,
+      "provenance_status": "official_upstream",
+      "source_url": "https://huggingface.co/Miwa-Keita/zenz-v3.5-xsmall-gguf",
+      "note": "Official HC4 GGUF evaluated with the azooKey llama.cpp fork, v3-left prompts and greedy decoding.",
+      "model_size_bytes": 58415808,
+      "model_size_source": "results/runs/zenz_v3_5_xsmall_q8/run_manifest.json"
     }
   ]
 }

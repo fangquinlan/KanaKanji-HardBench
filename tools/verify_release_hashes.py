@@ -50,6 +50,8 @@ ARTIFACTS = {
     "zenz_v3_2_small_bf16_run_manifest_sha256": "results/runs/zenz_v3_2_small_bf16/run_manifest.json",
     "zenz_v3_2_xsmall_bf16_predictions_sha256": "results/runs/zenz_v3_2_xsmall_bf16/predictions.jsonl",
     "zenz_v3_2_xsmall_bf16_run_manifest_sha256": "results/runs/zenz_v3_2_xsmall_bf16/run_manifest.json",
+    "zenz_v3_5_xsmall_q8_predictions_sha256": "results/runs/zenz_v3_5_xsmall_q8/predictions.jsonl",
+    "zenz_v3_5_xsmall_q8_run_manifest_sha256": "results/runs/zenz_v3_5_xsmall_q8/run_manifest.json",
 }
 for variant in ("stage1_q5", "stage1_q5_azkkc", "stage2_q5_azkkc"):
     model_id = f"nagamochi_v1_{variant}"

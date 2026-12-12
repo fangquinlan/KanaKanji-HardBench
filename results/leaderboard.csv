@@ -34,8 +34,9 @@ rank,model_id,display_name,family,official,provenance_status,source_url,exact_40
 33,jinen_safe_alpha050_q5,Jinen safe α0.50 (Q5_K_M),Jinen,False,unofficial_derivative,,141,0.3525,61,80,0.4228130360205832,False,,
 34,jinen_safe_alpha025_q5,Jinen safe α0.25 (Q5_K_M),Jinen,False,unofficial_derivative,,137,0.3425,61,76,0.4305317324185249,False,,
 35,jinen_v1_small_q5,Jinen v1 small (Q5_K_M),Jinen,True,official_upstream,https://huggingface.co/togatogah/jinen-v1-small.gguf,132,0.33,61,71,0.4391080617495712,False,88484544,1.5642509498608028
-36,zenz_v3_2_xsmall_bf16,Zenz v3.2 xsmall (BF16),Zenz,True,official_upstream,https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall,125,0.3125,67,58,0.53839590443686,False,45030848,2.910715783100509
-37,zenz_v3_2_xsmall_q5,Zenz v3.2 xsmall (Q5_K_M),Zenz,True,official_upstream,https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall-gguf,123,0.3075,66,57,0.5030042918454936,False,20970304,6.150356618578348
-38,google_japanese_input_3_34_6260,Google 日本語入力 3.34.6260.0 (desktop TSF Top-1),Google IME,True,official_product,https://www.google.co.jp/ime/,118,0.295,55,63,0.4536082474226804,False,,
-39,shion_v4_4_fp32_greedy,Shion v4.4 (FP32 greedy),Shion,False,unofficial_derivative,,96,0.24,60,36,0.4616709732988803,True,,
-40,shion_v4_4_int8_greedy,Shion v4.4 (INT8 greedy),Shion,False,unofficial_derivative,,94,0.235,57,37,0.4616709732988803,False,,
+36,zenz_v3_5_xsmall_q8,Zenz v3.5 xsmall (Q8_0),Zenz,True,official_upstream,https://huggingface.co/Miwa-Keita/zenz-v3.5-xsmall-gguf,125,0.3125,63,62,0.4875962360992301,False,58415808,2.2437762052354047
+37,zenz_v3_2_xsmall_bf16,Zenz v3.2 xsmall (BF16),Zenz,True,official_upstream,https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall,125,0.3125,67,58,0.53839590443686,False,45030848,2.910715783100509
+38,zenz_v3_2_xsmall_q5,Zenz v3.2 xsmall (Q5_K_M),Zenz,True,official_upstream,https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall-gguf,123,0.3075,66,57,0.5030042918454936,False,20970304,6.150356618578348
+39,google_japanese_input_3_34_6260,Google 日本語入力 3.34.6260.0 (desktop TSF Top-1),Google IME,True,official_product,https://www.google.co.jp/ime/,118,0.295,55,63,0.4536082474226804,False,,
+40,shion_v4_4_fp32_greedy,Shion v4.4 (FP32 greedy),Shion,False,unofficial_derivative,,96,0.24,60,36,0.4616709732988803,True,,
+41,shion_v4_4_int8_greedy,Shion v4.4 (INT8 greedy),Shion,False,unofficial_derivative,,94,0.235,57,37,0.4616709732988803,False,,

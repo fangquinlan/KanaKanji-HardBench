@@ -12,14 +12,14 @@ KanaKanji HardBench 是面向日语假名汉字转换模型和桌面输入法的
 
 - 400 道题覆盖语境同音词、固定搭配、专业术语、复合词边界、惯用语、动词表记、短语切分和述语搭配。
 - Unicode NFC 规范化后，对全部预先接受的现代日语表记做 Top-1 精确匹配。
-- 公开 40 个参测系统的完整预测和逐题计分明细。
+- 公开 41 个参测系统的完整预测和逐题计分明细。
 - 明确披露模型来源：本地微调、合并、重建 checkpoint 和内部续训模型全部标为 **⚠️ 非官方/实验性**。
 - Google 日本語入力采用真实 Windows 桌面 TSF 测试，不是 Mozc 替代结果。
 
 ## 榜单
 
 <!-- leaderboard:start -->
-### 官方模型（23）
+### 官方模型（24）
 
 | 排名 | 模型 | 来源 | AFH-400 | 新增100题 | 原300题 | 正确题数/MiB |
 |---:|---|---|---:|---:|---:|---:|
@@ -43,16 +43,17 @@ KanaKanji HardBench 是面向日语假名汉字转换模型和桌面输入法的
 | 18 | [Zenz v3.2 small (BF16)](https://huggingface.co/Miwa-Keita/zenz-v3.2-small) | 上游官方 | **153/400 (38.2%)** | 69 | 84 | 0.89 (172.53 MiB) |
 | 19 | [Zenz v3.2 small (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-small-gguf) † | 上游官方 | **152/400 (38.0%)** | 68 | 84 | 2.16 (70.45 MiB) |
 | 20 | [Jinen v1 small (Q5_K_M)](https://huggingface.co/togatogah/jinen-v1-small.gguf) | 上游官方 | **132/400 (33.0%)** | 61 | 71 | 1.56 (84.39 MiB) |
-| 21 | [Zenz v3.2 xsmall (BF16)](https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall) | 上游官方 | **125/400 (31.2%)** | 67 | 58 | 2.91 (42.94 MiB) |
-| 22 | [Zenz v3.2 xsmall (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall-gguf) | 上游官方 | **123/400 (30.8%)** | 66 | 57 | 6.15 (20.00 MiB) |
-| 23 | [Google 日本語入力 3.34.6260.0 (desktop TSF Top-1)](https://www.google.co.jp/ime/) | 官方产品 | **118/400 (29.5%)** | 55 | 63 | — |
+| 21 | [Zenz v3.5 xsmall (Q8_0)](https://huggingface.co/Miwa-Keita/zenz-v3.5-xsmall-gguf) | 上游官方 | **125/400 (31.2%)** | 63 | 62 | 2.24 (55.71 MiB) |
+| 22 | [Zenz v3.2 xsmall (BF16)](https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall) | 上游官方 | **125/400 (31.2%)** | 67 | 58 | 2.91 (42.94 MiB) |
+| 23 | [Zenz v3.2 xsmall (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall-gguf) | 上游官方 | **123/400 (30.8%)** | 66 | 57 | 6.15 (20.00 MiB) |
+| 24 | [Google 日本語入力 3.34.6260.0 (desktop TSF Top-1)](https://www.google.co.jp/ime/) | 官方产品 | **118/400 (29.5%)** | 55 | 63 | — |
 
 ‡ Astra 在新增 100 题中拿到满分。复核其余 10 道失分题时，发现 3 题给出了合理的同音答案，2 题既有题面歧义又多写了解释，3 题选中了金标词但把解释一并写入答案，另有 2 题确实转错了词。[逐题复核](methodology/METHODOLOGY.md#hosted-model-reference)
 
 **正确题数/MiB** 为 AFH-400 答对题数除以发布的权重文件体积（1 MiB = 1,048,576 字节），越高越好。计算时不计入 [Nagamochi + azooKey](methodology/METHODOLOGY.md#nagamochi-with-azookey) 的默认词典（30.78 MiB）和 [Mitsume](methodology/METHODOLOGY.md#mitsume-v1-protocol) 随附的词典（155.71 MiB）。Mitsume 标注的是权重发布格式。
 
 <details>
-<summary>展开全部 40 个系统（含非官方/实验性模型）</summary>
+<summary>展开全部 41 个系统（含非官方/实验性模型）</summary>
 
 | 排名 | 模型 | 来源 | AFH-400 | 新增100题 | 原300题 | 正确题数/MiB |
 |---:|---|---|---:|---:|---:|---:|
@@ -91,11 +92,12 @@ KanaKanji HardBench 是面向日语假名汉字转换模型和桌面输入法的
 | 33 | Jinen safe α0.50 (Q5_K_M) | ⚠️ **非官方** | **141/400 (35.2%)** | 61 | 80 | — |
 | 34 | Jinen safe α0.25 (Q5_K_M) | ⚠️ **非官方** | **137/400 (34.2%)** | 61 | 76 | — |
 | 35 | [Jinen v1 small (Q5_K_M)](https://huggingface.co/togatogah/jinen-v1-small.gguf) | 上游官方 | **132/400 (33.0%)** | 61 | 71 | 1.56 (84.39 MiB) |
-| 36 | [Zenz v3.2 xsmall (BF16)](https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall) | 上游官方 | **125/400 (31.2%)** | 67 | 58 | 2.91 (42.94 MiB) |
-| 37 | [Zenz v3.2 xsmall (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall-gguf) | 上游官方 | **123/400 (30.8%)** | 66 | 57 | 6.15 (20.00 MiB) |
-| 38 | [Google 日本語入力 3.34.6260.0 (desktop TSF Top-1)](https://www.google.co.jp/ime/) | 官方产品 | **118/400 (29.5%)** | 55 | 63 | — |
-| 39 | Shion v4.4 (FP32 greedy) † | ⚠️ **非官方** | **96/400 (24.0%)** | 60 | 36 | — |
-| 40 | Shion v4.4 (INT8 greedy) | ⚠️ **非官方** | **94/400 (23.5%)** | 57 | 37 | — |
+| 36 | [Zenz v3.5 xsmall (Q8_0)](https://huggingface.co/Miwa-Keita/zenz-v3.5-xsmall-gguf) | 上游官方 | **125/400 (31.2%)** | 63 | 62 | 2.24 (55.71 MiB) |
+| 37 | [Zenz v3.2 xsmall (BF16)](https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall) | 上游官方 | **125/400 (31.2%)** | 67 | 58 | 2.91 (42.94 MiB) |
+| 38 | [Zenz v3.2 xsmall (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall-gguf) | 上游官方 | **123/400 (30.8%)** | 66 | 57 | 6.15 (20.00 MiB) |
+| 39 | [Google 日本語入力 3.34.6260.0 (desktop TSF Top-1)](https://www.google.co.jp/ime/) | 官方产品 | **118/400 (29.5%)** | 55 | 63 | — |
+| 40 | Shion v4.4 (FP32 greedy) † | ⚠️ **非官方** | **96/400 (24.0%)** | 60 | 36 | — |
+| 41 | Shion v4.4 (INT8 greedy) | ⚠️ **非官方** | **94/400 (23.5%)** | 57 | 37 | — |
 
 </details>
 <!-- leaderboard:end -->
@@ -109,7 +111,7 @@ KanaKanji HardBench 是面向日语假名汉字转换模型和桌面输入法的
 - [`data/master.jsonl`](data/master.jsonl)：完整题目元数据与理由。
 - [`prompts/one_shot_prompt.txt`](prompts/one_shot_prompt.txt)：可直接发送给 LLM 的一键提示词。
 - [`results/leaderboard.json`](results/leaderboard.json) / [`results/leaderboard.csv`](results/leaderboard.csv)：机器可读榜单。
-- [`results/runs/`](results/runs)：40 个系统的预测、总分和逐题明细。
+- [`results/runs/`](results/runs)：41 个系统的预测、总分和逐题明细。
 - [`methodology/release_manifest.json`](methodology/release_manifest.json)：发布哈希及公开文件映射。
 - [`methodology/google_run_manifest.json`](methodology/google_run_manifest.json)：去除本机路径后的桌面 Google 输入法测试协议。
 - [`results/runs/wanxiang_zenz32_depth15_hardmine_v2_alpha075_q5/run_manifest.json`](results/runs/wanxiang_zenz32_depth15_hardmine_v2_alpha075_q5/run_manifest.json)：去除本机路径后的万象在用 Zenz 模型身份与推理协议。
@@ -130,7 +132,7 @@ python tools/evaluate.py path/to/predictions.jsonl
 
 主指标为 NFC 规范化后，对任一接受答案的 Top-1 精确匹配；同分时按 micro-CER 排序。最终匿名审计统一补入合法表记，修复 19 道欠限定题目，并替换 5 个残余边界案例。每一道改题都让全部参测系统重新推理，再统一重算。v3.3 仅修补答案键：根据两份新提交补入 4 个有辞书依据的表记变体，并用保存的预测对全部 26 个系统统一重算；题面没有变化。
 
-新增 100 题以 Zenz、Jinen、Shion 三个家族等权校准总体难度，因此对这三个参考模型并非完全未见的封闭测试；其余 37 个系统（包括 Google 日本語入力）没有参与选题。完整披露见 [`methodology/METHODOLOGY.md`](methodology/METHODOLOGY.md)。
+新增 100 题以 Zenz、Jinen、Shion 三个家族等权校准总体难度，因此对这三个参考模型并非完全未见的封闭测试；其余 38 个系统（包括 Google 日本語入力）没有参与选题。完整披露见 [`methodology/METHODOLOGY.md`](methodology/METHODOLOGY.md)。
 
 ## 完整性
 

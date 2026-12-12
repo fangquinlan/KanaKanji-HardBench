@@ -12,14 +12,14 @@ This is an independent community benchmark. It is not an official release of, or
 
 - 400 scored items across contextual homophones, fixed collocations, specialist terms, compound boundaries, idioms, orthographic verbs, phrase segmentation, and predicate collocations.
 - Exact Top-1 scoring against multiple accepted modern orthographic variants after Unicode NFC normalization.
-- Complete predictions and per-item score details for 40 tested systems.
+- Complete predictions and per-item score details for 41 tested systems.
 - Explicit model provenance: every local fine-tune, merge, reconstructed checkpoint, or in-house continuation is marked **⚠️ Unofficial / experimental**.
 - A real desktop Google Japanese Input 3.34.6260.0 TSF run, not a Mozc proxy.
 
 ## Leaderboard
 
 <!-- leaderboard:start -->
-### Official systems (23)
+### Official systems (24)
 
 | Rank | Model | Provenance | AFH-400 | Added 100 | Prior 300 | Correct/MiB |
 |---:|---|---|---:|---:|---:|---:|
@@ -43,16 +43,17 @@ This is an independent community benchmark. It is not an official release of, or
 | 18 | [Zenz v3.2 small (BF16)](https://huggingface.co/Miwa-Keita/zenz-v3.2-small) | Official upstream | **153/400 (38.2%)** | 69 | 84 | 0.89 (172.53 MiB) |
 | 19 | [Zenz v3.2 small (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-small-gguf) † | Official upstream | **152/400 (38.0%)** | 68 | 84 | 2.16 (70.45 MiB) |
 | 20 | [Jinen v1 small (Q5_K_M)](https://huggingface.co/togatogah/jinen-v1-small.gguf) | Official upstream | **132/400 (33.0%)** | 61 | 71 | 1.56 (84.39 MiB) |
-| 21 | [Zenz v3.2 xsmall (BF16)](https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall) | Official upstream | **125/400 (31.2%)** | 67 | 58 | 2.91 (42.94 MiB) |
-| 22 | [Zenz v3.2 xsmall (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall-gguf) | Official upstream | **123/400 (30.8%)** | 66 | 57 | 6.15 (20.00 MiB) |
-| 23 | [Google 日本語入力 3.34.6260.0 (desktop TSF Top-1)](https://www.google.co.jp/ime/) | Official product | **118/400 (29.5%)** | 55 | 63 | — |
+| 21 | [Zenz v3.5 xsmall (Q8_0)](https://huggingface.co/Miwa-Keita/zenz-v3.5-xsmall-gguf) | Official upstream | **125/400 (31.2%)** | 63 | 62 | 2.24 (55.71 MiB) |
+| 22 | [Zenz v3.2 xsmall (BF16)](https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall) | Official upstream | **125/400 (31.2%)** | 67 | 58 | 2.91 (42.94 MiB) |
+| 23 | [Zenz v3.2 xsmall (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall-gguf) | Official upstream | **123/400 (30.8%)** | 66 | 57 | 6.15 (20.00 MiB) |
+| 24 | [Google 日本語入力 3.34.6260.0 (desktop TSF Top-1)](https://www.google.co.jp/ime/) | Official product | **118/400 (29.5%)** | 55 | 63 | — |
 
 ‡ Astra scored 100/100 on the added round. A review of the 10 misses found 3 reasonable alternatives to the answer key, 2 cases combining ambiguous context with an overlong answer, 3 cases where the correct term appeared inside an explanation, and 2 conversion errors. [Item review](methodology/METHODOLOGY.md#hosted-model-reference).
 
 **Correct/MiB** divides the AFH-400 correct count by the published weight file size in MiB (1,048,576 bytes). Higher is better. This excludes the default dictionary for [Nagamochi + azooKey](methodology/METHODOLOGY.md#nagamochi-with-azookey) (30.78 MiB) and the bundled dictionaries for [Mitsume](methodology/METHODOLOGY.md#mitsume-v1-protocol) (155.71 MiB). Mitsume labels describe the published weights.
 
 <details>
-<summary>Show all 40 systems, including unofficial / experimental entries</summary>
+<summary>Show all 41 systems, including unofficial / experimental entries</summary>
 
 | Rank | Model | Provenance | AFH-400 | Added 100 | Prior 300 | Correct/MiB |
 |---:|---|---|---:|---:|---:|---:|
@@ -91,11 +92,12 @@ This is an independent community benchmark. It is not an official release of, or
 | 33 | Jinen safe α0.50 (Q5_K_M) | ⚠️ **Unofficial** | **141/400 (35.2%)** | 61 | 80 | — |
 | 34 | Jinen safe α0.25 (Q5_K_M) | ⚠️ **Unofficial** | **137/400 (34.2%)** | 61 | 76 | — |
 | 35 | [Jinen v1 small (Q5_K_M)](https://huggingface.co/togatogah/jinen-v1-small.gguf) | Official upstream | **132/400 (33.0%)** | 61 | 71 | 1.56 (84.39 MiB) |
-| 36 | [Zenz v3.2 xsmall (BF16)](https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall) | Official upstream | **125/400 (31.2%)** | 67 | 58 | 2.91 (42.94 MiB) |
-| 37 | [Zenz v3.2 xsmall (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall-gguf) | Official upstream | **123/400 (30.8%)** | 66 | 57 | 6.15 (20.00 MiB) |
-| 38 | [Google 日本語入力 3.34.6260.0 (desktop TSF Top-1)](https://www.google.co.jp/ime/) | Official product | **118/400 (29.5%)** | 55 | 63 | — |
-| 39 | Shion v4.4 (FP32 greedy) † | ⚠️ **Unofficial** | **96/400 (24.0%)** | 60 | 36 | — |
-| 40 | Shion v4.4 (INT8 greedy) | ⚠️ **Unofficial** | **94/400 (23.5%)** | 57 | 37 | — |
+| 36 | [Zenz v3.5 xsmall (Q8_0)](https://huggingface.co/Miwa-Keita/zenz-v3.5-xsmall-gguf) | Official upstream | **125/400 (31.2%)** | 63 | 62 | 2.24 (55.71 MiB) |
+| 37 | [Zenz v3.2 xsmall (BF16)](https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall) | Official upstream | **125/400 (31.2%)** | 67 | 58 | 2.91 (42.94 MiB) |
+| 38 | [Zenz v3.2 xsmall (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall-gguf) | Official upstream | **123/400 (30.8%)** | 66 | 57 | 6.15 (20.00 MiB) |
+| 39 | [Google 日本語入力 3.34.6260.0 (desktop TSF Top-1)](https://www.google.co.jp/ime/) | Official product | **118/400 (29.5%)** | 55 | 63 | — |
+| 40 | Shion v4.4 (FP32 greedy) † | ⚠️ **Unofficial** | **96/400 (24.0%)** | 60 | 36 | — |
+| 41 | Shion v4.4 (INT8 greedy) | ⚠️ **Unofficial** | **94/400 (23.5%)** | 57 | 37 | — |
 
 </details>
 <!-- leaderboard:end -->
@@ -111,7 +113,7 @@ Files:
 - [`data/master.jsonl`](data/master.jsonl): full item metadata and rationales.
 - [`prompts/one_shot_prompt.txt`](prompts/one_shot_prompt.txt): ready-to-paste LLM evaluation prompt.
 - [`results/leaderboard.json`](results/leaderboard.json) and [`results/leaderboard.csv`](results/leaderboard.csv): machine-readable leaderboard.
-- [`results/runs/`](results/runs): predictions, scores, and per-item details for all 40 systems.
+- [`results/runs/`](results/runs): predictions, scores, and per-item details for all 41 systems.
 - [`methodology/release_manifest.json`](methodology/release_manifest.json): release hashes and public artifact map.
 - [`methodology/google_run_manifest.json`](methodology/google_run_manifest.json): sanitized desktop Google IME protocol record.
 - [`results/runs/wanxiang_zenz32_depth15_hardmine_v2_alpha075_q5/run_manifest.json`](results/runs/wanxiang_zenz32_depth15_hardmine_v2_alpha075_q5/run_manifest.json): sanitized Wanxiang-deployed Zenz artifact identity and inference protocol.
@@ -132,7 +134,7 @@ python tools/evaluate.py path/to/predictions.jsonl
 
 The primary score is NFC-normalized exact Top-1 match against any accepted output. Ties are ordered by micro character error rate. During final anonymous audit, legitimate spellings were added consistently across models; 19 underdetermined prompts were repaired and five residual edge cases were replaced. Every changed item was inferred again for every tested system before final rescoring. The v3.3 answer-key-only patch added four dictionary-attested variants revealed by the two new submissions and rescored all 26 saved prediction sets; no question text changed.
 
-The added 100-item round used Zenz, Jinen, and Shion with equal family weight for aggregate difficulty calibration. It is therefore not a fully unseen holdout for those three references. The other 37 systems, including Google Japanese Input, were not used for selection. See [`methodology/METHODOLOGY.md`](methodology/METHODOLOGY.md) for the complete disclosure.
+The added 100-item round used Zenz, Jinen, and Shion with equal family weight for aggregate difficulty calibration. It is therefore not a fully unseen holdout for those three references. The other 38 systems, including Google Japanese Input, were not used for selection. See [`methodology/METHODOLOGY.md`](methodology/METHODOLOGY.md) for the complete disclosure.
 
 ## Integrity
 

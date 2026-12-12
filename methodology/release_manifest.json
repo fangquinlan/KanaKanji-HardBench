@@ -35,7 +35,7 @@
   "variant_decisions_sha256": "731b6e3962f34d6a4c35efe9e3720d972114f32850943e01cd3d0cc37d721559",
   "question_repairs": 19,
   "items_with_added_variants": 42,
-  "system_count": 40,
+  "system_count": 41,
   "excluded_systems": [
     "ime_seq2seq_48m_cp2000_q5"
   ],
@@ -44,9 +44,9 @@
   "third_audit_decisions_sha256": "97b51b393236b485dfe5d36484367738e4d4df6d3b98ba977144382ed25df116",
   "third_audit_variants_added": 4,
   "third_audit_question_changes": 0,
-  "leaderboard_json_sha256": "9ab4bde7bc293a504d3494745ae5effe05cfbb1776682941a91d8a8cfec69b16",
-  "leaderboard_csv_sha256": "89a62a65fa1d97dadd8214596b5035943177784e341c65b8082d09ea942779c4",
-  "validation_sha256": "2b5ef0e2817112502b64d407ba7870fc13affedc48db730f69dee909e26ccbea",
+  "leaderboard_json_sha256": "8326604575d36e45d60cd92ae28200d2c9822afd1b4d4189a32c38f1610cc127",
+  "leaderboard_csv_sha256": "b9f8fe6da41f309cb038cc1d10a049006a567a7fcf96514ed4ebd2ef9dda09dc",
+  "validation_sha256": "57dc2da30cf59a3cf1e3350ebcf7cdee48fd22de32cf356101e2e93060e33cc4",
   "anonymous_variant_packet_sha256": "595553ecd7d44a1c6492ba6208c48545ea5f4e9b8a21bbe5d9d529f8da17124e",
   "anonymous_linguistic_audit_sha256": "4c4db355a78d33d387a6b8a938f6318712132c6280444b973ce1b019f07f9f3b",
   "google_predictions_sha256": "ec4ef2800c393df647edbe5d9351ce438892f80e7d73fc990957a0d2ebb24e04",
@@ -110,7 +110,9 @@
     "nagamochi_v1_stage1_q5_azkkc_predictions": "results/runs/nagamochi_v1_stage1_q5_azkkc/predictions.jsonl",
     "nagamochi_v1_stage1_q5_azkkc_run_manifest": "results/runs/nagamochi_v1_stage1_q5_azkkc/run_manifest.json",
     "nagamochi_v1_stage2_q5_azkkc_predictions": "results/runs/nagamochi_v1_stage2_q5_azkkc/predictions.jsonl",
-    "nagamochi_v1_stage2_q5_azkkc_run_manifest": "results/runs/nagamochi_v1_stage2_q5_azkkc/run_manifest.json"
+    "nagamochi_v1_stage2_q5_azkkc_run_manifest": "results/runs/nagamochi_v1_stage2_q5_azkkc/run_manifest.json",
+    "zenz_v3_5_xsmall_q8_predictions": "results/runs/zenz_v3_5_xsmall_q8/predictions.jsonl",
+    "zenz_v3_5_xsmall_q8_run_manifest": "results/runs/zenz_v3_5_xsmall_q8/run_manifest.json"
   },
   "nagamochi_v1_stage1_bf16_predictions_sha256": "9d496201a0445a89fc5dd8660adcd7ed6e85bfde56a6f79d5ebd7a9df84d8c40",
   "nagamochi_v1_stage1_bf16_run_manifest_sha256": "8ae07e5f3cd14b00c39776b23e4e9da62891c43e74a0bea545879552015ead7b",
@@ -147,5 +149,7 @@
   "nagamochi_v1_stage1_q5_azkkc_predictions_sha256": "3e4a3bb56536e0aae4eb9e164f89cf2b83b257612a77395665fc831e431c1bc4",
   "nagamochi_v1_stage1_q5_azkkc_run_manifest_sha256": "efbc92d3fa42b2e4a36ce5e15518b7d6bb253533be0c4881e1df65e5380ed954",
   "nagamochi_v1_stage2_q5_azkkc_predictions_sha256": "1c05283de59410b6a8479377eda1a902b0de398021c9c3e4d9e7862991a27f63",
-  "nagamochi_v1_stage2_q5_azkkc_run_manifest_sha256": "435c0d8d09b911f17f9ce06bc1cda43f0193508eafee20e2f0a45dd339750990"
+  "nagamochi_v1_stage2_q5_azkkc_run_manifest_sha256": "435c0d8d09b911f17f9ce06bc1cda43f0193508eafee20e2f0a45dd339750990",
+  "zenz_v3_5_xsmall_q8_predictions_sha256": "6c86fcb13feea6ce240614793f6fdb85ee767b1574fa19dbf8e58be5b039fb4b",
+  "zenz_v3_5_xsmall_q8_run_manifest_sha256": "b0b194d64d1de2c26aa4f60ec7d8525648837328334504c2b22b1f31ffc73963"
 }

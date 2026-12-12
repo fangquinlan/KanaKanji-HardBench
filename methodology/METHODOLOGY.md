@@ -31,6 +31,12 @@ The December 11 [small](../results/runs/zenz_v3_2_small_bf16/run_manifest.json) 
 
 The comparison uses the archived Q5_K_M predictions. Both the runtime and the weight format differ, so the score differences cannot be attributed to quantization alone.
 
+## Zenz v3.5 xsmall Q8_0 (2026-12-12)
+
+The [official GGUF](https://huggingface.co/Miwa-Keita/zenz-v3.5-xsmall-gguf) uses the `zenz-hc4` architecture. We built the [azooKey llama.cpp fork](https://github.com/azooKey/llama.cpp/pull/1) for AVX2 CPU and reused the [GGUF runner](../tools/run_nagamochi.py) with `v3-left` prompts, no BOS, greedy decoding and a 64-token limit. All 400 outputs reached EOS. Replaying the questions in reverse order reproduced every prediction.
+
+The model scored **125/400** (62/300 original, 63/100 added). Against v3.2 xsmall Q5_K_M, it gained 33 items and lost 31. Against v3.2 xsmall BF16, it gained 30 and lost 30. The [run manifest](../results/runs/zenz_v3_5_xsmall_q8/run_manifest.json) lists the changed items. These comparisons use the published files, not matched quantization levels.
+
 ## Nagamochi v1 protocol
 
 Nagamochi Stage 1 and Stage 2 BF16 ran with PyTorch and the upstream RWKV-7 implementation. Stage 2 Q5_K_M ran with llama.cpp and the GGUF's embedded tokenizer. All three runs used the `v3-left` prompt above, with no BOS token and a fresh model state for each item. The two tokenizers produced identical prompt token IDs for all 400 items. Greedy decoding used a 32-token cap, and all outputs reached EOS. The [Stage 1 BF16](../results/runs/nagamochi_v1_stage1_bf16/run_manifest.json), [Stage 2 BF16](../results/runs/nagamochi_v1_stage2_bf16/run_manifest.json), and [Stage 2 Q5_K_M](../results/runs/nagamochi_v1_stage2_q5/run_manifest.json) manifests record the exact revisions, hashes, and replay commands.
@@ -91,7 +97,7 @@ Path("afh-cli.json").write_text(json.dumps(items, ensure_ascii=False), encoding=
 
 ## Difficulty calibration and its limitation
 
-The added round was selected from a 542-item candidate pool with equal aggregate weight assigned to Zenz v3.2 small, Jinen v2 small, and Shion v4.4 FP32. No family-specific error string was used as a positive selection target. Nevertheless, those three systems are calibration references rather than a fully unseen holdout; the other 34 systems were not involved in item selection.
+The added round was selected from a 542-item candidate pool with equal aggregate weight assigned to Zenz v3.2 small, Jinen v2 small, and Shion v4.4 FP32. No family-specific error string was used as a positive selection target. Nevertheless, those three systems are calibration references rather than a fully unseen holdout; the other 38 systems were not involved in item selection.
 
 The provisional single-spelling key produced 32/100 for each reference system. Anonymous review of unmatched strings then added legitimate modern spellings to 42 items, repaired 19 underdetermined prompts, and replaced five residual edge cases. Every changed prompt was inferred again for all 24 systems, and every saved prediction was rescored against the same final key. Final added-round scores became 70/100 for Zenz v3.2 small, 68/100 for Jinen v2 small, and 60/100 for Shion v4.4 FP32. The increase is intentionally disclosed: much of the provisional apparent difficulty came from an overly narrow answer key rather than conversion ability.
 
@@ -124,7 +130,7 @@ The [per-item score details](../results/runs/openai_6_2_astra_low/score_details.
 
 ## Reproducibility and known limitations
 
-- The full public predictions and per-item score details for all 40 systems are included under `results/runs/`.
+- The full public predictions and per-item score details for all 41 systems are included under `results/runs/`.
 - Public answer keys make independent verification easy but also permit benchmark contamination; future serious comparisons should use a sealed holdout.
 - Exact-match benchmarks cannot capture every stylistic preference. The accepted-output audit reduces, but cannot eliminate, this limitation.
 - The benchmark emphasizes difficult disambiguation and orthography; it is not a frequency-weighted simulation of ordinary typing.

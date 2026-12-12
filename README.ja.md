@@ -12,14 +12,14 @@ KanaKanji HardBench は、日本語のかな漢字変換モデルおよびデス
 
 - 文脈依存同音語、定型連語、専門用語、複合語境界、慣用句、動詞表記、文節分割、述語連語を含む 400 問。
 - Unicode NFC 正規化後、事前登録された複数の現代表記に対して Top-1 完全一致で採点。
-- 40 システムの予測全文と項目別採点結果を公開。
+- 41 システムの予測全文と項目別採点結果を公開。
 - 出所を明示し、ローカル微調整、マージ、再構成 checkpoint、内部継続学習モデルはすべて **⚠️ 非公式／実験版** と表示。
 - Mozc による代用ではなく、Google 日本語入力 3.34.6260.0 の実際の Windows TSF プロファイルを使用。
 
 ## リーダーボード
 
 <!-- leaderboard:start -->
-### 公式システム（23）
+### 公式システム（24）
 
 | 順位 | モデル | 出所 | AFH-400 | 追加100問 | 従来300問 | 正答数/MiB |
 |---:|---|---|---:|---:|---:|---:|
@@ -43,16 +43,17 @@ KanaKanji HardBench は、日本語のかな漢字変換モデルおよびデス
 | 18 | [Zenz v3.2 small (BF16)](https://huggingface.co/Miwa-Keita/zenz-v3.2-small) | 公式上流版 | **153/400 (38.2%)** | 69 | 84 | 0.89 (172.53 MiB) |
 | 19 | [Zenz v3.2 small (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-small-gguf) † | 公式上流版 | **152/400 (38.0%)** | 68 | 84 | 2.16 (70.45 MiB) |
 | 20 | [Jinen v1 small (Q5_K_M)](https://huggingface.co/togatogah/jinen-v1-small.gguf) | 公式上流版 | **132/400 (33.0%)** | 61 | 71 | 1.56 (84.39 MiB) |
-| 21 | [Zenz v3.2 xsmall (BF16)](https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall) | 公式上流版 | **125/400 (31.2%)** | 67 | 58 | 2.91 (42.94 MiB) |
-| 22 | [Zenz v3.2 xsmall (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall-gguf) | 公式上流版 | **123/400 (30.8%)** | 66 | 57 | 6.15 (20.00 MiB) |
-| 23 | [Google 日本語入力 3.34.6260.0 (desktop TSF Top-1)](https://www.google.co.jp/ime/) | 公式製品 | **118/400 (29.5%)** | 55 | 63 | — |
+| 21 | [Zenz v3.5 xsmall (Q8_0)](https://huggingface.co/Miwa-Keita/zenz-v3.5-xsmall-gguf) | 公式上流版 | **125/400 (31.2%)** | 63 | 62 | 2.24 (55.71 MiB) |
+| 22 | [Zenz v3.2 xsmall (BF16)](https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall) | 公式上流版 | **125/400 (31.2%)** | 67 | 58 | 2.91 (42.94 MiB) |
+| 23 | [Zenz v3.2 xsmall (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall-gguf) | 公式上流版 | **123/400 (30.8%)** | 66 | 57 | 6.15 (20.00 MiB) |
+| 24 | [Google 日本語入力 3.34.6260.0 (desktop TSF Top-1)](https://www.google.co.jp/ime/) | 公式製品 | **118/400 (29.5%)** | 55 | 63 | — |
 
 ‡ Astra は追加 100 問で満点でした。失点した 10 問を見直すと、文脈に合う別解が 3 問、文脈の曖昧さと説明文の混入が重なったものが 2 問、正解に説明を添えたものが 3 問、変換自体を誤ったものが 2 問でした。[項目別の確認結果](methodology/METHODOLOGY.md#hosted-model-reference)
 
 **正答数/MiB** は、AFH-400 の正答数を公開された重みファイルのサイズ（1 MiB = 1,048,576 バイト）で割った値で、高いほど効率的です。[Nagamochi + azooKey](methodology/METHODOLOGY.md#nagamochi-with-azookey) の標準辞書（30.78 MiB）と [Mitsume](methodology/METHODOLOGY.md#mitsume-v1-protocol) の同梱辞書（155.71 MiB）は含めません。Mitsume の表記は配布時の重み形式を示します。
 
 <details>
-<summary>全 40 システム（非公式・実験版を含む）を表示</summary>
+<summary>全 41 システム（非公式・実験版を含む）を表示</summary>
 
 | 順位 | モデル | 出所 | AFH-400 | 追加100問 | 従来300問 | 正答数/MiB |
 |---:|---|---|---:|---:|---:|---:|
@@ -91,11 +92,12 @@ KanaKanji HardBench は、日本語のかな漢字変換モデルおよびデス
 | 33 | Jinen safe α0.50 (Q5_K_M) | ⚠️ **非公式** | **141/400 (35.2%)** | 61 | 80 | — |
 | 34 | Jinen safe α0.25 (Q5_K_M) | ⚠️ **非公式** | **137/400 (34.2%)** | 61 | 76 | — |
 | 35 | [Jinen v1 small (Q5_K_M)](https://huggingface.co/togatogah/jinen-v1-small.gguf) | 公式上流版 | **132/400 (33.0%)** | 61 | 71 | 1.56 (84.39 MiB) |
-| 36 | [Zenz v3.2 xsmall (BF16)](https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall) | 公式上流版 | **125/400 (31.2%)** | 67 | 58 | 2.91 (42.94 MiB) |
-| 37 | [Zenz v3.2 xsmall (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall-gguf) | 公式上流版 | **123/400 (30.8%)** | 66 | 57 | 6.15 (20.00 MiB) |
-| 38 | [Google 日本語入力 3.34.6260.0 (desktop TSF Top-1)](https://www.google.co.jp/ime/) | 公式製品 | **118/400 (29.5%)** | 55 | 63 | — |
-| 39 | Shion v4.4 (FP32 greedy) † | ⚠️ **非公式** | **96/400 (24.0%)** | 60 | 36 | — |
-| 40 | Shion v4.4 (INT8 greedy) | ⚠️ **非公式** | **94/400 (23.5%)** | 57 | 37 | — |
+| 36 | [Zenz v3.5 xsmall (Q8_0)](https://huggingface.co/Miwa-Keita/zenz-v3.5-xsmall-gguf) | 公式上流版 | **125/400 (31.2%)** | 63 | 62 | 2.24 (55.71 MiB) |
+| 37 | [Zenz v3.2 xsmall (BF16)](https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall) | 公式上流版 | **125/400 (31.2%)** | 67 | 58 | 2.91 (42.94 MiB) |
+| 38 | [Zenz v3.2 xsmall (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall-gguf) | 公式上流版 | **123/400 (30.8%)** | 66 | 57 | 6.15 (20.00 MiB) |
+| 39 | [Google 日本語入力 3.34.6260.0 (desktop TSF Top-1)](https://www.google.co.jp/ime/) | 公式製品 | **118/400 (29.5%)** | 55 | 63 | — |
+| 40 | Shion v4.4 (FP32 greedy) † | ⚠️ **非公式** | **96/400 (24.0%)** | 60 | 36 | — |
+| 41 | Shion v4.4 (INT8 greedy) | ⚠️ **非公式** | **94/400 (23.5%)** | 57 | 37 | — |
 
 </details>
 <!-- leaderboard:end -->
@@ -109,7 +111,7 @@ KanaKanji HardBench は、日本語のかな漢字変換モデルおよびデス
 - [`data/master.jsonl`](data/master.jsonl)：項目メタデータおよび根拠。
 - [`prompts/one_shot_prompt.txt`](prompts/one_shot_prompt.txt)：LLM にそのまま渡せる一括評価プロンプト。
 - [`results/leaderboard.json`](results/leaderboard.json) / [`results/leaderboard.csv`](results/leaderboard.csv)：機械可読リーダーボード。
-- [`results/runs/`](results/runs)：40 システムの予測・得点・項目別結果。
+- [`results/runs/`](results/runs)：41 システムの予測・得点・項目別結果。
 - [`methodology/release_manifest.json`](methodology/release_manifest.json)：リリースハッシュと公開ファイル対応表。
 - [`methodology/google_run_manifest.json`](methodology/google_run_manifest.json)：ローカルパスを除いたデスクトップ Google IME 実行記録。
 - [`results/runs/wanxiang_zenz32_depth15_hardmine_v2_alpha075_q5/run_manifest.json`](results/runs/wanxiang_zenz32_depth15_hardmine_v2_alpha075_q5/run_manifest.json)：ローカルパスを除いた万象配備 Zenz のモデル識別情報と推論条件。
@@ -130,7 +132,7 @@ python tools/evaluate.py path/to/predictions.jsonl
 
 主指標は、NFC 正規化後の許容解いずれかとの Top-1 完全一致です。同点の場合のみ micro-CER で順位を決めます。最終匿名監査では妥当な表記揺れを全モデルに同じ基準で追加し、限定不足の 19 問を修正、残った境界事例 5 問を置換しました。変更された問題は全システムで再推論した後、同じ最終キーで再採点しています。v3.3 は正解キーのみのパッチで、新規 2 提出から判明した辞書根拠のある表記揺れ 4 件を追加し、保存済み予測 26 件を一括再採点しました。問題文は変更していません。
 
-追加 100 問は Zenz・Jinen・Shion の 3 ファミリーを等価に扱って総合難易度を調整したため、この 3 参照モデルに対する完全未見 holdout ではありません。他の 37 システム（Google 日本語入力を含む）は問題選択に使っていません。詳細は [`methodology/METHODOLOGY.md`](methodology/METHODOLOGY.md) を参照してください。
+追加 100 問は Zenz・Jinen・Shion の 3 ファミリーを等価に扱って総合難易度を調整したため、この 3 参照モデルに対する完全未見 holdout ではありません。他の 38 システム（Google 日本語入力を含む）は問題選択に使っていません。詳細は [`methodology/METHODOLOGY.md`](methodology/METHODOLOGY.md) を参照してください。
 
 ## 完全性
 

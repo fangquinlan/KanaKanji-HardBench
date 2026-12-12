@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "run_date": "2026-12-12",
+  "benchmark": "AFH-400 v3.3",
+  "questions_sha256": "d1a16c3584ba5d5ddebd95f6f86070b59dcc51457983fe47445de92ef579ed48",
+  "answer_key_sha256": "ef313e41f3911b2f250b5c1051400739a6ca8c7e4d759169f63ad6cb8d6a1abc",
+  "model": {
+    "repo_id": "Miwa-Keita/zenz-v3.2-small",
+    "revision": "2f5133077880a21e1da9f347b42c32b96d829fb4",
+    "filename": "model.safetensors",
+    "file_size": 180915904,
+    "sha256": "08513f4bb1c1b2476abcbea20d6e89e689a58856f7c2d8b17b8f85464575715d",
+    "weight_dtype": "bfloat16",
+    "supporting_files_sha256": {
+      "config.json": "1d8a326f5f6d20036467e37391239bf32d23e8a52c651242c6518bc5b85b17cd",
+      "generation_config.json": "7f1c883b529b8c416a112354cc8bf4d659ee2953ae94c8f536e8b241f15c020e",
+      "merges.txt": "dde8cf4cc72f4d6eb7461a1c7dde6847916f0ad405395238aaf67501e2803ca7",
+      "special_tokens_map.json": "f17f705b191ddb9aef0b42e40869d325d79b2a1e229e0d51d72698b5d3e4fc90",
+      "tokenizer_config.json": "bd7ac21f1da24ee416971702ffdd9c8489f0327914a067c65561f59c142f848d",
+      "vocab.json": "67fd752abb091e649a9bb08bcb2b52b27cd6e3893ff5ee6e391e5555c0a90e0f"
+    }
+  },
+  "runtime": {
+    "os": "Windows x86-64",
+    "hardware": "AMD Ryzen 5 4600H",
+    "threads": 4,
+    "python": "3.13.14",
+    "pytorch": "2.15.0+cpu",
+    "transformers": "5.24.0",
+    "tokenizers": "0.23.3",
+    "inference_dtype": "float32"
+  },
+  "inference": {
+    "runner": "tools/run_zenz_hf.py",
+    "runner_sha256": "f5655ebbca84e731bf5ed7b0067ba0c7ea6ca10aad7754a1f010e34c9b49e3d5",
+    "prompt_builder": "tools/run_zenz_server.py",
+    "prompt_builder_sha256": "51bd0d5bbd274b0002730c82c8e41c86cfae127e2d82730379daaeccf283e459",
+    "prompt_format": "v3-left",
+    "prompt_template": "U+EE02 + left_context[-40:] + U+EE00 + katakana_input + U+EE01",
+    "add_bos": false,
+    "generation_config_eos_token_id": 2,
+    "tokenizer_eos_token_id_used": 3,
+    "decoding": "greedy Top-1; preserve all text before </s> or up to the token limit",
+    "batch_size": 32,
+    "padding_side": "left",
+    "max_new_tokens": 64,
+    "outputs_terminated_by_eos": 400,
+    "token_limit_items": []
+  },
+  "replay": [
+    "hf download Miwa-Keita/zenz-v3.2-small --revision 2f5133077880a21e1da9f347b42c32b96d829fb4 --local-dir zenz-v3.2-small",
+    "python tools/run_zenz_hf.py zenz-v3.2-small results/runs/zenz_v3_2_small_bf16/predictions.jsonl --threads 4 --batch-size 32",
+    "python tools/evaluate.py results/runs/zenz_v3_2_small_bf16/predictions.jsonl --result results/runs/zenz_v3_2_small_bf16/score.json --details results/runs/zenz_v3_2_small_bf16/score_details.jsonl"
+  ],
+  "result": {
+    "exact": 153,
+    "items": 400,
+    "accuracy": 0.3825,
+    "base_300_exact": 84,
+    "added_100_exact": 69,
+    "micro_cer": 0.4774083546462063,
+    "predictions_sha256": "50ba73e6863dc92039122c4dbb51355843f171ee1472bb69feb2937647688f64"
+  },
+  "archived_q5_comparison": {
+    "model_id": "zenz_v3_2_small_q5",
+    "predictions_sha256": "3c2460640ef5deb41a4b28ded89b9cde056b7de15e17fa942a6765f08da2a520",
+    "exact": 152,
+    "identical_predictions": 370,
+    "newly_correct": [
+      "AFH-022",
+      "AFH-044",
+      "AFH-119",
+      "AFH-121",
+      "AFH-291",
+      "AFH-313"
+    ],
+    "newly_wrong": [
+      "AFH-021",
+      "AFH-051",
+      "AFH-189",
+      "AFH-249",
+      "AFH-252"
+    ]
+  }
+}

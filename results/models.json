@@ -305,6 +305,28 @@
       "note": "Upstream weights and bundled dictionaries, evaluated with mitsume-ggml on CPU (Q8_0). Size counts model.safetensors only.",
       "model_size_bytes": 198809808,
       "model_size_source": "results/runs/mitsume_v1_medium_mlx_int4/run_manifest.json"
+    },
+    {
+      "model_id": "zenz_v3_2_small_bf16",
+      "display_name": "Zenz v3.2 small (BF16)",
+      "family": "Zenz",
+      "official": true,
+      "provenance_status": "official_upstream",
+      "source_url": "https://huggingface.co/Miwa-Keita/zenz-v3.2-small",
+      "note": "Official BF16 Safetensors release evaluated with Transformers in FP32, v3-left prompts and tokenizer EOS (ID 3).",
+      "model_size_bytes": 180915904,
+      "model_size_source": "results/runs/zenz_v3_2_small_bf16/run_manifest.json"
+    },
+    {
+      "model_id": "zenz_v3_2_xsmall_bf16",
+      "display_name": "Zenz v3.2 xsmall (BF16)",
+      "family": "Zenz",
+      "official": true,
+      "provenance_status": "official_upstream",
+      "source_url": "https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall",
+      "note": "Official BF16 Safetensors release evaluated with Transformers in FP32, v3-left prompts and tokenizer EOS (ID 3).",
+      "model_size_bytes": 45030848,
+      "model_size_source": "results/runs/zenz_v3_2_xsmall_bf16/run_manifest.json"
     }
   ]
 }

@@ -7,7 +7,7 @@ Scoring: NFC-normalized exact Top-1 match against every accepted output. Ties ar
 **Correct/MiB** divides the AFH-400 correct count by the published weight file size in MiB (1,048,576 bytes). Larger values indicate more correct answers per MiB. File sources are listed in [`models.json`](models.json).
 Mitsume labels describe the published weights. The ratio excludes 155.71 MiB of bundled dictionaries. [Runtime and size details](../methodology/METHODOLOGY.md#mitsume-v1-protocol).
 
-## Official systems (18)
+## Official systems (20)
 
 | Rank | Model | Family | Provenance | AFH-400 | Added 100 | Prior 300 | Correct/MiB |
 |---:|---|---|---|---:|---:|---:|---:|
@@ -25,15 +25,17 @@ Mitsume labels describe the published weights. The ratio excludes 155.71 MiB of 
 | 12 | [Nagamochi v1 Stage 1 (BF16)](https://huggingface.co/Miwa-Keita/nagamochi-v1-stage1) | Nagamochi | Official upstream | 178/400 (44.5%) | 76/100 | 102/300 | 0.94 (190.08 MiB) |
 | 13 | [Zenz v3.1 small (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.1-small-gguf) | Zenz | Official upstream | 172/400 (43.0%) | 72/100 | 100/300 | 2.44 (70.45 MiB) |
 | 14 | [Zenz v3.1 small (FP32)](https://huggingface.co/Miwa-Keita/zenz-v3.1-small) | Zenz | Official upstream | 171/400 (42.8%) | 72/100 | 99/300 | 0.99 (172.53 MiB) |
-| 15 | [Zenz v3.2 small (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-small-gguf) † | Zenz | Official upstream | 152/400 (38.0%) | 68/100 | 84/300 | 2.16 (70.45 MiB) |
-| 16 | [Jinen v1 small (Q5_K_M)](https://huggingface.co/togatogah/jinen-v1-small.gguf) | Jinen | Official upstream | 132/400 (33.0%) | 61/100 | 71/300 | 1.56 (84.39 MiB) |
-| 17 | [Zenz v3.2 xsmall (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall-gguf) | Zenz | Official upstream | 123/400 (30.8%) | 66/100 | 57/300 | 6.15 (20.00 MiB) |
-| 18 | [Google 日本語入力 3.34.6260.0 (desktop TSF Top-1)](https://www.google.co.jp/ime/) | Google IME | Official product | 118/400 (29.5%) | 55/100 | 63/300 | — |
+| 15 | [Zenz v3.2 small (BF16)](https://huggingface.co/Miwa-Keita/zenz-v3.2-small) | Zenz | Official upstream | 153/400 (38.2%) | 69/100 | 84/300 | 0.89 (172.53 MiB) |
+| 16 | [Zenz v3.2 small (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-small-gguf) † | Zenz | Official upstream | 152/400 (38.0%) | 68/100 | 84/300 | 2.16 (70.45 MiB) |
+| 17 | [Jinen v1 small (Q5_K_M)](https://huggingface.co/togatogah/jinen-v1-small.gguf) | Jinen | Official upstream | 132/400 (33.0%) | 61/100 | 71/300 | 1.56 (84.39 MiB) |
+| 18 | [Zenz v3.2 xsmall (BF16)](https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall) | Zenz | Official upstream | 125/400 (31.2%) | 67/100 | 58/300 | 2.91 (42.94 MiB) |
+| 19 | [Zenz v3.2 xsmall (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall-gguf) | Zenz | Official upstream | 123/400 (30.8%) | 66/100 | 57/300 | 6.15 (20.00 MiB) |
+| 20 | [Google 日本語入力 3.34.6260.0 (desktop TSF Top-1)](https://www.google.co.jp/ime/) | Google IME | Official product | 118/400 (29.5%) | 55/100 | 63/300 | — |
 
 ‡ Astra scored 100/100 on the added round. A review of the 10 misses found 3 reasonable alternatives to the answer key, 2 cases combining ambiguous context with an overlong answer, 3 cases where the correct term appeared inside an explanation, and 2 conversion errors. [Item review](../methodology/METHODOLOGY.md#hosted-model-reference).
 
 <details>
-<summary>Show all 35 systems, including unofficial / experimental entries</summary>
+<summary>Show all 37 systems, including unofficial / experimental entries</summary>
 
 | Rank | Model | Family | Provenance | AFH-400 | Added 100 | Prior 300 | Correct/MiB |
 |---:|---|---|---|---:|---:|---:|---:|
@@ -59,19 +61,21 @@ Mitsume labels describe the published weights. The ratio excludes 155.71 MiB of 
 | 20 | Zenz v3.2 reconstructed ctx64 cp75 (Q5) | Zenz | ⚠️ **Unofficial / experimental** | 154/400 (38.5%) | 70/100 | 84/300 | — |
 | 21 | Zenz v3.2 hard cp20 α0.75 (Q5) | Zenz | ⚠️ **Unofficial / experimental** | 153/400 (38.2%) | 69/100 | 84/300 | — |
 | 22 | Zenz v3.2 hard cp20 (Q5) | Zenz | ⚠️ **Unofficial / experimental** | 153/400 (38.2%) | 70/100 | 83/300 | — |
-| 23 | [Zenz v3.2 small (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-small-gguf) † | Zenz | Official upstream | 152/400 (38.0%) | 68/100 | 84/300 | 2.16 (70.45 MiB) |
-| 24 | Zenz v3.2 hard cp20 α0.5 (Q5) | Zenz | ⚠️ **Unofficial / experimental** | 150/400 (37.5%) | 67/100 | 83/300 | — |
-| 25 | Zenz v3.2 hard cp20 F32 merge (Q5) | Zenz | ⚠️ **Unofficial / experimental** | 150/400 (37.5%) | 68/100 | 82/300 | — |
-| 26 | Zenz v3.2 hard cp20 α0.875 (Q5) | Zenz | ⚠️ **Unofficial / experimental** | 149/400 (37.2%) | 67/100 | 82/300 | — |
-| 27 | Jinen v7 cp1750 (Q5_K_M) | Jinen | ⚠️ **Unofficial / experimental** | 148/400 (37.0%) | 66/100 | 82/300 | — |
-| 28 | Jinen safe α0.75 (Q5_K_M) | Jinen | ⚠️ **Unofficial / experimental** | 147/400 (36.8%) | 64/100 | 83/300 | — |
-| 29 | Jinen safe α0.50 (Q5_K_M) | Jinen | ⚠️ **Unofficial / experimental** | 141/400 (35.2%) | 61/100 | 80/300 | — |
-| 30 | Jinen safe α0.25 (Q5_K_M) | Jinen | ⚠️ **Unofficial / experimental** | 137/400 (34.2%) | 61/100 | 76/300 | — |
-| 31 | [Jinen v1 small (Q5_K_M)](https://huggingface.co/togatogah/jinen-v1-small.gguf) | Jinen | Official upstream | 132/400 (33.0%) | 61/100 | 71/300 | 1.56 (84.39 MiB) |
-| 32 | [Zenz v3.2 xsmall (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall-gguf) | Zenz | Official upstream | 123/400 (30.8%) | 66/100 | 57/300 | 6.15 (20.00 MiB) |
-| 33 | [Google 日本語入力 3.34.6260.0 (desktop TSF Top-1)](https://www.google.co.jp/ime/) | Google IME | Official product | 118/400 (29.5%) | 55/100 | 63/300 | — |
-| 34 | Shion v4.4 (FP32 greedy) † | Shion | ⚠️ **Unofficial / experimental** | 96/400 (24.0%) | 60/100 | 36/300 | — |
-| 35 | Shion v4.4 (INT8 greedy) | Shion | ⚠️ **Unofficial / experimental** | 94/400 (23.5%) | 57/100 | 37/300 | — |
+| 23 | [Zenz v3.2 small (BF16)](https://huggingface.co/Miwa-Keita/zenz-v3.2-small) | Zenz | Official upstream | 153/400 (38.2%) | 69/100 | 84/300 | 0.89 (172.53 MiB) |
+| 24 | [Zenz v3.2 small (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-small-gguf) † | Zenz | Official upstream | 152/400 (38.0%) | 68/100 | 84/300 | 2.16 (70.45 MiB) |
+| 25 | Zenz v3.2 hard cp20 α0.5 (Q5) | Zenz | ⚠️ **Unofficial / experimental** | 150/400 (37.5%) | 67/100 | 83/300 | — |
+| 26 | Zenz v3.2 hard cp20 F32 merge (Q5) | Zenz | ⚠️ **Unofficial / experimental** | 150/400 (37.5%) | 68/100 | 82/300 | — |
+| 27 | Zenz v3.2 hard cp20 α0.875 (Q5) | Zenz | ⚠️ **Unofficial / experimental** | 149/400 (37.2%) | 67/100 | 82/300 | — |
+| 28 | Jinen v7 cp1750 (Q5_K_M) | Jinen | ⚠️ **Unofficial / experimental** | 148/400 (37.0%) | 66/100 | 82/300 | — |
+| 29 | Jinen safe α0.75 (Q5_K_M) | Jinen | ⚠️ **Unofficial / experimental** | 147/400 (36.8%) | 64/100 | 83/300 | — |
+| 30 | Jinen safe α0.50 (Q5_K_M) | Jinen | ⚠️ **Unofficial / experimental** | 141/400 (35.2%) | 61/100 | 80/300 | — |
+| 31 | Jinen safe α0.25 (Q5_K_M) | Jinen | ⚠️ **Unofficial / experimental** | 137/400 (34.2%) | 61/100 | 76/300 | — |
+| 32 | [Jinen v1 small (Q5_K_M)](https://huggingface.co/togatogah/jinen-v1-small.gguf) | Jinen | Official upstream | 132/400 (33.0%) | 61/100 | 71/300 | 1.56 (84.39 MiB) |
+| 33 | [Zenz v3.2 xsmall (BF16)](https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall) | Zenz | Official upstream | 125/400 (31.2%) | 67/100 | 58/300 | 2.91 (42.94 MiB) |
+| 34 | [Zenz v3.2 xsmall (Q5_K_M)](https://huggingface.co/Miwa-Keita/zenz-v3.2-xsmall-gguf) | Zenz | Official upstream | 123/400 (30.8%) | 66/100 | 57/300 | 6.15 (20.00 MiB) |
+| 35 | [Google 日本語入力 3.34.6260.0 (desktop TSF Top-1)](https://www.google.co.jp/ime/) | Google IME | Official product | 118/400 (29.5%) | 55/100 | 63/300 | — |
+| 36 | Shion v4.4 (FP32 greedy) † | Shion | ⚠️ **Unofficial / experimental** | 96/400 (24.0%) | 60/100 | 36/300 | — |
+| 37 | Shion v4.4 (INT8 greedy) | Shion | ⚠️ **Unofficial / experimental** | 94/400 (23.5%) | 57/100 | 37/300 | — |
 
 </details>
 
@@ -79,6 +83,6 @@ Mitsume labels describe the published weights. The ratio excludes 155.71 MiB of 
 
 **⚠️ Unofficial / experimental** includes local fine-tunes, merges, reconstructed checkpoints, and in-house continuations. See [`models.json`](models.json) for itemized provenance.
 
-† Zenz v3.2 small, Jinen v2 small, and Shion v4.4 FP32 were used as equally weighted reference families during aggregate difficulty calibration of the added 100 items. The other 32 systems were not used for selection.
+† Zenz v3.2 small, Jinen v2 small, and Shion v4.4 FP32 were used as equally weighted reference families during aggregate difficulty calibration of the added 100 items. The other 34 systems were not used for selection.
 
 Hosted-model rows marked as user-supplied preserve the submitted outputs and file hashes, but the benchmark runner did not independently attest service-side model routing or reasoning settings.

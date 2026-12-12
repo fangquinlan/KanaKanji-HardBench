@@ -42,6 +42,11 @@ ARTIFACTS = {
     "nagamochi_v1_stage2_q5_predictions_sha256": "results/runs/nagamochi_v1_stage2_q5/predictions.jsonl",
     "nagamochi_v1_stage2_q5_run_manifest_sha256": "results/runs/nagamochi_v1_stage2_q5/run_manifest.json",
     "mitsume_runner_sha256": "tools/run_mitsume.rs",
+    "zenz_hf_runner_sha256": "tools/run_zenz_hf.py",
+    "zenz_v3_2_small_bf16_predictions_sha256": "results/runs/zenz_v3_2_small_bf16/predictions.jsonl",
+    "zenz_v3_2_small_bf16_run_manifest_sha256": "results/runs/zenz_v3_2_small_bf16/run_manifest.json",
+    "zenz_v3_2_xsmall_bf16_predictions_sha256": "results/runs/zenz_v3_2_xsmall_bf16/predictions.jsonl",
+    "zenz_v3_2_xsmall_bf16_run_manifest_sha256": "results/runs/zenz_v3_2_xsmall_bf16/run_manifest.json",
 }
 for variant in ("xsmall_fp16", "xsmall_mlx_int8", "small_fp16", "small_mlx_int8", "medium_fp16", "medium_mlx_int4"):
     model_id = f"mitsume_v1_{variant}"

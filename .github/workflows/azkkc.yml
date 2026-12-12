@@ -1,0 +1,23 @@
+name: Nagamochi with azooKey
+on:
+  push:
+    branches: [bench/nagamochi-azkkc-20261212]
+permissions:
+  contents: read
+jobs:
+  convert:
+    runs-on: macos-15
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          uname -m
+          sw_vers
+          swift --version
+          bash tools/run_nagamochi_azkkc.sh output
+      - uses: actions/upload-artifact@v4
+        with:
+          name: azkkc
+          path: output

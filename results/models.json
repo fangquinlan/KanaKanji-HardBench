@@ -239,6 +239,72 @@
       "provenance_status": "official_service_user_submission",
       "source_url": "https://developers.openai.com/api/docs/models",
       "note": "Model label, reasoning setting and predictions supplied by the benchmark owner. Service-side routing and settings were not independently attested."
+    },
+    {
+      "model_id": "mitsume_v1_xsmall_fp16",
+      "display_name": "Mitsume v1 xsmall (FP16)",
+      "family": "Mitsume",
+      "official": true,
+      "provenance_status": "official_upstream",
+      "source_url": "https://huggingface.co/sizumita/mitsume-v1-xsmall",
+      "note": "Upstream weights and bundled dictionaries, evaluated with mitsume-ggml on CPU (Q8_0). Size counts model.safetensors only.",
+      "model_size_bytes": 53345328,
+      "model_size_source": "results/runs/mitsume_v1_xsmall_fp16/run_manifest.json"
+    },
+    {
+      "model_id": "mitsume_v1_xsmall_mlx_int8",
+      "display_name": "Mitsume v1 xsmall (MLX INT8)",
+      "family": "Mitsume",
+      "official": true,
+      "provenance_status": "official_upstream",
+      "source_url": "https://huggingface.co/sizumita/mitsume-v1-xsmall-mlx",
+      "note": "Upstream weights and bundled dictionaries, evaluated with mitsume-ggml on CPU (Q8_0). Size counts model.safetensors only.",
+      "model_size_bytes": 35655440,
+      "model_size_source": "results/runs/mitsume_v1_xsmall_mlx_int8/run_manifest.json"
+    },
+    {
+      "model_id": "mitsume_v1_small_fp16",
+      "display_name": "Mitsume v1 small (FP16)",
+      "family": "Mitsume",
+      "official": true,
+      "provenance_status": "official_upstream",
+      "source_url": "https://huggingface.co/sizumita/mitsume-v1-small",
+      "note": "Upstream weights and bundled dictionaries, evaluated with mitsume-ggml on CPU (Q8_0). Size counts model.safetensors only.",
+      "model_size_bytes": 87601584,
+      "model_size_source": "results/runs/mitsume_v1_small_fp16/run_manifest.json"
+    },
+    {
+      "model_id": "mitsume_v1_small_mlx_int8",
+      "display_name": "Mitsume v1 small (MLX INT8)",
+      "family": "Mitsume",
+      "official": true,
+      "provenance_status": "official_upstream",
+      "source_url": "https://huggingface.co/sizumita/mitsume-v1-small-mlx",
+      "note": "Upstream weights and bundled dictionaries, evaluated with mitsume-ggml on CPU (Q8_0). Size counts model.safetensors only.",
+      "model_size_bytes": 58118416,
+      "model_size_source": "results/runs/mitsume_v1_small_mlx_int8/run_manifest.json"
+    },
+    {
+      "model_id": "mitsume_v1_medium_fp16",
+      "display_name": "Mitsume v1 medium (FP16)",
+      "family": "Mitsume",
+      "official": true,
+      "provenance_status": "official_upstream",
+      "source_url": "https://huggingface.co/sizumita/mitsume-v1-medium",
+      "note": "Upstream weights and bundled dictionaries, evaluated with mitsume-ggml on CPU (Q8_0). Size counts model.safetensors only.",
+      "model_size_bytes": 442977872,
+      "model_size_source": "results/runs/mitsume_v1_medium_fp16/run_manifest.json"
+    },
+    {
+      "model_id": "mitsume_v1_medium_mlx_int4",
+      "display_name": "Mitsume v1 medium (MLX INT4)",
+      "family": "Mitsume",
+      "official": true,
+      "provenance_status": "official_upstream",
+      "source_url": "https://huggingface.co/sizumita/mitsume-v1-medium-mlx",
+      "note": "Upstream weights and bundled dictionaries, evaluated with mitsume-ggml on CPU (Q8_0). Size counts model.safetensors only.",
+      "model_size_bytes": 198809808,
+      "model_size_source": "results/runs/mitsume_v1_medium_mlx_int4/run_manifest.json"
     }
   ]
 }

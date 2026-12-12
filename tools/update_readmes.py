@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LOCALES = {
     "README.md": {
         "header": "| Rank | Model | Provenance | AFH-400 | Added 100 | Prior 300 | Correct/MiB |\n|---:|---|---|---:|---:|---:|---:|",
-        "efficiency_note": "**Correct/MiB** divides the AFH-400 correct count by the published weight file size in MiB (1,048,576 bytes). Larger values indicate more correct answers per MiB.",
+        "efficiency_note": "**Correct/MiB** divides the AFH-400 correct count by the published weight file size in MiB (1,048,576 bytes). Larger values indicate more correct answers per MiB. Mitsume labels describe the published weights. The ratio excludes 155.71 MiB of bundled dictionaries. [Runtime and size details](methodology/METHODOLOGY.md#mitsume-v1-protocol).",
         "astra_note": f"{ASTRA_SCORE_NOTE} [Item review](methodology/METHODOLOGY.md#hosted-model-reference).",
         "official_heading": "### Official systems ({official_count})",
         "all_summary": "Show all {count} systems, including unofficial / experimental entries",
@@ -30,7 +30,7 @@ LOCALES = {
     },
     "README.zh-CN.md": {
         "header": "| 排名 | 模型 | 来源 | AFH-400 | 新增100题 | 原300题 | 正确题数/MiB |\n|---:|---|---|---:|---:|---:|---:|",
-        "efficiency_note": "**正确题数/MiB** 为 AFH-400 答对题数除以发布的权重文件体积（1 MiB = 1,048,576 字节）。数值越高，单位体积答对的题越多。",
+        "efficiency_note": "**正确题数/MiB** 为 AFH-400 答对题数除以发布的权重文件体积（1 MiB = 1,048,576 字节）。数值越高，单位体积答对的题越多。Mitsume 标注的是权重发布格式，计算时不计随附的 155.71 MiB 词典。[推理与体积说明](methodology/METHODOLOGY.md#mitsume-v1-protocol)",
         "astra_note": "‡ Astra 在新增 100 题中拿到满分。复核其余 10 道失分题时，发现 3 题给出了合理的同音答案，2 题既有题面歧义又多写了解释，3 题选中了金标词但把解释一并写入答案，另有 2 题确实转错了词。[逐题复核](methodology/METHODOLOGY.md#hosted-model-reference)",
         "official_heading": "### 官方模型（{official_count}）",
         "all_summary": "展开全部 {count} 个系统（含非官方/实验性模型）",
@@ -43,7 +43,7 @@ LOCALES = {
     },
     "README.ja.md": {
         "header": "| 順位 | モデル | 出所 | AFH-400 | 追加100問 | 従来300問 | 正答数/MiB |\n|---:|---|---|---:|---:|---:|---:|",
-        "efficiency_note": "**正答数/MiB** は、AFH-400 の正答数を公開された重みファイルのサイズ（1 MiB = 1,048,576 バイト）で割った値です。値が大きいほど、単位サイズあたりの正答数が多くなります。",
+        "efficiency_note": "**正答数/MiB** は、AFH-400 の正答数を公開された重みファイルのサイズ（1 MiB = 1,048,576 バイト）で割った値です。値が大きいほど、単位サイズあたりの正答数が多くなります。Mitsume の表記は配布時の重み形式を示し、同梱辞書（155.71 MiB）は計算に含めていません。[実行環境とサイズの詳細](methodology/METHODOLOGY.md#mitsume-v1-protocol)",
         "astra_note": "‡ Astra は追加 100 問で満点でした。失点した 10 問を見直すと、文脈に合う別解が 3 問、文脈の曖昧さと説明文の混入が重なったものが 2 問、正解に説明を添えたものが 3 問、変換自体を誤ったものが 2 問でした。[項目別の確認結果](methodology/METHODOLOGY.md#hosted-model-reference)",
         "official_heading": "### 公式システム（{official_count}）",
         "all_summary": "全 {count} システム（非公式・実験版を含む）を表示",

@@ -24,9 +24,46 @@ The converter repository's standalone `zenz_evaluate` helper is not used here: a
 
 Nagamochi Stage 1 and Stage 2 BF16 ran with PyTorch and the upstream RWKV-7 implementation. Stage 2 Q5_K_M ran with llama.cpp and the GGUF's embedded tokenizer. All three runs used the `v3-left` prompt above, with no BOS token and a fresh model state for each item. The two tokenizers produced identical prompt token IDs for all 400 items. Greedy decoding used a 32-token cap, and all outputs reached EOS. The [Stage 1 BF16](../results/runs/nagamochi_v1_stage1_bf16/run_manifest.json), [Stage 2 BF16](../results/runs/nagamochi_v1_stage2_bf16/run_manifest.json), and [Stage 2 Q5_K_M](../results/runs/nagamochi_v1_stage2_q5/run_manifest.json) manifests record the exact revisions, hashes, and replay commands.
 
+## Mitsume v1 protocol
+
+All six [Mitsume v1 releases](https://huggingface.co/collections/sizumita/mitsume-v1) ran through the same [upstream engine](https://github.com/sizumita/mitsume-engine/tree/9bbdb409ac4749560595121e464d598c6d1320fd). FP16 and MLX INT8/INT4 describe the distributed weights. The CPU runtime used its default Q8_0 setting and reported AVX2/FMA INT8 CharLM kernels for all six bundles. These are Windows CPU results, not Apple MLX runtime measurements.
+
+The [runner](../tools/run_mitsume.rs) clears the cache for each item and passes the original left context and the reading converted to hiragana to `GgmlRuntime::convert`. It requests five candidates, as in the upstream CLI, and records only the first, with no history or extra dictionaries. The separate `mitsume-ggml-eval` cross-check uses the same inputs plus `accepted_outputs` as `expected_output`; its Top-5 count in each run manifest is diagnostic only.
+
+Correct/MiB counts `model.safetensors` alone. Each bundle also ships the same Japanese lexicon (`lexicon.dict`, 150.31 MiB) and English word list (`english.dat`, 5.40 MiB). The manifests include the sizes and hashes of both files, the configuration and vocabulary, and the total size of the five runtime files.
+
+To reproduce, build from the HardBench root, then run the download, inference and scoring commands in the chosen `results/runs/mitsume_v1_*/run_manifest.json`:
+
+```bash
+git clone https://github.com/sizumita/mitsume-engine.git
+git -C mitsume-engine checkout 9bbdb409ac4749560595121e464d598c6d1320fd
+git -C mitsume-engine submodule update --init --recursive
+cp tools/run_mitsume.rs mitsume-engine/crates/mitsume-ggml/src/bin/
+cargo build --manifest-path mitsume-engine/Cargo.toml --release --locked -p mitsume-ggml --bins
+```
+
+On Windows, use an x64 Visual Studio developer shell with `LINK=advapi32.lib` and `CL=/utf-8 /arch:AVX2`. This run used MSVC 19.44 with ggml's compiler cache disabled.
+
+For the optional CLI cross-check, generate `afh-cli.json` from the benchmark root, then run `upstream_cli_cross_check.command` from the manifest. Only this diagnostic file contains the answer key.
+
+```python
+import json
+from pathlib import Path
+
+def rows(name):
+    return [json.loads(line) for line in Path(name).read_text(encoding="utf-8").splitlines()]
+
+items = []
+for q, a in zip(rows("data/questions.jsonl"), rows("data/answer_key.jsonl"), strict=True):
+    assert q["id"] == a["id"]
+    reading = "".join(chr(ord(c) - 0x60) if "ァ" <= c <= "ヶ" else c for c in q["input"])
+    items.append({"context_text": q["context_text"], "input": reading, "expected_output": a["accepted_outputs"]})
+Path("afh-cli.json").write_text(json.dumps(items, ensure_ascii=False), encoding="utf-8")
+```
+
 ## Difficulty calibration and its limitation
 
-The added round was selected from a 542-item candidate pool with equal aggregate weight assigned to Zenz v3.2 small, Jinen v2 small, and Shion v4.4 FP32. No family-specific error string was used as a positive selection target. Nevertheless, those three systems are calibration references rather than a fully unseen holdout; the other 26 systems were not involved in item selection.
+The added round was selected from a 542-item candidate pool with equal aggregate weight assigned to Zenz v3.2 small, Jinen v2 small, and Shion v4.4 FP32. No family-specific error string was used as a positive selection target. Nevertheless, those three systems are calibration references rather than a fully unseen holdout; the other 32 systems were not involved in item selection.
 
 The provisional single-spelling key produced 32/100 for each reference system. Anonymous review of unmatched strings then added legitimate modern spellings to 42 items, repaired 19 underdetermined prompts, and replaced five residual edge cases. Every changed prompt was inferred again for all 24 systems, and every saved prediction was rescored against the same final key. Final added-round scores became 70/100 for Zenz v3.2 small, 68/100 for Jinen v2 small, and 60/100 for Shion v4.4 FP32. The increase is intentionally disclosed: much of the provisional apparent difficulty came from an overly narrow answer key rather than conversion ability.
 
@@ -59,7 +96,7 @@ The [per-item score details](../results/runs/openai_6_2_astra_low/score_details.
 
 ## Reproducibility and known limitations
 
-- The full public predictions and per-item score details for all 29 systems are included under `results/runs/`.
+- The full public predictions and per-item score details for all 35 systems are included under `results/runs/`.
 - Public answer keys make independent verification easy but also permit benchmark contamination; future serious comparisons should use a sealed holdout.
 - Exact-match benchmarks cannot capture every stylistic preference. The accepted-output audit reduces, but cannot eliminate, this limitation.
 - The benchmark emphasizes difficult disambiguation and orthography; it is not a frequency-weighted simulation of ordinary typing.

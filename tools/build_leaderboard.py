@@ -186,6 +186,7 @@ def main() -> None:
         "Scoring: NFC-normalized exact Top-1 match against every accepted output. Ties are ordered by micro-CER.",
         "",
         "**Correct/MiB** divides the AFH-400 correct count by the published weight file size in MiB (1,048,576 bytes). Larger values indicate more correct answers per MiB. File sources are listed in [`models.json`](models.json).",
+        "Mitsume labels describe the published weights. The ratio excludes 155.71 MiB of bundled dictionaries. [Runtime and size details](../methodology/METHODOLOGY.md#mitsume-v1-protocol).",
         "",
         f"## Official systems ({len(official)})",
         "",

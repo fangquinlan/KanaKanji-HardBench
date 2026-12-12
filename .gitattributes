@@ -3,6 +3,7 @@
 *.jsonl text eol=lf
 *.md text eol=lf
 *.py text eol=lf
+*.rs text eol=lf
 *.txt text eol=lf
 
 # These release artifacts are byte-addressed by SHA-256 in the manifest.

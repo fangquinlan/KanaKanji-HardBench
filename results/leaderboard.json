@@ -3,7 +3,7 @@
   "release": "AFH-400 v3.3",
   "questions_sha256": "d1a16c3584ba5d5ddebd95f6f86070b59dcc51457983fe47445de92ef579ed48",
   "answer_key_sha256": "ef313e41f3911b2f250b5c1051400739a6ca8c7e4d759169f63ad6cb8d6a1abc",
-  "system_count": 37,
+  "system_count": 40,
   "excluded": [
     "ime_seq2seq_48m_cp2000_q5"
   ],
@@ -208,6 +208,72 @@
       "rank": 3
     },
     {
+      "model_id": "nagamochi_v1_stage2_q5_azkkc",
+      "display_name": "Nagamochi v1 Stage 2 (Q5_K_M) + azooKey",
+      "family": "Nagamochi",
+      "calibrator": false,
+      "exact_400": 235,
+      "accuracy_400": 0.5875,
+      "base_exact_300": 156,
+      "round2_exact_100": 79,
+      "round2_accuracy": 0.79,
+      "micro_cer": 0.2797262617621899,
+      "category_scores": {
+        "boundary_compound": {
+          "items": 23,
+          "fair_exact": 12,
+          "accuracy": 0.5217391304347826
+        },
+        "contextual_homophone": {
+          "items": 202,
+          "fair_exact": 104,
+          "accuracy": 0.5148514851485149
+        },
+        "contextual_homophone_new": {
+          "items": 25,
+          "fair_exact": 14,
+          "accuracy": 0.56
+        },
+        "fixed_collocation": {
+          "items": 45,
+          "fair_exact": 25,
+          "accuracy": 0.5555555555555556
+        },
+        "idiomatic_phrase": {
+          "items": 25,
+          "fair_exact": 22,
+          "accuracy": 0.88
+        },
+        "orthographic_verb": {
+          "items": 15,
+          "fair_exact": 11,
+          "accuracy": 0.7333333333333333
+        },
+        "phrase_segmentation": {
+          "items": 20,
+          "fair_exact": 19,
+          "accuracy": 0.95
+        },
+        "predicate_collocation": {
+          "items": 15,
+          "fair_exact": 13,
+          "accuracy": 0.8666666666666667
+        },
+        "specialist_term": {
+          "items": 30,
+          "fair_exact": 15,
+          "accuracy": 0.5
+        }
+      },
+      "official": true,
+      "provenance_status": "official_upstream",
+      "source_url": "https://huggingface.co/Miwa-Keita/nagamochi-v1-stage2-gguf",
+      "provenance_note": "Official Q5_K_M GGUF with azooKey's experimental Nagamochi backend and default dictionary. Weight size excludes the dictionary.",
+      "model_size_bytes": 79340960,
+      "correct_per_mib": 3.1057773941731988,
+      "rank": 4
+    },
+    {
       "model_id": "nagamochi_v1_stage2_q5",
       "display_name": "Nagamochi v1 Stage 2 (Q5_K_M)",
       "family": "Nagamochi",
@@ -271,7 +337,7 @@
       "provenance_note": "Official upstream Nagamochi v1 Stage 2 (Q5_K_M) artifact, locally evaluated with the left-context prompt.",
       "model_size_bytes": 79340960,
       "correct_per_mib": 3.0793452461376822,
-      "rank": 4
+      "rank": 5
     },
     {
       "model_id": "nagamochi_v1_stage2_bf16",
@@ -337,7 +403,7 @@
       "provenance_note": "Official upstream Nagamochi v1 Stage 2 (BF16) artifact, locally evaluated with the left-context prompt.",
       "model_size_bytes": 199313576,
       "correct_per_mib": 1.225798126265117,
-      "rank": 5
+      "rank": 6
     },
     {
       "model_id": "zenz25_medium_alpha05_q5",
@@ -403,7 +469,7 @@
       "provenance_note": "Local experimental alpha-0.5 merge derived from Zenz v2.5 medium; not published by the upstream Zenz author.",
       "model_size_bytes": null,
       "correct_per_mib": null,
-      "rank": 6
+      "rank": 7
     },
     {
       "model_id": "mitsume_v1_small_mlx_int8",
@@ -469,7 +535,7 @@
       "provenance_note": "Upstream weights and bundled dictionaries, evaluated with mitsume-ggml on CPU (Q8_0). Size counts model.safetensors only.",
       "model_size_bytes": 58118416,
       "correct_per_mib": 3.969253394655491,
-      "rank": 7
+      "rank": 8
     },
     {
       "model_id": "mitsume_v1_small_fp16",
@@ -535,7 +601,7 @@
       "provenance_note": "Upstream weights and bundled dictionaries, evaluated with mitsume-ggml on CPU (Q8_0). Size counts model.safetensors only.",
       "model_size_bytes": 87601584,
       "correct_per_mib": 2.6094227702549304,
-      "rank": 8
+      "rank": 9
     },
     {
       "model_id": "zenz_v2_5_medium_bf16_official",
@@ -601,7 +667,7 @@
       "provenance_note": "Official upstream Zenz v2.5 medium checkpoint.",
       "model_size_bytes": 619038328,
       "correct_per_mib": 0.3658778556277052,
-      "rank": 9
+      "rank": 10
     },
     {
       "model_id": "mitsume_v1_xsmall_fp16",
@@ -667,7 +733,7 @@
       "provenance_note": "Upstream weights and bundled dictionaries, evaluated with mitsume-ggml on CPU (Q8_0). Size counts model.safetensors only.",
       "model_size_bytes": 53345328,
       "correct_per_mib": 3.950932235340272,
-      "rank": 10
+      "rank": 11
     },
     {
       "model_id": "mitsume_v1_xsmall_mlx_int8",
@@ -733,7 +799,7 @@
       "provenance_note": "Upstream weights and bundled dictionaries, evaluated with mitsume-ggml on CPU (Q8_0). Size counts model.safetensors only.",
       "model_size_bytes": 35655440,
       "correct_per_mib": 5.881716787115795,
-      "rank": 11
+      "rank": 12
     },
     {
       "model_id": "jinen_v2_small_q5_official",
@@ -799,7 +865,73 @@
       "provenance_note": "Official upstream Jinen v2 small Q5_K_M artifact.",
       "model_size_bytes": 81117824,
       "correct_per_mib": 2.3267843082181296,
-      "rank": 12
+      "rank": 13
+    },
+    {
+      "model_id": "nagamochi_v1_stage1_q5_azkkc",
+      "display_name": "Nagamochi v1 Stage 1 (Q5_K_M) + azooKey",
+      "family": "Nagamochi",
+      "calibrator": false,
+      "exact_400": 180,
+      "accuracy_400": 0.45,
+      "base_exact_300": 104,
+      "round2_exact_100": 76,
+      "round2_accuracy": 0.76,
+      "micro_cer": 0.40889649272882805,
+      "category_scores": {
+        "boundary_compound": {
+          "items": 23,
+          "fair_exact": 12,
+          "accuracy": 0.5217391304347826
+        },
+        "contextual_homophone": {
+          "items": 202,
+          "fair_exact": 67,
+          "accuracy": 0.3316831683168317
+        },
+        "contextual_homophone_new": {
+          "items": 25,
+          "fair_exact": 11,
+          "accuracy": 0.44
+        },
+        "fixed_collocation": {
+          "items": 45,
+          "fair_exact": 13,
+          "accuracy": 0.28888888888888886
+        },
+        "idiomatic_phrase": {
+          "items": 25,
+          "fair_exact": 23,
+          "accuracy": 0.92
+        },
+        "orthographic_verb": {
+          "items": 15,
+          "fair_exact": 12,
+          "accuracy": 0.8
+        },
+        "phrase_segmentation": {
+          "items": 20,
+          "fair_exact": 16,
+          "accuracy": 0.8
+        },
+        "predicate_collocation": {
+          "items": 15,
+          "fair_exact": 14,
+          "accuracy": 0.9333333333333333
+        },
+        "specialist_term": {
+          "items": 30,
+          "fair_exact": 12,
+          "accuracy": 0.4
+        }
+      },
+      "official": true,
+      "provenance_status": "official_upstream",
+      "source_url": "https://huggingface.co/Miwa-Keita/nagamochi-v1-stage1-gguf",
+      "provenance_note": "Official Q5_K_M GGUF with azooKey's experimental Nagamochi backend and default dictionary. Weight size excludes the dictionary.",
+      "model_size_bytes": 79340960,
+      "correct_per_mib": 2.378893323196493,
+      "rank": 14
     },
     {
       "model_id": "nagamochi_v1_stage1_bf16",
@@ -865,7 +997,7 @@
       "provenance_note": "Official upstream Nagamochi v1 Stage 1 (BF16) artifact, locally evaluated with the left-context prompt.",
       "model_size_bytes": 199313576,
       "correct_per_mib": 0.9364466372325787,
-      "rank": 13
+      "rank": 15
     },
     {
       "model_id": "zenz31_aozora_last2_cp100_alpha05_q5",
@@ -931,7 +1063,73 @@
       "provenance_note": "Local experimental Aozora fine-tune/merge; not an upstream Zenz release.",
       "model_size_bytes": null,
       "correct_per_mib": null,
-      "rank": 14
+      "rank": 16
+    },
+    {
+      "model_id": "nagamochi_v1_stage1_q5",
+      "display_name": "Nagamochi v1 Stage 1 (Q5_K_M)",
+      "family": "Nagamochi",
+      "calibrator": false,
+      "exact_400": 176,
+      "accuracy_400": 0.44,
+      "base_exact_300": 100,
+      "round2_exact_100": 76,
+      "round2_accuracy": 0.76,
+      "micro_cer": 0.41317365269461076,
+      "category_scores": {
+        "boundary_compound": {
+          "items": 23,
+          "fair_exact": 9,
+          "accuracy": 0.391304347826087
+        },
+        "contextual_homophone": {
+          "items": 202,
+          "fair_exact": 66,
+          "accuracy": 0.32673267326732675
+        },
+        "contextual_homophone_new": {
+          "items": 25,
+          "fair_exact": 11,
+          "accuracy": 0.44
+        },
+        "fixed_collocation": {
+          "items": 45,
+          "fair_exact": 13,
+          "accuracy": 0.28888888888888886
+        },
+        "idiomatic_phrase": {
+          "items": 25,
+          "fair_exact": 23,
+          "accuracy": 0.92
+        },
+        "orthographic_verb": {
+          "items": 15,
+          "fair_exact": 12,
+          "accuracy": 0.8
+        },
+        "phrase_segmentation": {
+          "items": 20,
+          "fair_exact": 16,
+          "accuracy": 0.8
+        },
+        "predicate_collocation": {
+          "items": 15,
+          "fair_exact": 14,
+          "accuracy": 0.9333333333333333
+        },
+        "specialist_term": {
+          "items": 30,
+          "fair_exact": 12,
+          "accuracy": 0.4
+        }
+      },
+      "official": true,
+      "provenance_status": "official_upstream",
+      "source_url": "https://huggingface.co/Miwa-Keita/nagamochi-v1-stage1-gguf",
+      "provenance_note": "Official Stage 1 Q5_K_M GGUF, greedy v3-left decoding with llama.cpp, no dictionary.",
+      "model_size_bytes": 79340960,
+      "correct_per_mib": 2.3260290271254593,
+      "rank": 17
     },
     {
       "model_id": "zenz_v3_1_small_q5",
@@ -997,7 +1195,7 @@
       "provenance_note": "Official upstream Zenz v3.1 small Q5_K_M artifact; rerun on 2026-08-24 with the documented v3 prompt and azooKey llama.cpp b4846 CPU backend.",
       "model_size_bytes": 73871968,
       "correct_per_mib": 2.4414548154450144,
-      "rank": 15
+      "rank": 18
     },
     {
       "model_id": "zenz31_aozora_last2_cp100_alpha075_q5",
@@ -1063,7 +1261,7 @@
       "provenance_note": "Local experimental Aozora fine-tune/merge; not an upstream Zenz release.",
       "model_size_bytes": null,
       "correct_per_mib": null,
-      "rank": 16
+      "rank": 19
     },
     {
       "model_id": "zenz_v3_1_small_fp32",
@@ -1129,7 +1327,7 @@
       "provenance_note": "Official upstream Zenz v3.1 small checkpoint.",
       "model_size_bytes": 180915904,
       "correct_per_mib": 0.9911041098962754,
-      "rank": 17
+      "rank": 20
     },
     {
       "model_id": "zenz31_aozora_ctx64_full_cp100_q5",
@@ -1195,7 +1393,7 @@
       "provenance_note": "Local experimental Aozora context-64 checkpoint; not an upstream Zenz release.",
       "model_size_bytes": null,
       "correct_per_mib": null,
-      "rank": 18
+      "rank": 21
     },
     {
       "model_id": "wanxiang_zenz32_depth15_hardmine_v2_alpha075_q5",
@@ -1261,7 +1459,7 @@
       "provenance_note": "Local Zenz-derived fine-tune/interpolation deployed by the Wanxiang Japanese input configuration; not an upstream Zenz release. Artifact SHA-256: e438533782a67a03cf511e103f31664ec132bd2c4d107a3c92d7bd070b10a7bc.",
       "model_size_bytes": null,
       "correct_per_mib": null,
-      "rank": 19
+      "rank": 22
     },
     {
       "model_id": "zenz32_reconstructed_ctx64_cp75_q5",
@@ -1327,7 +1525,7 @@
       "provenance_note": "Locally reconstructed experimental checkpoint; not an upstream Zenz release.",
       "model_size_bytes": null,
       "correct_per_mib": null,
-      "rank": 20
+      "rank": 23
     },
     {
       "model_id": "zenz32_hard_cp20_alpha075_q5",
@@ -1393,7 +1591,7 @@
       "provenance_note": "Local hard-set experimental checkpoint/merge; not an upstream Zenz release.",
       "model_size_bytes": null,
       "correct_per_mib": null,
-      "rank": 21
+      "rank": 24
     },
     {
       "model_id": "zenz32_hard_cp20_q5",
@@ -1459,7 +1657,7 @@
       "provenance_note": "Local hard-set experimental checkpoint; not an upstream Zenz release.",
       "model_size_bytes": null,
       "correct_per_mib": null,
-      "rank": 22
+      "rank": 25
     },
     {
       "model_id": "zenz_v3_2_small_bf16",
@@ -1525,7 +1723,7 @@
       "provenance_note": "Official BF16 Safetensors release evaluated with Transformers in FP32, v3-left prompts and tokenizer EOS (ID 3).",
       "model_size_bytes": 180915904,
       "correct_per_mib": 0.8867773614861411,
-      "rank": 23
+      "rank": 26
     },
     {
       "model_id": "zenz_v3_2_small_q5",
@@ -1591,7 +1789,7 @@
       "provenance_note": "Official upstream Zenz v3.2 small Q5_K_M artifact; rerun on 2026-08-24 with the documented v3 prompt and azooKey llama.cpp b4846 CPU backend.",
       "model_size_bytes": 73871936,
       "correct_per_mib": 2.1575656552442326,
-      "rank": 24
+      "rank": 27
     },
     {
       "model_id": "zenz32_hard_cp20_alpha05_q5",
@@ -1657,7 +1855,7 @@
       "provenance_note": "Local hard-set experimental checkpoint/merge; not an upstream Zenz release.",
       "model_size_bytes": null,
       "correct_per_mib": null,
-      "rank": 25
+      "rank": 28
     },
     {
       "model_id": "zenz32_hard_cp20_f32merge_q5",
@@ -1723,7 +1921,7 @@
       "provenance_note": "Local hard-set FP32 merge experiment; not an upstream Zenz release.",
       "model_size_bytes": null,
       "correct_per_mib": null,
-      "rank": 26
+      "rank": 29
     },
     {
       "model_id": "zenz32_hard_cp20_alpha0875_q5",
@@ -1789,7 +1987,7 @@
       "provenance_note": "Local hard-set experimental checkpoint/merge; not an upstream Zenz release.",
       "model_size_bytes": null,
       "correct_per_mib": null,
-      "rank": 27
+      "rank": 30
     },
     {
       "model_id": "jinen_v7_cp1750_q5",
@@ -1855,7 +2053,7 @@
       "provenance_note": "Local experimental Jinen checkpoint; no upstream public release is claimed.",
       "model_size_bytes": null,
       "correct_per_mib": null,
-      "rank": 28
+      "rank": 31
     },
     {
       "model_id": "jinen_safe_alpha075_q5",
@@ -1921,7 +2119,7 @@
       "provenance_note": "Local experimental safe/alpha merge; not an upstream Jinen release.",
       "model_size_bytes": null,
       "correct_per_mib": null,
-      "rank": 29
+      "rank": 32
     },
     {
       "model_id": "jinen_safe_alpha050_q5",
@@ -1987,7 +2185,7 @@
       "provenance_note": "Local experimental safe/alpha merge; not an upstream Jinen release.",
       "model_size_bytes": null,
       "correct_per_mib": null,
-      "rank": 30
+      "rank": 33
     },
     {
       "model_id": "jinen_safe_alpha025_q5",
@@ -2053,7 +2251,7 @@
       "provenance_note": "Local experimental safe/alpha merge; not an upstream Jinen release.",
       "model_size_bytes": null,
       "correct_per_mib": null,
-      "rank": 31
+      "rank": 34
     },
     {
       "model_id": "jinen_v1_small_q5",
@@ -2119,7 +2317,7 @@
       "provenance_note": "Official upstream Jinen v1 small Q5_K_M artifact.",
       "model_size_bytes": 88484544,
       "correct_per_mib": 1.5642509498608028,
-      "rank": 32
+      "rank": 35
     },
     {
       "model_id": "zenz_v3_2_xsmall_bf16",
@@ -2185,7 +2383,7 @@
       "provenance_note": "Official BF16 Safetensors release evaluated with Transformers in FP32, v3-left prompts and tokenizer EOS (ID 3).",
       "model_size_bytes": 45030848,
       "correct_per_mib": 2.910715783100509,
-      "rank": 33
+      "rank": 36
     },
     {
       "model_id": "zenz_v3_2_xsmall_q5",
@@ -2251,7 +2449,7 @@
       "provenance_note": "Official upstream Zenz v3.2 xsmall Q5_K_M artifact.",
       "model_size_bytes": 20970304,
       "correct_per_mib": 6.150356618578348,
-      "rank": 34
+      "rank": 37
     },
     {
       "model_id": "google_japanese_input_3_34_6260",
@@ -2317,7 +2515,7 @@
       "provenance_note": "Official Google Japanese Input desktop product, version 3.34.6260.0.",
       "model_size_bytes": null,
       "correct_per_mib": null,
-      "rank": 35
+      "rank": 38
     },
     {
       "model_id": "shion_v4_4_fp32_greedy",
@@ -2383,7 +2581,7 @@
       "provenance_note": "Local in-house continuation of Shion v4.2; Shion v4.4 is not an upstream public release.",
       "model_size_bytes": null,
       "correct_per_mib": null,
-      "rank": 36
+      "rank": 39
     },
     {
       "model_id": "shion_v4_4_int8_greedy",
@@ -2449,67 +2647,67 @@
       "provenance_note": "INT8 export of the local in-house Shion v4.4 continuation; not an upstream public release.",
       "model_size_bytes": null,
       "correct_per_mib": null,
-      "rank": 37
+      "rank": 40
     }
   ],
   "difficulty": {
-    "median_score_400": 158,
+    "median_score_400": 170.0,
     "best_score_400": 390,
-    "median_round2_score_100": 70,
+    "median_round2_score_100": 70.5,
     "all_systems_wrong_items": 5,
-    "all_systems_correct_items": 34,
+    "all_systems_correct_items": 33,
     "category_summary": {
       "boundary_compound": {
         "items": 23,
-        "mean_accuracy": 0.3983548766157462,
-        "median_accuracy": 0.391304347826087,
+        "mean_accuracy": 0.4043478260869565,
+        "median_accuracy": 0.41304347826086957,
         "best_accuracy": 0.9565217391304348
       },
       "contextual_homophone": {
         "items": 202,
-        "mean_accuracy": 0.33435911158683435,
-        "median_accuracy": 0.3118811881188119,
+        "mean_accuracy": 0.33861386138613864,
+        "median_accuracy": 0.3193069306930693,
         "best_accuracy": 0.9554455445544554
       },
       "contextual_homophone_new": {
         "items": 25,
-        "mean_accuracy": 0.3881081081081081,
+        "mean_accuracy": 0.395,
         "median_accuracy": 0.36,
         "best_accuracy": 1.0
       },
       "fixed_collocation": {
         "items": 45,
-        "mean_accuracy": 0.32732732732732733,
-        "median_accuracy": 0.3111111111111111,
+        "mean_accuracy": 0.33111111111111113,
+        "median_accuracy": 0.3,
         "best_accuracy": 1.0
       },
       "idiomatic_phrase": {
         "items": 25,
-        "mean_accuracy": 0.8205405405405406,
-        "median_accuracy": 0.8,
+        "mean_accuracy": 0.827,
+        "median_accuracy": 0.8200000000000001,
         "best_accuracy": 1.0
       },
       "orthographic_verb": {
         "items": 15,
-        "mean_accuracy": 0.6972972972972973,
+        "mean_accuracy": 0.7033333333333334,
         "median_accuracy": 0.7333333333333333,
         "best_accuracy": 1.0
       },
       "phrase_segmentation": {
         "items": 20,
-        "mean_accuracy": 0.8310810810810811,
+        "mean_accuracy": 0.8325,
         "median_accuracy": 0.8,
         "best_accuracy": 1.0
       },
       "predicate_collocation": {
         "items": 15,
-        "mean_accuracy": 0.9045045045045045,
+        "mean_accuracy": 0.905,
         "median_accuracy": 0.9333333333333333,
         "best_accuracy": 1.0
       },
       "specialist_term": {
         "items": 30,
-        "mean_accuracy": 0.47297297297297297,
+        "mean_accuracy": 0.47,
         "median_accuracy": 0.43333333333333335,
         "best_accuracy": 1.0
       }

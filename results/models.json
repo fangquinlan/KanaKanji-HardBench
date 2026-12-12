@@ -327,6 +327,39 @@
       "note": "Official BF16 Safetensors release evaluated with Transformers in FP32, v3-left prompts and tokenizer EOS (ID 3).",
       "model_size_bytes": 45030848,
       "model_size_source": "results/runs/zenz_v3_2_xsmall_bf16/run_manifest.json"
+    },
+    {
+      "model_id": "nagamochi_v1_stage1_q5",
+      "family": "Nagamochi",
+      "official": true,
+      "display_name": "Nagamochi v1 Stage 1 (Q5_K_M)",
+      "provenance_status": "official_upstream",
+      "source_url": "https://huggingface.co/Miwa-Keita/nagamochi-v1-stage1-gguf",
+      "note": "Official Stage 1 Q5_K_M GGUF, greedy v3-left decoding with llama.cpp, no dictionary.",
+      "model_size_bytes": 79340960,
+      "model_size_source": "results/runs/nagamochi_v1_stage1_q5/run_manifest.json"
+    },
+    {
+      "model_id": "nagamochi_v1_stage1_q5_azkkc",
+      "family": "Nagamochi",
+      "official": true,
+      "display_name": "Nagamochi v1 Stage 1 (Q5_K_M) + azooKey",
+      "provenance_status": "official_upstream",
+      "source_url": "https://huggingface.co/Miwa-Keita/nagamochi-v1-stage1-gguf",
+      "note": "Official Q5_K_M GGUF with azooKey's experimental Nagamochi backend and default dictionary. Weight size excludes the dictionary.",
+      "model_size_bytes": 79340960,
+      "model_size_source": "results/runs/nagamochi_v1_stage1_q5_azkkc/run_manifest.json"
+    },
+    {
+      "model_id": "nagamochi_v1_stage2_q5_azkkc",
+      "family": "Nagamochi",
+      "official": true,
+      "display_name": "Nagamochi v1 Stage 2 (Q5_K_M) + azooKey",
+      "provenance_status": "official_upstream",
+      "source_url": "https://huggingface.co/Miwa-Keita/nagamochi-v1-stage2-gguf",
+      "note": "Official Q5_K_M GGUF with azooKey's experimental Nagamochi backend and default dictionary. Weight size excludes the dictionary.",
+      "model_size_bytes": 79340960,
+      "model_size_source": "results/runs/nagamochi_v1_stage2_q5_azkkc/run_manifest.json"
     }
   ]
 }

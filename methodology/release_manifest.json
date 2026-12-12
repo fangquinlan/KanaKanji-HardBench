@@ -35,7 +35,7 @@
   "variant_decisions_sha256": "731b6e3962f34d6a4c35efe9e3720d972114f32850943e01cd3d0cc37d721559",
   "question_repairs": 19,
   "items_with_added_variants": 42,
-  "system_count": 37,
+  "system_count": 40,
   "excluded_systems": [
     "ime_seq2seq_48m_cp2000_q5"
   ],
@@ -44,9 +44,9 @@
   "third_audit_decisions_sha256": "97b51b393236b485dfe5d36484367738e4d4df6d3b98ba977144382ed25df116",
   "third_audit_variants_added": 4,
   "third_audit_question_changes": 0,
-  "leaderboard_json_sha256": "94993ebf8396eed66a03ddda5904ed8765c1a3b8b51f0bc009fb9c500f981191",
-  "leaderboard_csv_sha256": "46460b6fd3386c727fc337c74d0d8447d5261eea39a17d3ece6d1cf22c33e782",
-  "validation_sha256": "4766d3afe9180e8d89bdc037351f39aaebf763f90c7a21e9304baf3081a3dead",
+  "leaderboard_json_sha256": "9ab4bde7bc293a504d3494745ae5effe05cfbb1776682941a91d8a8cfec69b16",
+  "leaderboard_csv_sha256": "89a62a65fa1d97dadd8214596b5035943177784e341c65b8082d09ea942779c4",
+  "validation_sha256": "2b5ef0e2817112502b64d407ba7870fc13affedc48db730f69dee909e26ccbea",
   "anonymous_variant_packet_sha256": "595553ecd7d44a1c6492ba6208c48545ea5f4e9b8a21bbe5d9d529f8da17124e",
   "anonymous_linguistic_audit_sha256": "4c4db355a78d33d387a6b8a938f6318712132c6280444b973ce1b019f07f9f3b",
   "google_predictions_sha256": "ec4ef2800c393df647edbe5d9351ce438892f80e7d73fc990957a0d2ebb24e04",
@@ -101,7 +101,16 @@
     "zenz_v3_2_small_bf16_predictions": "results/runs/zenz_v3_2_small_bf16/predictions.jsonl",
     "zenz_v3_2_small_bf16_run_manifest": "results/runs/zenz_v3_2_small_bf16/run_manifest.json",
     "zenz_v3_2_xsmall_bf16_predictions": "results/runs/zenz_v3_2_xsmall_bf16/predictions.jsonl",
-    "zenz_v3_2_xsmall_bf16_run_manifest": "results/runs/zenz_v3_2_xsmall_bf16/run_manifest.json"
+    "zenz_v3_2_xsmall_bf16_run_manifest": "results/runs/zenz_v3_2_xsmall_bf16/run_manifest.json",
+    "azkkc_runner": "tools/run_nagamochi_azkkc.swift",
+    "azkkc_build": "tools/run_nagamochi_azkkc.sh",
+    "azkkc_dictionary_predictions": "methodology/azkkc_dictionary_predictions.jsonl",
+    "nagamochi_v1_stage1_q5_predictions": "results/runs/nagamochi_v1_stage1_q5/predictions.jsonl",
+    "nagamochi_v1_stage1_q5_run_manifest": "results/runs/nagamochi_v1_stage1_q5/run_manifest.json",
+    "nagamochi_v1_stage1_q5_azkkc_predictions": "results/runs/nagamochi_v1_stage1_q5_azkkc/predictions.jsonl",
+    "nagamochi_v1_stage1_q5_azkkc_run_manifest": "results/runs/nagamochi_v1_stage1_q5_azkkc/run_manifest.json",
+    "nagamochi_v1_stage2_q5_azkkc_predictions": "results/runs/nagamochi_v1_stage2_q5_azkkc/predictions.jsonl",
+    "nagamochi_v1_stage2_q5_azkkc_run_manifest": "results/runs/nagamochi_v1_stage2_q5_azkkc/run_manifest.json"
   },
   "nagamochi_v1_stage1_bf16_predictions_sha256": "9d496201a0445a89fc5dd8660adcd7ed6e85bfde56a6f79d5ebd7a9df84d8c40",
   "nagamochi_v1_stage1_bf16_run_manifest_sha256": "8ae07e5f3cd14b00c39776b23e4e9da62891c43e74a0bea545879552015ead7b",
@@ -129,5 +138,14 @@
   "zenz_v3_2_small_bf16_predictions_sha256": "50ba73e6863dc92039122c4dbb51355843f171ee1472bb69feb2937647688f64",
   "zenz_v3_2_small_bf16_run_manifest_sha256": "697e6cf8f868518d05f98622d855f5865157e126b79fe1be855d2805613756bf",
   "zenz_v3_2_xsmall_bf16_predictions_sha256": "b0d774336e367dd38a717eb2d2ef938ca54d1214144e28a14a84cb784051a022",
-  "zenz_v3_2_xsmall_bf16_run_manifest_sha256": "8c3380c4da899945eb61c6560963274cffba6774532f26e2533d8bf16015206b"
+  "zenz_v3_2_xsmall_bf16_run_manifest_sha256": "8c3380c4da899945eb61c6560963274cffba6774532f26e2533d8bf16015206b",
+  "azkkc_runner_sha256": "0c49d14b5640667ea9d51178f838df53ecd54a17ef6d4af1ef7e645768f37e22",
+  "azkkc_build_sha256": "ba6d7720b57f0cbd692cf94611a042464dd9164295325e95c83597f19ed7be4d",
+  "azkkc_dictionary_predictions_sha256": "016b4a4813dd70c4cb4d140500f57dc82e946a13da7b65dba896982bac3c619b",
+  "nagamochi_v1_stage1_q5_predictions_sha256": "10c200d372116061d39d83d3a7febf11618b1c36b7d32f7865feea8b231cc1f5",
+  "nagamochi_v1_stage1_q5_run_manifest_sha256": "d27a551dad043479720aebe9ddd3b23693d5cbaccecb127f6337fc36950f29c6",
+  "nagamochi_v1_stage1_q5_azkkc_predictions_sha256": "3e4a3bb56536e0aae4eb9e164f89cf2b83b257612a77395665fc831e431c1bc4",
+  "nagamochi_v1_stage1_q5_azkkc_run_manifest_sha256": "efbc92d3fa42b2e4a36ce5e15518b7d6bb253533be0c4881e1df65e5380ed954",
+  "nagamochi_v1_stage2_q5_azkkc_predictions_sha256": "1c05283de59410b6a8479377eda1a902b0de398021c9c3e4d9e7862991a27f63",
+  "nagamochi_v1_stage2_q5_azkkc_run_manifest_sha256": "435c0d8d09b911f17f9ce06bc1cda43f0193508eafee20e2f0a45dd339750990"
 }

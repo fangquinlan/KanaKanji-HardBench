@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "run_date": "2026-12-12",
+  "benchmark": "AFH-400 v3.3",
+  "questions_sha256": "d1a16c3584ba5d5ddebd95f6f86070b59dcc51457983fe47445de92ef579ed48",
+  "answer_key_sha256": "ef313e41f3911b2f250b5c1051400739a6ca8c7e4d759169f63ad6cb8d6a1abc",
+  "model": {
+    "repo_id": "Miwa-Keita/nagamochi-v1-stage2-gguf",
+    "revision": "f8c94fb3efe4915b21dddf8bdeafd3a27682d8d4",
+    "filename": "model-Q5_K_M.gguf",
+    "file_size": 79340960,
+    "sha256": "bac5d6a0e9dd3a110c51b242eb9239f278e1bf8a5747a8611de8b0af9743c05c"
+  },
+  "runtime": {
+    "os": "macOS 15.8.3 arm64",
+    "swift": "Apple Swift 6.1.2",
+    "repository": "https://github.com/azooKey/AzooKeyKanaKanjiConverter",
+    "commit": "313ddcd6f820f0fb910f771d6d9b204325350a1a",
+    "upstream_pr": "https://github.com/azooKey/AzooKeyKanaKanjiConverter/pull/388",
+    "trait": "ZenzaiCPU",
+    "llama_cpp_repository": "https://github.com/azooKey/llama.cpp",
+    "llama_cpp_commit": "66afb885a8ddcc0511798aec9fb5a01017941018",
+    "workflow": "https://github.com/fangquinlan/KanaKanji-HardBench/actions/runs/48932247509",
+    "workflow_artifact_zip_sha256": "6d5fec3c13af289e02cf36d893d69e198ad5c1a78249c58003e5390c508763e8",
+    "swift_dependencies": {
+      "jinja": "31c4dd39bcdc07eaa42a384bdc88ea599022b800",
+      "swift-algorithms": "87e50f483c54e6efd60e885f7f5aa946cee68023",
+      "swift-argument-parser": "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+      "swift-collections": "a0cb0954ecb21e4e31b0070e6ed5674e8556685a",
+      "swift-numerics": "0c0290ff6b24942dadb83a929ffaaa1481df04a2",
+      "swift-tokenizers": "4a606f66e0cc4d7d9f0197649e812f7fc86a4c34",
+      "swiftymarisa": "91acc3cb0e747e0bd4b0e0813d42fb273d10e62f"
+    }
+  },
+  "inference": {
+    "runner": "tools/run_nagamochi_azkkc.swift",
+    "runner_sha256": "0c49d14b5640667ea9d51178f838df53ecd54a17ef6d4af1ef7e645768f37e22",
+    "build": "tools/run_nagamochi_azkkc.sh",
+    "build_sha256": "ba6d7720b57f0cbd692cf94611a042464dd9164295325e95c83597f19ed7be4d",
+    "input": "direct hiragana, last 40 left-context characters",
+    "decoding": "First main result matching the complete reading, empty if none",
+    "n_best": 10,
+    "inference_limit": 10,
+    "correction_history": false,
+    "learning": false,
+    "prediction": false,
+    "reset_composition_and_purge_memoization_per_item": true
+  },
+  "replay": [
+    "bash tools/run_nagamochi_azkkc.sh output",
+    "cp output/stage2.jsonl results/runs/nagamochi_v1_stage2_q5_azkkc/predictions.jsonl",
+    "python tools/evaluate.py results/runs/nagamochi_v1_stage2_q5_azkkc/predictions.jsonl --result results/runs/nagamochi_v1_stage2_q5_azkkc/score.json --details results/runs/nagamochi_v1_stage2_q5_azkkc/score_details.jsonl"
+  ],
+  "result": {
+    "exact": 235,
+    "items": 400,
+    "accuracy": 0.5875,
+    "base_300_exact": 156,
+    "added_100_exact": 79,
+    "micro_cer": 0.2797262617621899,
+    "predictions_sha256": "1c05283de59410b6a8479377eda1a902b0de398021c9c3e4d9e7862991a27f63"
+  },
+  "dictionary": {
+    "repository": "https://github.com/ensan-hcl/azooKey_dictionary_storage",
+    "revision": "b96b78357d5697eea1809850aad0a8032995aa65",
+    "path": "Dictionary",
+    "bytes": 32279265,
+    "included_in_weight_size": false
+  },
+  "dictionary_only": {
+    "exact": 87,
+    "items": 400,
+    "accuracy": 0.2175,
+    "base_300_exact": 45,
+    "added_100_exact": 42,
+    "micro_cer": 0.523645743766122,
+    "predictions_sha256": "016b4a4813dd70c4cb4d140500f57dc82e946a13da7b65dba896982bac3c619b",
+    "predictions": "methodology/azkkc_dictionary_predictions.jsonl"
+  },
+  "standalone_comparison": {
+    "model_id": "nagamochi_v1_stage2_q5",
+    "newly_correct": [
+      "AFH-004",
+      "AFH-196",
+      "AFH-214",
+      "AFH-384"
+    ],
+    "newly_wrong": [
+      "AFH-104",
+      "AFH-312"
+    ],
+    "identical_predictions": 385
+  }
+}

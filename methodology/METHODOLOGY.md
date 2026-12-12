@@ -35,6 +35,23 @@ The comparison uses the archived Q5_K_M predictions. Both the runtime and the we
 
 Nagamochi Stage 1 and Stage 2 BF16 ran with PyTorch and the upstream RWKV-7 implementation. Stage 2 Q5_K_M ran with llama.cpp and the GGUF's embedded tokenizer. All three runs used the `v3-left` prompt above, with no BOS token and a fresh model state for each item. The two tokenizers produced identical prompt token IDs for all 400 items. Greedy decoding used a 32-token cap, and all outputs reached EOS. The [Stage 1 BF16](../results/runs/nagamochi_v1_stage1_bf16/run_manifest.json), [Stage 2 BF16](../results/runs/nagamochi_v1_stage2_bf16/run_manifest.json), and [Stage 2 Q5_K_M](../results/runs/nagamochi_v1_stage2_q5/run_manifest.json) manifests record the exact revisions, hashes, and replay commands.
 
+### Nagamochi with azooKey
+
+The `+ azooKey` rows use the upstream [experimental Nagamochi backend](https://github.com/azooKey/AzooKeyKanaKanjiConverter/pull/388) and azooKey's [default conversion dictionary](https://github.com/ensan-hcl/azooKey_dictionary_storage/tree/b96b78357d5697eea1809850aad0a8032995aa65/Dictionary). The dictionary belongs to the converter, not the GGUF. Its 32,279,265 bytes (30.78 MiB) are separate from the 75.67 MiB of model weights used for Correct/MiB.
+
+On December 12, 2026, we compared both official Q5_K_M releases with standalone greedy decoding. The new [Stage 1 standalone run](../results/runs/nagamochi_v1_stage1_q5/run_manifest.json) followed the Stage 2 llama.cpp protocol above. Each pair uses identical GGUF bytes. The comparisons measure the complete change in runtime, candidate search and ranking, not the dictionary in isolation.
+
+| Q5_K_M | Standalone | With azooKey | Identical predictions | Newly correct | Newly wrong |
+|---|---:|---:|---:|---:|---:|
+| [Stage 1](../results/runs/nagamochi_v1_stage1_q5_azkkc/run_manifest.json) | 176/400 | 180/400 | 390 | 5 | 1 |
+| [Stage 2](../results/runs/nagamochi_v1_stage2_q5_azkkc/run_manifest.json) | 233/400 | 235/400 | 385 | 4 | 2 |
+
+For example, Stage 2 changed `消耗` to `小康` after `病状は` (AFH-004). Both stages changed `登る` to `登` after `階段を` (AFH-312), losing the verb ending. The [dictionary-only control](azkkc_dictionary_predictions.jsonl) with the neural backend off scored 87/400 (45/300 and 42/100).
+
+The [Swift runner](../tools/run_nagamochi_azkkc.swift) uses `withDefaultDictionary()` and the `ZenzaiCPU` trait on Apple Silicon. It passes direct hiragana input and up to 40 characters of left context, disables predictions, learning and correction history, and clears composition and memoization between items. It checks model loading and takes the first main candidate whose full reading matches the input, following the upstream [evaluation filter](https://github.com/azooKey/AzooKeyKanaKanjiConverter/blob/313ddcd6f820f0fb910f771d6d9b204325350a1a/Sources/CliTool/Subcommands/EvaluateCommand.swift#L53-L55). All three runs returned 400 nonempty predictions.
+
+To reproduce the two combined runs and the control on an Apple Silicon Mac with Xcode and CMake, run `bash tools/run_nagamochi_azkkc.sh output` from the benchmark root. Score any of `output/stage1.jsonl`, `output/stage2.jsonl` or `output/dictionary.jsonl` with `python tools/evaluate.py FILE`.
+
 ## Mitsume v1 protocol
 
 All six [Mitsume v1 releases](https://huggingface.co/collections/sizumita/mitsume-v1) ran through the same [upstream engine](https://github.com/sizumita/mitsume-engine/tree/9bbdb409ac4749560595121e464d598c6d1320fd). FP16 and MLX INT8/INT4 describe the distributed weights. The CPU runtime used its default Q8_0 setting and reported AVX2/FMA INT8 CharLM kernels for all six bundles. These are Windows CPU results, not Apple MLX runtime measurements.
@@ -107,7 +124,7 @@ The [per-item score details](../results/runs/openai_6_2_astra_low/score_details.
 
 ## Reproducibility and known limitations
 
-- The full public predictions and per-item score details for all 37 systems are included under `results/runs/`.
+- The full public predictions and per-item score details for all 40 systems are included under `results/runs/`.
 - Public answer keys make independent verification easy but also permit benchmark contamination; future serious comparisons should use a sealed holdout.
 - Exact-match benchmarks cannot capture every stylistic preference. The accepted-output audit reduces, but cannot eliminate, this limitation.
 - The benchmark emphasizes difficult disambiguation and orthography; it is not a frequency-weighted simulation of ordinary typing.

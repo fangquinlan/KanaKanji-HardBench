@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "run_date": "2026-12-12",
+  "benchmark": "AFH-400 v3.3",
+  "questions_sha256": "d1a16c3584ba5d5ddebd95f6f86070b59dcc51457983fe47445de92ef579ed48",
+  "answer_key_sha256": "ef313e41f3911b2f250b5c1051400739a6ca8c7e4d759169f63ad6cb8d6a1abc",
+  "model": {
+    "repo_id": "Miwa-Keita/nagamochi-v1-stage1-gguf",
+    "revision": "22c428a19cd1b8f7380a4ea7f7b876ae1c263047",
+    "filename": "model-Q5_K_M.gguf",
+    "file_size": 79340960,
+    "sha256": "e0fe34a7d8d3c3411d81834436d26745b4c61cbafab541bda9a8cc5728f0f952"
+  },
+  "runtime": {
+    "os": "Windows x86-64",
+    "hardware": "AMD Ryzen 5 4600H",
+    "python": "3.13.14",
+    "repository": "https://github.com/ggml-org/llama.cpp",
+    "tag": "b13098",
+    "commit": "7b9a6d7ec0d29416186e768d3e8c3800f7f06821",
+    "release_asset": "llama-b13098-bin-win-cpu-x64.zip",
+    "server_sha256": "1c94ae58ac214778d88f2c5e8dcece369a2ebb4e9d496e62da1ff28aca2c9a59",
+    "threads": 4,
+    "gpu_layers": 0,
+    "context_size": 256,
+    "parallel_slots": 1
+  },
+  "inference": {
+    "runner": "tools/run_nagamochi.py",
+    "runner_sha256": "45e682d1cc4a0396e0b69b3a9c3cd25f2876583289a73424efd9db914ca04d64",
+    "prompt_format": "v3-left",
+    "prompt_template": "U+EE02 + left_context[-40:] + U+EE00 + katakana_input + U+EE01",
+    "add_bos": false,
+    "state_reset_per_item": true,
+    "decoding": "greedy Top-1",
+    "max_new_tokens": 32,
+    "outputs_terminated_by_eos": 400
+  },
+  "replay": [
+    "hf download Miwa-Keita/nagamochi-v1-stage1-gguf --revision 22c428a19cd1b8f7380a4ea7f7b876ae1c263047 --local-dir nagamochi-v1-stage1-gguf",
+    "llama-server -m nagamochi-v1-stage1-gguf/model-Q5_K_M.gguf --host 127.0.0.1 --port 18269 --ctx-size 256 --parallel 1 --threads 4 --n-gpu-layers 0 --no-warmup --no-webui",
+    "python tools/run_nagamochi.py results/runs/nagamochi_v1_stage1_q5/predictions.jsonl --server-url http://127.0.0.1:18269",
+    "python tools/evaluate.py results/runs/nagamochi_v1_stage1_q5/predictions.jsonl --result results/runs/nagamochi_v1_stage1_q5/score.json --details results/runs/nagamochi_v1_stage1_q5/score_details.jsonl"
+  ],
+  "result": {
+    "exact": 176,
+    "items": 400,
+    "accuracy": 0.44,
+    "base_300_exact": 100,
+    "added_100_exact": 76,
+    "micro_cer": 0.41317365269461076,
+    "predictions_sha256": "10c200d372116061d39d83d3a7febf11618b1c36b7d32f7865feea8b231cc1f5"
+  }
+}

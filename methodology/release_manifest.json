@@ -35,7 +35,7 @@
   "variant_decisions_sha256": "731b6e3962f34d6a4c35efe9e3720d972114f32850943e01cd3d0cc37d721559",
   "question_repairs": 19,
   "items_with_added_variants": 42,
-  "system_count": 41,
+  "system_count": 46,
   "excluded_systems": [
     "ime_seq2seq_48m_cp2000_q5"
   ],
@@ -44,9 +44,9 @@
   "third_audit_decisions_sha256": "97b51b393236b485dfe5d36484367738e4d4df6d3b98ba977144382ed25df116",
   "third_audit_variants_added": 4,
   "third_audit_question_changes": 0,
-  "leaderboard_json_sha256": "8326604575d36e45d60cd92ae28200d2c9822afd1b4d4189a32c38f1610cc127",
-  "leaderboard_csv_sha256": "b9f8fe6da41f309cb038cc1d10a049006a567a7fcf96514ed4ebd2ef9dda09dc",
-  "validation_sha256": "57dc2da30cf59a3cf1e3350ebcf7cdee48fd22de32cf356101e2e93060e33cc4",
+  "leaderboard_json_sha256": "f6e44a1e1d40f0db1d1f7d0580e26ee6676afacdc3f500b24e9cf95b231e9067",
+  "leaderboard_csv_sha256": "755e8832efd5d89d2d90c11e24c6344543531a57bc5b093c0e6887641ade46d6",
+  "validation_sha256": "828ad3f2a6997fda3ba946078b9c12b2d1ccafed36e80d5563a66e2a33252261",
   "anonymous_variant_packet_sha256": "595553ecd7d44a1c6492ba6208c48545ea5f4e9b8a21bbe5d9d529f8da17124e",
   "anonymous_linguistic_audit_sha256": "4c4db355a78d33d387a6b8a938f6318712132c6280444b973ce1b019f07f9f3b",
   "google_predictions_sha256": "ec4ef2800c393df647edbe5d9351ce438892f80e7d73fc990957a0d2ebb24e04",
@@ -112,7 +112,17 @@
     "nagamochi_v1_stage2_q5_azkkc_predictions": "results/runs/nagamochi_v1_stage2_q5_azkkc/predictions.jsonl",
     "nagamochi_v1_stage2_q5_azkkc_run_manifest": "results/runs/nagamochi_v1_stage2_q5_azkkc/run_manifest.json",
     "zenz_v3_5_xsmall_q8_predictions": "results/runs/zenz_v3_5_xsmall_q8/predictions.jsonl",
-    "zenz_v3_5_xsmall_q8_run_manifest": "results/runs/zenz_v3_5_xsmall_q8/run_manifest.json"
+    "zenz_v3_5_xsmall_q8_run_manifest": "results/runs/zenz_v3_5_xsmall_q8/run_manifest.json",
+    "mitsume_v1_nano_fp16_predictions": "results/runs/mitsume_v1_nano_fp16/predictions.jsonl",
+    "mitsume_v1_nano_fp16_run_manifest": "results/runs/mitsume_v1_nano_fp16/run_manifest.json",
+    "mitsume_v1_nano_mlx_int8_predictions": "results/runs/mitsume_v1_nano_mlx_int8/predictions.jsonl",
+    "mitsume_v1_nano_mlx_int8_run_manifest": "results/runs/mitsume_v1_nano_mlx_int8/run_manifest.json",
+    "sweet_zenz_v1_2_small_q8_predictions": "results/runs/sweet_zenz_v1_2_small_q8/predictions.jsonl",
+    "sweet_zenz_v1_2_small_q8_run_manifest": "results/runs/sweet_zenz_v1_2_small_q8/run_manifest.json",
+    "sweet_zenz_v1_2_xsmall_q8_predictions": "results/runs/sweet_zenz_v1_2_xsmall_q8/predictions.jsonl",
+    "sweet_zenz_v1_2_xsmall_q8_run_manifest": "results/runs/sweet_zenz_v1_2_xsmall_q8/run_manifest.json",
+    "daifuku_prototype_v1_ctx256_iq4_xs_predictions": "results/runs/daifuku_prototype_v1_ctx256_iq4_xs/predictions.jsonl",
+    "daifuku_prototype_v1_ctx256_iq4_xs_run_manifest": "results/runs/daifuku_prototype_v1_ctx256_iq4_xs/run_manifest.json"
   },
   "nagamochi_v1_stage1_bf16_predictions_sha256": "9d496201a0445a89fc5dd8660adcd7ed6e85bfde56a6f79d5ebd7a9df84d8c40",
   "nagamochi_v1_stage1_bf16_run_manifest_sha256": "8ae07e5f3cd14b00c39776b23e4e9da62891c43e74a0bea545879552015ead7b",
@@ -151,5 +161,15 @@
   "nagamochi_v1_stage2_q5_azkkc_predictions_sha256": "1c05283de59410b6a8479377eda1a902b0de398021c9c3e4d9e7862991a27f63",
   "nagamochi_v1_stage2_q5_azkkc_run_manifest_sha256": "435c0d8d09b911f17f9ce06bc1cda43f0193508eafee20e2f0a45dd339750990",
   "zenz_v3_5_xsmall_q8_predictions_sha256": "6c86fcb13feea6ce240614793f6fdb85ee767b1574fa19dbf8e58be5b039fb4b",
-  "zenz_v3_5_xsmall_q8_run_manifest_sha256": "b0b194d64d1de2c26aa4f60ec7d8525648837328334504c2b22b1f31ffc73963"
+  "zenz_v3_5_xsmall_q8_run_manifest_sha256": "b0b194d64d1de2c26aa4f60ec7d8525648837328334504c2b22b1f31ffc73963",
+  "mitsume_v1_nano_fp16_predictions_sha256": "9f115e523cae3967a9386677dbc8aaeb5ff2551d9cfc728ff451311ebd690071",
+  "mitsume_v1_nano_fp16_run_manifest_sha256": "e536abfd083e7d48b0fdef8d0012d548d6f928316de7063cec4c9b0a7069f721",
+  "mitsume_v1_nano_mlx_int8_predictions_sha256": "a187dd3ed7a42706452ad0bd4531c27fad4a29394c6f71f7176b987e01df7416",
+  "mitsume_v1_nano_mlx_int8_run_manifest_sha256": "b683a3514a946e6627cc8873eba6645850ad19224b498af971307fcd06414056",
+  "sweet_zenz_v1_2_small_q8_predictions_sha256": "77faff80f2492865dd135d611d18c2da3090dfaa1c639c5cf1f9aa097d0739b0",
+  "sweet_zenz_v1_2_small_q8_run_manifest_sha256": "66e9adcbafc6eea2a522a553f99457415836d1334e9af0c8e14059e9f11e9420",
+  "sweet_zenz_v1_2_xsmall_q8_predictions_sha256": "e0949231ff2fdd69a406af75d272bd600c870a59d03cd6bcaf9ca255c87edf91",
+  "sweet_zenz_v1_2_xsmall_q8_run_manifest_sha256": "6e4fcf7f6995c7e4c2c7b134c8fe44e57519843f30906f9c5ef372ca7f9ba352",
+  "daifuku_prototype_v1_ctx256_iq4_xs_predictions_sha256": "d9762f0c57b67131d425c995dbb2d75a61e7f3c8bda396e19941e4cba8aac1b4",
+  "daifuku_prototype_v1_ctx256_iq4_xs_run_manifest_sha256": "862263de066b152b7958a8423eea2fa123a1ec14cb211284c41e0b71eeb294fe"
 }

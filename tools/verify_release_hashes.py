@@ -57,8 +57,14 @@ for variant in ("stage1_q5", "stage1_q5_azkkc", "stage2_q5_azkkc"):
     model_id = f"nagamochi_v1_{variant}"
     ARTIFACTS[f"{model_id}_predictions_sha256"] = f"results/runs/{model_id}/predictions.jsonl"
     ARTIFACTS[f"{model_id}_run_manifest_sha256"] = f"results/runs/{model_id}/run_manifest.json"
-for variant in ("xsmall_fp16", "xsmall_mlx_int8", "small_fp16", "small_mlx_int8", "medium_fp16", "medium_mlx_int4"):
+for variant in (
+    "nano_fp16", "nano_mlx_int8", "xsmall_fp16", "xsmall_mlx_int8", "small_fp16", "small_mlx_int8", "medium_fp16", "medium_mlx_int4",
+):
     model_id = f"mitsume_v1_{variant}"
+    ARTIFACTS[f"{model_id}_predictions_sha256"] = f"results/runs/{model_id}/predictions.jsonl"
+    ARTIFACTS[f"{model_id}_run_manifest_sha256"] = f"results/runs/{model_id}/run_manifest.json"
+
+for model_id in ("sweet_zenz_v1_2_small_q8", "sweet_zenz_v1_2_xsmall_q8", "daifuku_prototype_v1_ctx256_iq4_xs"):
     ARTIFACTS[f"{model_id}_predictions_sha256"] = f"results/runs/{model_id}/predictions.jsonl"
     ARTIFACTS[f"{model_id}_run_manifest_sha256"] = f"results/runs/{model_id}/run_manifest.json"
 

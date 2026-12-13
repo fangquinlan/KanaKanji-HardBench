@@ -58,18 +58,25 @@ The [Swift runner](../tools/run_nagamochi_azkkc.swift) uses `withDefaultDictiona
 
 To reproduce the two combined runs and the control on an Apple Silicon Mac with Xcode and CMake, run `bash tools/run_nagamochi_azkkc.sh output` from the benchmark root. Score any of `output/stage1.jsonl`, `output/stage2.jsonl` or `output/dictionary.jsonl` with `python tools/evaluate.py FILE`.
 
+## Sweet-Zenz and Daifuku (2026-12-13)
+
+We tested the author-recommended [Sweet-Zenz v1.2 small](../results/runs/sweet_zenz_v1_2_small_q8/run_manifest.json) and [xsmall](../results/runs/sweet_zenz_v1_2_xsmall_q8/run_manifest.json) Q8_0 files and the [Daifuku prototype v1 ctx256 IQ4_XS](../results/runs/daifuku_prototype_v1_ctx256_iq4_xs/run_manifest.json) release. These are haruuuuu-1256 releases, listed separately from Miwa-Keita’s Zenz series.
+
+All three used llama.cpp b13098 on CPU, `v3-left` prompts, no BOS, greedy decoding and a 64-token limit. For Sweet-Zenz, `--override-kv tokenizer.ggml.pre=str:gpt-2` selects the GPT-2 splitting rule used by [azooKey for `gpt2-small-japanese-char`](https://github.com/azooKey/llama.cpp/blob/1d50055985c521dde0d784f042b8fbc5fcd6958e/src/llama-vocab.cpp#L341-L348). Daifuku used its embedded default. All 1,200 outputs reached EOS and matched the reverse-order replay exactly.
+
 ## Mitsume v1 protocol
 
-All six [Mitsume v1 releases](https://huggingface.co/collections/sizumita/mitsume-v1) ran through the same [upstream engine](https://github.com/sizumita/mitsume-engine/tree/9bbdb409ac4749560595121e464d598c6d1320fd). FP16 and MLX INT8/INT4 describe the distributed weights. The CPU runtime used its default Q8_0 setting and reported AVX2/FMA INT8 CharLM kernels for all six bundles. These are Windows CPU results, not Apple MLX runtime measurements.
+The six xsmall, small and medium [Mitsume v1 releases](https://huggingface.co/collections/sizumita/mitsume-v1) ran through the same [upstream engine](https://github.com/sizumita/mitsume-engine/tree/9bbdb409ac4749560595121e464d598c6d1320fd). FP16 and MLX INT8/INT4 describe the distributed weights. The CPU runtime used its default Q8_0 setting and reported AVX2/FMA INT8 CharLM kernels for all six bundles. The two nano releases used [engine f847fa3](https://github.com/sizumita/mitsume-engine/tree/f847fa3803407d878577154d9ae4358c5994a6ba) with the same Q8_0 setting and a forward-only CharLM. These are Windows CPU results, not Apple MLX runtime measurements.
 
 The [runner](../tools/run_mitsume.rs) clears the cache for each item and passes the original left context and the reading converted to hiragana to `GgmlRuntime::convert`. It requests five candidates, as in the upstream CLI, and records only the first, with no history or extra dictionaries. The separate `mitsume-ggml-eval` cross-check uses the same inputs plus `accepted_outputs` as `expected_output`; its Top-5 count in each run manifest is diagnostic only.
 
-Correct/MiB counts `model.safetensors` alone. Each bundle also ships the same Japanese lexicon (`lexicon.dict`, 150.31 MiB) and English word list (`english.dat`, 5.40 MiB). The manifests include the sizes and hashes of both files, the configuration and vocabulary, and the total size of the five runtime files.
+Correct/MiB counts `model.safetensors` alone. The bundled `lexicon.dict` and `english.dat` total 155.70 MiB for nano and 155.71 MiB for the larger models. The manifests include the sizes and hashes of both files, the configuration and vocabulary, and the total size of the five runtime files.
 
 To reproduce, build from the HardBench root, then run the download, inference and scoring commands in the chosen `results/runs/mitsume_v1_*/run_manifest.json`:
 
 ```bash
 git clone https://github.com/sizumita/mitsume-engine.git
+# For nano, replace the checkout revision below with f847fa3803407d878577154d9ae4358c5994a6ba.
 git -C mitsume-engine checkout 9bbdb409ac4749560595121e464d598c6d1320fd
 git -C mitsume-engine submodule update --init --recursive
 cp tools/run_mitsume.rs mitsume-engine/crates/mitsume-ggml/src/bin/
@@ -97,7 +104,7 @@ Path("afh-cli.json").write_text(json.dumps(items, ensure_ascii=False), encoding=
 
 ## Difficulty calibration and its limitation
 
-The added round was selected from a 542-item candidate pool with equal aggregate weight assigned to Zenz v3.2 small, Jinen v2 small, and Shion v4.4 FP32. No family-specific error string was used as a positive selection target. Nevertheless, those three systems are calibration references rather than a fully unseen holdout; the other 38 systems were not involved in item selection.
+The added round was selected from a 542-item candidate pool with equal aggregate weight assigned to Zenz v3.2 small, Jinen v2 small, and Shion v4.4 FP32. No family-specific error string was used as a positive selection target. Nevertheless, those three systems are calibration references rather than a fully unseen holdout; the other 43 systems were not involved in item selection.
 
 The provisional single-spelling key produced 32/100 for each reference system. Anonymous review of unmatched strings then added legitimate modern spellings to 42 items, repaired 19 underdetermined prompts, and replaced five residual edge cases. Every changed prompt was inferred again for all 24 systems, and every saved prediction was rescored against the same final key. Final added-round scores became 70/100 for Zenz v3.2 small, 68/100 for Jinen v2 small, and 60/100 for Shion v4.4 FP32. The increase is intentionally disclosed: much of the provisional apparent difficulty came from an overly narrow answer key rather than conversion ability.
 
@@ -130,7 +137,7 @@ The [per-item score details](../results/runs/openai_6_2_astra_low/score_details.
 
 ## Reproducibility and known limitations
 
-- The full public predictions and per-item score details for all 41 systems are included under `results/runs/`.
+- The full public predictions and per-item score details for all 46 systems are included under `results/runs/`.
 - Public answer keys make independent verification easy but also permit benchmark contamination; future serious comparisons should use a sealed holdout.
 - Exact-match benchmarks cannot capture every stylistic preference. The accepted-output audit reduces, but cannot eliminate, this limitation.
 - The benchmark emphasizes difficult disambiguation and orthography; it is not a frequency-weighted simulation of ordinary typing.

@@ -371,6 +371,61 @@
       "note": "Official HC4 GGUF evaluated with the azooKey llama.cpp fork, v3-left prompts and greedy decoding.",
       "model_size_bytes": 58415808,
       "model_size_source": "results/runs/zenz_v3_5_xsmall_q8/run_manifest.json"
+    },
+    {
+      "model_id": "mitsume_v1_nano_fp16",
+      "display_name": "Mitsume v1 nano (FP16)",
+      "family": "Mitsume",
+      "official": true,
+      "provenance_status": "official_upstream",
+      "source_url": "https://huggingface.co/sizumita/mitsume-v1-nano",
+      "note": "Upstream weights and bundled dictionaries, evaluated with mitsume-ggml on CPU (Q8_0). Size counts model.safetensors only.",
+      "model_size_bytes": 19763268,
+      "model_size_source": "results/runs/mitsume_v1_nano_fp16/run_manifest.json"
+    },
+    {
+      "model_id": "mitsume_v1_nano_mlx_int8",
+      "display_name": "Mitsume v1 nano (MLX INT8)",
+      "family": "Mitsume",
+      "official": true,
+      "provenance_status": "official_upstream",
+      "source_url": "https://huggingface.co/sizumita/mitsume-v1-nano-mlx",
+      "note": "Upstream weights and bundled dictionaries, evaluated with mitsume-ggml on CPU (Q8_0). Size counts model.safetensors only.",
+      "model_size_bytes": 13101472,
+      "model_size_source": "results/runs/mitsume_v1_nano_mlx_int8/run_manifest.json"
+    },
+    {
+      "model_id": "sweet_zenz_v1_2_small_q8",
+      "display_name": "Sweet-Zenz v1.2 small (Q8_0)",
+      "family": "Sweet-Zenz",
+      "official": true,
+      "provenance_status": "official_upstream",
+      "source_url": "https://huggingface.co/haruuuuu-1256/sweet-zenz-v1.2-small-gguf",
+      "note": "Author-released GGUF, greedy CPU decoding with llama.cpp b13098. GPT-2 pre-tokenizer alias applied at load time.",
+      "model_size_bytes": 98970144,
+      "model_size_source": "results/runs/sweet_zenz_v1_2_small_q8/run_manifest.json"
+    },
+    {
+      "model_id": "sweet_zenz_v1_2_xsmall_q8",
+      "display_name": "Sweet-Zenz v1.2 xsmall (Q8_0)",
+      "family": "Sweet-Zenz",
+      "official": true,
+      "provenance_status": "official_upstream",
+      "source_url": "https://huggingface.co/haruuuuu-1256/sweet-zenz-v1.2-xsmall-gguf",
+      "note": "Author-released GGUF, greedy CPU decoding with llama.cpp b13098. GPT-2 pre-tokenizer alias applied at load time.",
+      "model_size_bytes": 25775008,
+      "model_size_source": "results/runs/sweet_zenz_v1_2_xsmall_q8/run_manifest.json"
+    },
+    {
+      "model_id": "daifuku_prototype_v1_ctx256_iq4_xs",
+      "display_name": "Daifuku prototype v1 ctx256 (IQ4_XS)",
+      "family": "Daifuku",
+      "official": true,
+      "provenance_status": "official_upstream",
+      "source_url": "https://huggingface.co/haruuuuu-1256/daifuku-prototype-v1",
+      "note": "Author-released GGUF, greedy CPU decoding with llama.cpp b13098.",
+      "model_size_bytes": 46451392,
+      "model_size_source": "results/runs/daifuku_prototype_v1_ctx256_iq4_xs/run_manifest.json"
     }
   ]
 }

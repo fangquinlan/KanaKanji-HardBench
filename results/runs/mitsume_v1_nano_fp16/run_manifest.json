@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "run_date": "2026-12-13",
+  "benchmark": "AFH-400 v3.3",
+  "questions_sha256": "d1a16c3584ba5d5ddebd95f6f86070b59dcc51457983fe47445de92ef579ed48",
+  "answer_key_sha256": "ef313e41f3911b2f250b5c1051400739a6ca8c7e4d759169f63ad6cb8d6a1abc",
+  "model": {
+    "repo_id": "sizumita/mitsume-v1-nano",
+    "revision": "910ed6070e6a084003f5c1e97eaa3eaa4fb9cde7",
+    "published_lm_format": "FP16",
+    "filename": "model.safetensors",
+    "file_size": 19763268,
+    "sha256": "1033a6026f485999dbfff62eac9aed7956bcdbcb2ab6f8a6eace09eb7d6f9a79"
+  },
+  "additional_files": [
+    {
+      "filename": "lexicon.dict",
+      "file_size": 157607622,
+      "sha256": "546366cd669839b2df07a94c7fb31def4f218d68ed074d35292edbf5af444d0d"
+    },
+    {
+      "filename": "english.dat",
+      "file_size": 5660506,
+      "sha256": "53247a324f0baeb0da71999aabc991f364fc407209b1587fc9ab28263114e7e3"
+    },
+    {
+      "filename": "config.json",
+      "file_size": 5399,
+      "sha256": "4eb058ebef9c0089b3802c73b163e7cd06eeaf9b7590e7e19475766f7349f2ca"
+    },
+    {
+      "filename": "vocab.json",
+      "file_size": 51838,
+      "sha256": "14cc2904402d95ee037070133d0964663d34145d189dbc9997950d4d8c577bb7"
+    }
+  ],
+  "runtime_files_total_bytes": 183088633,
+  "runtime": {
+    "repository": "https://github.com/sizumita/mitsume-engine",
+    "commit": "f847fa3803407d878577154d9ae4358c5994a6ba",
+    "ggml_commit": "4b326040f9303c302abf1ab9703261be2286b167",
+    "os": "Windows x86-64",
+    "hardware": "AMD Ryzen 5 4600H",
+    "device": "cpu",
+    "threads": 4,
+    "lm_quant": "Q8_0",
+    "backend": "pruner(ggml-cpu(4t)+direct(avx2)) | lm.shared(bidir=false, direct-cpu(avx2-fma,int8))"
+  },
+  "inference": {
+    "runner": "tools/run_mitsume.rs",
+    "runner_sha256": "e0b70e0abf511465268b67dd90e6960a0fca3fd691702667dc2ddbb0f12dd6b1",
+    "context": "Unmodified context_text",
+    "reading": "Katakana to hiragana; preserve prolonged sound marks",
+    "clear_cache_per_item": true,
+    "extra_dictionaries": [],
+    "candidate_pool": 5,
+    "decoding": "First candidate from GgmlRuntime::convert"
+  },
+  "replay": [
+    "hf download sizumita/mitsume-v1-nano --revision 910ed6070e6a084003f5c1e97eaa3eaa4fb9cde7 --local-dir mitsume-v1-nano",
+    "mitsume-engine/target/release/run_mitsume mitsume-v1-nano data/questions.jsonl results/runs/mitsume_v1_nano_fp16/predictions.jsonl",
+    "python tools/evaluate.py results/runs/mitsume_v1_nano_fp16/predictions.jsonl --result results/runs/mitsume_v1_nano_fp16/score.json --details results/runs/mitsume_v1_nano_fp16/score_details.jsonl"
+  ],
+  "result": {
+    "exact": 164,
+    "items": 400,
+    "accuracy": 0.41,
+    "base_300_exact": 93,
+    "added_100_exact": 71,
+    "micro_cer": 0.3996554694229113,
+    "predictions_sha256": "9f115e523cae3967a9386677dbc8aaeb5ff2551d9cfc728ff451311ebd690071"
+  },
+  "upstream_cli_cross_check": {
+    "command": "mitsume-engine/target/release/mitsume-ggml-eval --resources mitsume-v1-nano --ajimee afh-cli.json --device cpu --threads 4 --quant q8_0 --pool 5",
+    "items": 400,
+    "top_1_exact": 164,
+    "top_5_exact": 321,
+    "dag_oracle_exact": 364
+  }
+}

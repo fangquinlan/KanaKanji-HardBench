@@ -186,7 +186,7 @@ def main() -> None:
         "Scoring: NFC-normalized exact Top-1 match against every accepted output. Ties are ordered by micro-CER.",
         "",
         "**Correct/MiB** divides the AFH-400 correct count by the published weight file size in MiB (1,048,576 bytes). Larger values indicate more correct answers per MiB. File sources are listed in [`models.json`](models.json).",
-        "The ratio excludes the default dictionary for [Nagamochi + azooKey](../methodology/METHODOLOGY.md#nagamochi-with-azookey) (30.78 MiB) and the bundled dictionaries for [Mitsume](../methodology/METHODOLOGY.md#mitsume-v1-protocol) (155.71 MiB). Mitsume labels describe the published weights.",
+        "The ratio excludes the default dictionary for [Nagamochi + azooKey](../methodology/METHODOLOGY.md#nagamochi-with-azookey) (30.78 MiB) and the bundled dictionaries for [Mitsume](../methodology/METHODOLOGY.md#mitsume-v1-protocol) (155.70–155.71 MiB). Mitsume labels describe the published weights.",
         "",
         f"## Official systems ({len(official)})",
         "",

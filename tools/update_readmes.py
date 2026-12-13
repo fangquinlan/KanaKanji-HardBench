@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LOCALES = {
     "README.md": {
         "header": "| Rank | Model | Provenance | AFH-400 | Added 100 | Prior 300 | Correct/MiB |\n|---:|---|---|---:|---:|---:|---:|",
-        "efficiency_note": "**Correct/MiB** divides the AFH-400 correct count by the published weight file size in MiB (1,048,576 bytes). Higher is better. This excludes the default dictionary for [Nagamochi + azooKey](methodology/METHODOLOGY.md#nagamochi-with-azookey) (30.78 MiB) and the bundled dictionaries for [Mitsume](methodology/METHODOLOGY.md#mitsume-v1-protocol) (155.71 MiB). Mitsume labels describe the published weights.",
+        "efficiency_note": "**Correct/MiB** divides the AFH-400 correct count by the published weight file size in MiB (1,048,576 bytes). Higher is better. This excludes the default dictionary for [Nagamochi + azooKey](methodology/METHODOLOGY.md#nagamochi-with-azookey) (30.78 MiB) and the bundled dictionaries for [Mitsume](methodology/METHODOLOGY.md#mitsume-v1-protocol) (155.70–155.71 MiB). Mitsume labels describe the published weights.",
         "astra_note": f"{ASTRA_SCORE_NOTE} [Item review](methodology/METHODOLOGY.md#hosted-model-reference).",
         "official_heading": "### Official systems ({official_count})",
         "all_summary": "Show all {count} systems, including unofficial / experimental entries",
@@ -30,7 +30,7 @@ LOCALES = {
     },
     "README.zh-CN.md": {
         "header": "| 排名 | 模型 | 来源 | AFH-400 | 新增100题 | 原300题 | 正确题数/MiB |\n|---:|---|---|---:|---:|---:|---:|",
-        "efficiency_note": "**正确题数/MiB** 为 AFH-400 答对题数除以发布的权重文件体积（1 MiB = 1,048,576 字节），越高越好。计算时不计入 [Nagamochi + azooKey](methodology/METHODOLOGY.md#nagamochi-with-azookey) 的默认词典（30.78 MiB）和 [Mitsume](methodology/METHODOLOGY.md#mitsume-v1-protocol) 随附的词典（155.71 MiB）。Mitsume 标注的是权重发布格式。",
+        "efficiency_note": "**正确题数/MiB** 为 AFH-400 答对题数除以发布的权重文件体积（1 MiB = 1,048,576 字节），越高越好。计算时不计入 [Nagamochi + azooKey](methodology/METHODOLOGY.md#nagamochi-with-azookey) 的默认词典（30.78 MiB）和 [Mitsume](methodology/METHODOLOGY.md#mitsume-v1-protocol) 随附的词典（155.70–155.71 MiB）。Mitsume 标注的是权重发布格式。",
         "astra_note": "‡ Astra 在新增 100 题中拿到满分。复核其余 10 道失分题时，发现 3 题给出了合理的同音答案，2 题既有题面歧义又多写了解释，3 题选中了金标词但把解释一并写入答案，另有 2 题确实转错了词。[逐题复核](methodology/METHODOLOGY.md#hosted-model-reference)",
         "official_heading": "### 官方模型（{official_count}）",
         "all_summary": "展开全部 {count} 个系统（含非官方/实验性模型）",
@@ -43,7 +43,7 @@ LOCALES = {
     },
     "README.ja.md": {
         "header": "| 順位 | モデル | 出所 | AFH-400 | 追加100問 | 従来300問 | 正答数/MiB |\n|---:|---|---|---:|---:|---:|---:|",
-        "efficiency_note": "**正答数/MiB** は、AFH-400 の正答数を公開された重みファイルのサイズ（1 MiB = 1,048,576 バイト）で割った値で、高いほど効率的です。[Nagamochi + azooKey](methodology/METHODOLOGY.md#nagamochi-with-azookey) の標準辞書（30.78 MiB）と [Mitsume](methodology/METHODOLOGY.md#mitsume-v1-protocol) の同梱辞書（155.71 MiB）は含めません。Mitsume の表記は配布時の重み形式を示します。",
+        "efficiency_note": "**正答数/MiB** は、AFH-400 の正答数を公開された重みファイルのサイズ（1 MiB = 1,048,576 バイト）で割った値で、高いほど効率的です。[Nagamochi + azooKey](methodology/METHODOLOGY.md#nagamochi-with-azookey) の標準辞書（30.78 MiB）と [Mitsume](methodology/METHODOLOGY.md#mitsume-v1-protocol) の同梱辞書（155.70–155.71 MiB）は含めません。Mitsume の表記は配布時の重み形式を示します。",
         "astra_note": "‡ Astra は追加 100 問で満点でした。失点した 10 問を見直すと、文脈に合う別解が 3 問、文脈の曖昧さと説明文の混入が重なったものが 2 問、正解に説明を添えたものが 3 問、変換自体を誤ったものが 2 問でした。[項目別の確認結果](methodology/METHODOLOGY.md#hosted-model-reference)",
         "official_heading": "### 公式システム（{official_count}）",
         "all_summary": "全 {count} システム（非公式・実験版を含む）を表示",

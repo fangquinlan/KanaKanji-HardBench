@@ -102,9 +102,15 @@ for q, a in zip(rows("data/questions.jsonl"), rows("data/answer_key.jsonl"), str
 Path("afh-cli.json").write_text(json.dumps(items, ensure_ascii=False), encoding="utf-8")
 ```
 
+## Genmai 90M v2.0.0
+
+We ran the [standalone Python converter](https://huggingface.co/subdiox/genmai-90M/tree/v2.0.0) on CPU with its pinned [Genmai dictionary](https://huggingface.co/datasets/subdiox/genmai-dictionary/tree/c6dbdeef4d92af192362099a9dda463a1c85324c). The converter reads `context_text` and `input` from `data/questions.jsonl`. All readings fit its 19-character limit. A single model ranks up to 32 dictionary candidates and rescores up to six finalists. The scorer receives only the first choice. This result describes the Python converter, not the desktop IME.
+
+The run scored **333/400 (83.25%)** on Fair Exact (241/300 original, 92/100 added), **313/400 (78.25%)** on Canonical Exact and **10.53%** micro-CER. The [maintainer](https://github.com/fangquinlan/KanaKanji-HardBench/issues/1) reports repeated evaluations on HardBench during development. This is an independent reproduction on a public benchmark, not an unseen holdout. Correct/MiB counts the entire 453.29 MiB `model.safetensors` file, including fixed lookup keys, and excludes the 34.23 MiB dictionary ZIP. See the [run manifest](../results/runs/genmai_90m_v2_0_0/run_manifest.json) for file hashes and PowerShell replay commands.
+
 ## Difficulty calibration and its limitation
 
-The added round was selected from a 542-item candidate pool with equal aggregate weight assigned to Zenz v3.2 small, Jinen v2 small, and Shion v4.4 FP32. No family-specific error string was used as a positive selection target. Nevertheless, those three systems are calibration references rather than a fully unseen holdout; the other 43 systems were not involved in item selection.
+The added round was selected from a 542-item candidate pool with equal aggregate weight assigned to Zenz v3.2 small, Jinen v2 small, and Shion v4.4 FP32. No family-specific error string was used as a positive selection target. Nevertheless, those three systems are calibration references rather than a fully unseen holdout; the other 44 systems were not involved in item selection.
 
 The provisional single-spelling key produced 32/100 for each reference system. Anonymous review of unmatched strings then added legitimate modern spellings to 42 items, repaired 19 underdetermined prompts, and replaced five residual edge cases. Every changed prompt was inferred again for all 24 systems, and every saved prediction was rescored against the same final key. Final added-round scores became 70/100 for Zenz v3.2 small, 68/100 for Jinen v2 small, and 60/100 for Shion v4.4 FP32. The increase is intentionally disclosed: much of the provisional apparent difficulty came from an overly narrow answer key rather than conversion ability.
 
@@ -137,7 +143,7 @@ The [per-item score details](../results/runs/openai_6_2_astra_low/score_details.
 
 ## Reproducibility and known limitations
 
-- The full public predictions and per-item score details for all 46 systems are included under `results/runs/`.
+- The full public predictions and per-item score details for all 47 systems are included under `results/runs/`.
 - Public answer keys make independent verification easy but also permit benchmark contamination; future serious comparisons should use a sealed holdout.
 - Exact-match benchmarks cannot capture every stylistic preference. The accepted-output audit reduces, but cannot eliminate, this limitation.
 - The benchmark emphasizes difficult disambiguation and orthography; it is not a frequency-weighted simulation of ordinary typing.

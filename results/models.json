@@ -426,6 +426,17 @@
       "note": "Author-released GGUF, greedy CPU decoding with llama.cpp b13098.",
       "model_size_bytes": 46451392,
       "model_size_source": "results/runs/daifuku_prototype_v1_ctx256_iq4_xs/run_manifest.json"
+    },
+    {
+      "model_id": "genmai_90m_v2_0_0",
+      "display_name": "Genmai 90M v2.0.0 (Python)",
+      "family": "Genmai",
+      "official": true,
+      "provenance_status": "official_upstream",
+      "source_url": "https://huggingface.co/subdiox/genmai-90M/tree/v2.0.0",
+      "note": "Independent run of the standalone Python converter with the Genmai dictionary.",
+      "model_size_bytes": 475310832,
+      "model_size_source": "results/runs/genmai_90m_v2_0_0/run_manifest.json"
     }
   ]
 }

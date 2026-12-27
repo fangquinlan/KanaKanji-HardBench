@@ -24,7 +24,7 @@ KanaKanji HardBench は、日本語のかな漢字変換モデルおよびデス
 | 順位 | モデル | 出所 | AFH-400 | 追加100問 | 従来300問 | 正答数/MiB |
 |---:|---|---|---:|---:|---:|---:|
 | 1 | [OpenAI 6.2 Astra (Low)](https://developers.openai.com/api/docs/models) | 公式サービス・ユーザー提供結果 | **390/400 (97.50%)** ‡ | 100 | 290 | — |
-| 2 | [Genmai 90M v2.0.0 (Python)](https://huggingface.co/subdiox/genmai-90M/tree/v2.0.0) | 公式上流版 | **333/400 (83.25%)** | 92 | 241 | 0.73 (453.29 MiB) |
+| 2 | [Genmai 90M v2.1.2 (Core ML INT8)](https://huggingface.co/subdiox/genmai-90M/tree/v2.1.2-coreml) | 公式上流版 | **333/400 (83.25%)** | 93 | 240 | 3.42 (97.41 MiB) |
 | 3 | [Mitsume v1 medium (FP16)](https://huggingface.co/sizumita/mitsume-v1-medium) | 公式上流版 | **280/400 (70.00%)** | 85 | 195 | 0.66 (422.46 MiB) |
 | 4 | [Mitsume v1 medium (MLX INT4)](https://huggingface.co/sizumita/mitsume-v1-medium-mlx) | 公式上流版 | **265/400 (66.25%)** | 83 | 182 | 1.40 (189.60 MiB) |
 | 5 | [Nagamochi v1 Stage 2 (Q5_K_M) + azooKey](https://huggingface.co/Miwa-Keita/nagamochi-v1-stage2-gguf) | 公式上流版 | **235/400 (58.75%)** | 79 | 156 | 3.11 (75.67 MiB) |
@@ -56,7 +56,7 @@ KanaKanji HardBench は、日本語のかな漢字変換モデルおよびデス
 
 ‡ Astra は追加 100 問で満点でした。失点した 10 問を見直すと、文脈に合う別解が 3 問、文脈の曖昧さと説明文の混入が重なったものが 2 問、正解に説明を添えたものが 3 問、変換自体を誤ったものが 2 問でした。[項目別の確認結果](methodology/METHODOLOGY.md#hosted-model-reference)
 
-**正答数/MiB** は、AFH-400 の正答数を公開された重みファイルのサイズ（1 MiB = 1,048,576 バイト）で割った値で、高いほど効率的です。[Nagamochi + azooKey](methodology/METHODOLOGY.md#nagamochi-with-azookey) の標準辞書（30.78 MiB）、[Genmai](methodology/METHODOLOGY.md#genmai-90m-v200) の辞書 ZIP（34.23 MiB）、[Mitsume](methodology/METHODOLOGY.md#mitsume-v1-protocol) の同梱辞書（155.70–155.71 MiB）は含めません。Mitsume の表記は配布時の重み形式を示します。
+**正答数/MiB** は、AFH-400 の正答数を公開された重みファイルのサイズ（1 MiB = 1,048,576 バイト）で割った値で、高いほど効率的です。[Nagamochi + azooKey](methodology/METHODOLOGY.md#nagamochi-with-azookey) の標準辞書（30.78 MiB）、[Genmai](methodology/METHODOLOGY.md#genmai-90m-v212-core-ml-int8) の辞書（38.41 MiB）、[Mitsume](methodology/METHODOLOGY.md#mitsume-v1-protocol) の同梱辞書（155.70–155.71 MiB）は含めません。Mitsume の表記は配布時の重み形式を示します。
 
 <details>
 <summary>全 47 システム（非公式・実験版を含む）を表示</summary>
@@ -64,7 +64,7 @@ KanaKanji HardBench は、日本語のかな漢字変換モデルおよびデス
 | 順位 | モデル | 出所 | AFH-400 | 追加100問 | 従来300問 | 正答数/MiB |
 |---:|---|---|---:|---:|---:|---:|
 | 1 | [OpenAI 6.2 Astra (Low)](https://developers.openai.com/api/docs/models) | 公式サービス・ユーザー提供結果 | **390/400 (97.50%)** ‡ | 100 | 290 | — |
-| 2 | [Genmai 90M v2.0.0 (Python)](https://huggingface.co/subdiox/genmai-90M/tree/v2.0.0) | 公式上流版 | **333/400 (83.25%)** | 92 | 241 | 0.73 (453.29 MiB) |
+| 2 | [Genmai 90M v2.1.2 (Core ML INT8)](https://huggingface.co/subdiox/genmai-90M/tree/v2.1.2-coreml) | 公式上流版 | **333/400 (83.25%)** | 93 | 240 | 3.42 (97.41 MiB) |
 | 3 | [Mitsume v1 medium (FP16)](https://huggingface.co/sizumita/mitsume-v1-medium) | 公式上流版 | **280/400 (70.00%)** | 85 | 195 | 0.66 (422.46 MiB) |
 | 4 | [Mitsume v1 medium (MLX INT4)](https://huggingface.co/sizumita/mitsume-v1-medium-mlx) | 公式上流版 | **265/400 (66.25%)** | 83 | 182 | 1.40 (189.60 MiB) |
 | 5 | [Nagamochi v1 Stage 2 (Q5_K_M) + azooKey](https://huggingface.co/Miwa-Keita/nagamochi-v1-stage2-gguf) | 公式上流版 | **235/400 (58.75%)** | 79 | 156 | 3.11 (75.67 MiB) |

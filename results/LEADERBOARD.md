@@ -5,14 +5,14 @@
 Scoring: NFC-normalized exact Top-1 match against every accepted output. Ties are ordered by micro-CER.
 
 **Correct/MiB** divides the AFH-400 correct count by the published weight file size in MiB (1,048,576 bytes). Larger values indicate more correct answers per MiB. File sources are listed in [`models.json`](models.json).
-The ratio excludes the default dictionary for [Nagamochi + azooKey](../methodology/METHODOLOGY.md#nagamochi-with-azookey) (30.78 MiB), the [Genmai](../methodology/METHODOLOGY.md#genmai-90m-v200) dictionary ZIP (34.23 MiB), and the bundled dictionaries for [Mitsume](../methodology/METHODOLOGY.md#mitsume-v1-protocol) (155.70–155.71 MiB). Mitsume labels describe the published weights.
+The ratio excludes the default dictionary for [Nagamochi + azooKey](../methodology/METHODOLOGY.md#nagamochi-with-azookey) (30.78 MiB), the [Genmai](../methodology/METHODOLOGY.md#genmai-90m-v212-core-ml-int8) dictionary (38.41 MiB), and the bundled dictionaries for [Mitsume](../methodology/METHODOLOGY.md#mitsume-v1-protocol) (155.70–155.71 MiB). Mitsume labels describe the published weights.
 
 ## Official systems (30)
 
 | Rank | Model | Family | Provenance | AFH-400 | Added 100 | Prior 300 | Correct/MiB |
 |---:|---|---|---|---:|---:|---:|---:|
 | 1 | [OpenAI 6.2 Astra (Low)](https://developers.openai.com/api/docs/models) | OpenAI | Official service · user-supplied run | 390/400 (97.50%) ‡ | 100/100 | 290/300 | — |
-| 2 | [Genmai 90M v2.0.0 (Python)](https://huggingface.co/subdiox/genmai-90M/tree/v2.0.0) | Genmai | Official upstream | 333/400 (83.25%) | 92/100 | 241/300 | 0.73 (453.29 MiB) |
+| 2 | [Genmai 90M v2.1.2 (Core ML INT8)](https://huggingface.co/subdiox/genmai-90M/tree/v2.1.2-coreml) | Genmai | Official upstream | 333/400 (83.25%) | 93/100 | 240/300 | 3.42 (97.41 MiB) |
 | 3 | [Mitsume v1 medium (FP16)](https://huggingface.co/sizumita/mitsume-v1-medium) | Mitsume | Official upstream | 280/400 (70.00%) | 85/100 | 195/300 | 0.66 (422.46 MiB) |
 | 4 | [Mitsume v1 medium (MLX INT4)](https://huggingface.co/sizumita/mitsume-v1-medium-mlx) | Mitsume | Official upstream | 265/400 (66.25%) | 83/100 | 182/300 | 1.40 (189.60 MiB) |
 | 5 | [Nagamochi v1 Stage 2 (Q5_K_M) + azooKey](https://huggingface.co/Miwa-Keita/nagamochi-v1-stage2-gguf) | Nagamochi | Official upstream | 235/400 (58.75%) | 79/100 | 156/300 | 3.11 (75.67 MiB) |
@@ -50,7 +50,7 @@ The ratio excludes the default dictionary for [Nagamochi + azooKey](../methodolo
 | Rank | Model | Family | Provenance | AFH-400 | Added 100 | Prior 300 | Correct/MiB |
 |---:|---|---|---|---:|---:|---:|---:|
 | 1 | [OpenAI 6.2 Astra (Low)](https://developers.openai.com/api/docs/models) | OpenAI | Official service · user-supplied run | 390/400 (97.50%) ‡ | 100/100 | 290/300 | — |
-| 2 | [Genmai 90M v2.0.0 (Python)](https://huggingface.co/subdiox/genmai-90M/tree/v2.0.0) | Genmai | Official upstream | 333/400 (83.25%) | 92/100 | 241/300 | 0.73 (453.29 MiB) |
+| 2 | [Genmai 90M v2.1.2 (Core ML INT8)](https://huggingface.co/subdiox/genmai-90M/tree/v2.1.2-coreml) | Genmai | Official upstream | 333/400 (83.25%) | 93/100 | 240/300 | 3.42 (97.41 MiB) |
 | 3 | [Mitsume v1 medium (FP16)](https://huggingface.co/sizumita/mitsume-v1-medium) | Mitsume | Official upstream | 280/400 (70.00%) | 85/100 | 195/300 | 0.66 (422.46 MiB) |
 | 4 | [Mitsume v1 medium (MLX INT4)](https://huggingface.co/sizumita/mitsume-v1-medium-mlx) | Mitsume | Official upstream | 265/400 (66.25%) | 83/100 | 182/300 | 1.40 (189.60 MiB) |
 | 5 | [Nagamochi v1 Stage 2 (Q5_K_M) + azooKey](https://huggingface.co/Miwa-Keita/nagamochi-v1-stage2-gguf) | Nagamochi | Official upstream | 235/400 (58.75%) | 79/100 | 156/300 | 3.11 (75.67 MiB) |

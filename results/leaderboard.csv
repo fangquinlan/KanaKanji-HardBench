@@ -1,6 +1,6 @@
 rank,model_id,display_name,family,official,provenance_status,source_url,exact_400,accuracy_400,round2_exact_100,base_exact_300,micro_cer,calibrator,model_size_bytes,correct_per_mib
 1,openai_6_2_astra_low,OpenAI 6.2 Astra (Low),OpenAI,True,official_service_user_submission,https://developers.openai.com/api/docs/models,390,0.975,100,290,0.04381443298969072,False,,
-2,genmai_90m_v2_0_0,Genmai 90M v2.0.0 (Python),Genmai,True,official_upstream,https://huggingface.co/subdiox/genmai-90M/tree/v2.0.0,333,0.8325,92,241,0.10526315789473684,False,475310832,0.7346262371735723
+2,genmai_90m_v2_1_2_coreml_int8,Genmai 90M v2.1.2 (Core ML INT8),Genmai,True,official_upstream,https://huggingface.co/subdiox/genmai-90M/tree/v2.1.2-coreml,333,0.8325,93,240,0.10698878343399482,False,102143834,3.4184717209655555
 3,mitsume_v1_medium_fp16,Mitsume v1 medium (FP16),Mitsume,True,official_upstream,https://huggingface.co/sizumita/mitsume-v1-medium,280,0.7,85,195,0.19879518072289157,False,442977872,0.6627899463113589
 4,mitsume_v1_medium_mlx_int4,Mitsume v1 medium (MLX INT4),Mitsume,True,official_upstream,https://huggingface.co/sizumita/mitsume-v1-medium-mlx,265,0.6625,83,182,0.2185089974293059,False,198809808,1.3976807421895403
 5,nagamochi_v1_stage2_q5_azkkc,Nagamochi v1 Stage 2 (Q5_K_M) + azooKey,Nagamochi,True,official_upstream,https://huggingface.co/Miwa-Keita/nagamochi-v1-stage2-gguf,235,0.5875,79,156,0.2797262617621899,False,79340960,3.1057773941731988

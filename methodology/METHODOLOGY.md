@@ -102,11 +102,21 @@ for q, a in zip(rows("data/questions.jsonl"), rows("data/answer_key.jsonl"), str
 Path("afh-cli.json").write_text(json.dumps(items, ensure_ascii=False), encoding="utf-8")
 ```
 
-## Genmai 90M v2.0.0
+## Genmai 90M v2.1.2 Core ML INT8
+
+The [Apple Silicon runner](../tools/run_genmai_coreml.sh) builds `genmai-coreml` from [Genmai IME v2.0.0](https://github.com/subdiox/genmai-ime/tree/b39302c9770290839a3dcfc77bb3237f4f62e4fa) and installs the [v2.1.2 Core ML INT8 release](https://huggingface.co/subdiox/genmai-90M/tree/v2.1.2-coreml) from a pinned archive. The standalone Swift converter combines candidate ranking with a dictionary-constrained sentence decoder. Only the reading and left context enter conversion. The upstream progress counter receives empty answer lists; `tools/evaluate.py` scores the saved first choices separately against the real key.
+
+Correct/MiB counts the three published weight files (`bank.bin`, `small.safetensors`, `lex.safetensors`) once, before installation: **102,143,834 bytes (97.41 MiB)**. The separate `relwords.bin` and `vocab.bin` tables bring the total to 97.65 MiB. The 93.93 MiB download ZIP and 172.06 MiB of installed weights are alternative representations, not additional weights. The [v1.0.0 dictionary](https://huggingface.co/datasets/subdiox/genmai-dictionary/tree/v1.0.0) adds 38.41 MiB. See the [run manifest](../results/runs/genmai_90m_v2_1_2_coreml_int8/run_manifest.json) for hashes and replay commands.
+
+The [Apple M1 virtual runner](https://github.com/fangquinlan/KanaKanji-HardBench/actions/runs/52059858737) scored **333/400 (83.25%)**: 240/300 original and 93/100 added, with 312/400 canonical matches and 10.70% micro-CER. Reversing the order reproduced all 400 predictions. The [author’s M4 Pro run](https://github.com/fangquinlan/KanaKanji-HardBench/issues/2) reported 240/300 and 94/100. The leaderboard uses our run. The author reports repeated use of HardBench during development.
+
+Compared with the archived Python converter, 373 predictions were identical, eight items became correct and eight became incorrect. The total stayed the same while the published weights shrank by 78.5%. Both the converter and the model changed, so this comparison does not isolate quantization.
+
+### Archived Genmai 90M v2.0.0 (Python)
 
 We ran the [standalone Python converter](https://huggingface.co/subdiox/genmai-90M/tree/v2.0.0) on CPU with its pinned [Genmai dictionary](https://huggingface.co/datasets/subdiox/genmai-dictionary/tree/c6dbdeef4d92af192362099a9dda463a1c85324c). The converter reads `context_text` and `input` from `data/questions.jsonl`. All readings fit its 19-character limit. A single model ranks up to 32 dictionary candidates and rescores up to six finalists. The scorer receives only the first choice. This result describes the Python converter, not the desktop IME.
 
-The run scored **333/400 (83.25%)** on Fair Exact (241/300 original, 92/100 added), **313/400 (78.25%)** on Canonical Exact and **10.53%** micro-CER. The [maintainer](https://github.com/fangquinlan/KanaKanji-HardBench/issues/1) reports repeated evaluations on HardBench during development. This is an independent reproduction on a public benchmark, not an unseen holdout. Correct/MiB counts the entire 453.29 MiB `model.safetensors` file, including fixed lookup keys, and excludes the 34.23 MiB dictionary ZIP. See the [run manifest](../results/runs/genmai_90m_v2_0_0/run_manifest.json) for file hashes and PowerShell replay commands.
+The run scored **333/400 (83.25%)** on Fair Exact (241/300 original, 92/100 added), **313/400 (78.25%)** on Canonical Exact and **10.53%** micro-CER. Correct/MiB counts the entire 453.29 MiB `model.safetensors` file, including fixed lookup keys, and excludes the 34.23 MiB dictionary ZIP. See the [run manifest](../results/archive/genmai_90m_v2_0_0/run_manifest.json) for original hashes and PowerShell commands. The archived run is excluded from current rankings and aggregate statistics.
 
 ## Difficulty calibration and its limitation
 

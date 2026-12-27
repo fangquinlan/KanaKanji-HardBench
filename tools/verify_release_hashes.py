@@ -50,8 +50,11 @@ ARTIFACTS = {
     "zenz_v3_2_small_bf16_run_manifest_sha256": "results/runs/zenz_v3_2_small_bf16/run_manifest.json",
     "zenz_v3_2_xsmall_bf16_predictions_sha256": "results/runs/zenz_v3_2_xsmall_bf16/predictions.jsonl",
     "zenz_v3_2_xsmall_bf16_run_manifest_sha256": "results/runs/zenz_v3_2_xsmall_bf16/run_manifest.json",
-    "genmai_90m_v2_0_0_predictions_sha256": "results/runs/genmai_90m_v2_0_0/predictions.jsonl",
-    "genmai_90m_v2_0_0_run_manifest_sha256": "results/runs/genmai_90m_v2_0_0/run_manifest.json",
+    "genmai_coreml_runner_sha256": "tools/run_genmai_coreml.sh",
+    "genmai_90m_v2_1_2_coreml_int8_predictions_sha256": "results/runs/genmai_90m_v2_1_2_coreml_int8/predictions.jsonl",
+    "genmai_90m_v2_1_2_coreml_int8_run_manifest_sha256": "results/runs/genmai_90m_v2_1_2_coreml_int8/run_manifest.json",
+    "genmai_90m_v2_0_0_predictions_sha256": "results/archive/genmai_90m_v2_0_0/predictions.jsonl",
+    "genmai_90m_v2_0_0_run_manifest_sha256": "results/archive/genmai_90m_v2_0_0/run_manifest.json",
     "zenz_v3_5_xsmall_q8_predictions_sha256": "results/runs/zenz_v3_5_xsmall_q8/predictions.jsonl",
     "zenz_v3_5_xsmall_q8_run_manifest_sha256": "results/runs/zenz_v3_5_xsmall_q8/run_manifest.json",
 }

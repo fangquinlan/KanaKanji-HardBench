@@ -109,7 +109,10 @@ def main() -> None:
     run_dirs = sorted(path for path in run_root.iterdir() if path.is_dir())
     if len(run_dirs) != expected_systems or {path.name for path in run_dirs} != set(score_map):
         raise RuntimeError("run directory inventory mismatch")
-    for run_dir in run_dirs:
+    # Superseded runs remain verifiable but do not contribute to current rankings.
+    archive_root = ROOT / "results" / "archive"
+    archived = sorted(path for path in archive_root.iterdir() if path.is_dir())
+    for run_dir in run_dirs + archived:
         predictions = read_jsonl(run_dir / "predictions.jsonl")
         details = read_jsonl(run_dir / "score_details.jsonl")
         score = json.loads((run_dir / "score.json").read_text(encoding="utf-8"))
@@ -119,7 +122,13 @@ def main() -> None:
             unicodedata.normalize("NFC", row["prediction"]) in answer_map[row["id"]]
             for row in predictions
         )
-        if exact != score["fair_exact"] or exact != score_map[run_dir.name]:
+        if run_dir.parent == archive_root:
+            if run_dir.name in score_map:
+                raise RuntimeError(f"{run_dir.name}: archived run is still ranked")
+            expected_exact = json.loads((run_dir / "run_manifest.json").read_text(encoding="utf-8"))["result"]["fair_exact"]
+        else:
+            expected_exact = score_map[run_dir.name]
+        if exact != score["fair_exact"] or exact != expected_exact:
             raise RuntimeError(f"{run_dir.name}: score mismatch")
 
     for model_id, meta in models.items():

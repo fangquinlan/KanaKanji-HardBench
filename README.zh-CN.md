@@ -24,7 +24,7 @@ KanaKanji HardBench 是面向日语假名汉字转换模型和桌面输入法的
 | 排名 | 模型 | 来源 | AFH-400 | 新增100题 | 原300题 | 正确题数/MiB |
 |---:|---|---|---:|---:|---:|---:|
 | 1 | [OpenAI 6.2 Astra (Low)](https://developers.openai.com/api/docs/models) | 官方服务·用户提交结果 | **390/400 (97.50%)** ‡ | 100 | 290 | — |
-| 2 | [Genmai 90M v2.0.0 (Python)](https://huggingface.co/subdiox/genmai-90M/tree/v2.0.0) | 上游官方 | **333/400 (83.25%)** | 92 | 241 | 0.73 (453.29 MiB) |
+| 2 | [Genmai 90M v2.1.2 (Core ML INT8)](https://huggingface.co/subdiox/genmai-90M/tree/v2.1.2-coreml) | 上游官方 | **333/400 (83.25%)** | 93 | 240 | 3.42 (97.41 MiB) |
 | 3 | [Mitsume v1 medium (FP16)](https://huggingface.co/sizumita/mitsume-v1-medium) | 上游官方 | **280/400 (70.00%)** | 85 | 195 | 0.66 (422.46 MiB) |
 | 4 | [Mitsume v1 medium (MLX INT4)](https://huggingface.co/sizumita/mitsume-v1-medium-mlx) | 上游官方 | **265/400 (66.25%)** | 83 | 182 | 1.40 (189.60 MiB) |
 | 5 | [Nagamochi v1 Stage 2 (Q5_K_M) + azooKey](https://huggingface.co/Miwa-Keita/nagamochi-v1-stage2-gguf) | 上游官方 | **235/400 (58.75%)** | 79 | 156 | 3.11 (75.67 MiB) |
@@ -56,7 +56,7 @@ KanaKanji HardBench 是面向日语假名汉字转换模型和桌面输入法的
 
 ‡ Astra 在新增 100 题中拿到满分。复核其余 10 道失分题时，发现 3 题给出了合理的同音答案，2 题既有题面歧义又多写了解释，3 题选中了金标词但把解释一并写入答案，另有 2 题确实转错了词。[逐题复核](methodology/METHODOLOGY.md#hosted-model-reference)
 
-**正确题数/MiB** 为 AFH-400 答对题数除以发布的权重文件体积（1 MiB = 1,048,576 字节），越高越好。计算时不计入 [Nagamochi + azooKey](methodology/METHODOLOGY.md#nagamochi-with-azookey) 的默认词典（30.78 MiB）、[Genmai](methodology/METHODOLOGY.md#genmai-90m-v200) 的词典压缩包（34.23 MiB）和 [Mitsume](methodology/METHODOLOGY.md#mitsume-v1-protocol) 随附的词典（155.70–155.71 MiB）。Mitsume 标注的是权重发布格式。
+**正确题数/MiB** 为 AFH-400 答对题数除以发布的权重文件体积（1 MiB = 1,048,576 字节），越高越好。计算时不计入 [Nagamochi + azooKey](methodology/METHODOLOGY.md#nagamochi-with-azookey) 的默认词典（30.78 MiB）、[Genmai](methodology/METHODOLOGY.md#genmai-90m-v212-core-ml-int8) 的词典（38.41 MiB）和 [Mitsume](methodology/METHODOLOGY.md#mitsume-v1-protocol) 随附的词典（155.70–155.71 MiB）。Mitsume 标注的是权重发布格式。
 
 <details>
 <summary>展开全部 47 个系统（含非官方/实验性模型）</summary>
@@ -64,7 +64,7 @@ KanaKanji HardBench 是面向日语假名汉字转换模型和桌面输入法的
 | 排名 | 模型 | 来源 | AFH-400 | 新增100题 | 原300题 | 正确题数/MiB |
 |---:|---|---|---:|---:|---:|---:|
 | 1 | [OpenAI 6.2 Astra (Low)](https://developers.openai.com/api/docs/models) | 官方服务·用户提交结果 | **390/400 (97.50%)** ‡ | 100 | 290 | — |
-| 2 | [Genmai 90M v2.0.0 (Python)](https://huggingface.co/subdiox/genmai-90M/tree/v2.0.0) | 上游官方 | **333/400 (83.25%)** | 92 | 241 | 0.73 (453.29 MiB) |
+| 2 | [Genmai 90M v2.1.2 (Core ML INT8)](https://huggingface.co/subdiox/genmai-90M/tree/v2.1.2-coreml) | 上游官方 | **333/400 (83.25%)** | 93 | 240 | 3.42 (97.41 MiB) |
 | 3 | [Mitsume v1 medium (FP16)](https://huggingface.co/sizumita/mitsume-v1-medium) | 上游官方 | **280/400 (70.00%)** | 85 | 195 | 0.66 (422.46 MiB) |
 | 4 | [Mitsume v1 medium (MLX INT4)](https://huggingface.co/sizumita/mitsume-v1-medium-mlx) | 上游官方 | **265/400 (66.25%)** | 83 | 182 | 1.40 (189.60 MiB) |
 | 5 | [Nagamochi v1 Stage 2 (Q5_K_M) + azooKey](https://huggingface.co/Miwa-Keita/nagamochi-v1-stage2-gguf) | 上游官方 | **235/400 (58.75%)** | 79 | 156 | 3.11 (75.67 MiB) |

@@ -1,5 +1,5 @@
 #!/bin/bash
-# From the HardBench root on Apple Silicon with Swift 6.2 or newer.
+# From the HardBench root on macOS 15+ with Swift 6.2 or newer.
 set -euo pipefail
 root=$PWD
 mkdir -p "$1"
@@ -7,7 +7,6 @@ out=$(cd "$1" && pwd)
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 cd "$work"
-[ "$(uname -m)" = arm64 ]
 { sw_vers; uname -m; sysctl -n machdep.cpu.brand_string; xcodebuild -version; swift --version; } | tee "$out/runtime.txt"
 git init -q ime
 git -C ime fetch -q --depth 1 https://github.com/subdiox/genmai-ime.git b39302c9770290839a3dcfc77bb3237f4f62e4fa
